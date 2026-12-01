@@ -45,10 +45,15 @@ class CommitteeDraw:
     seconds: float
     inside_ellipsoid: torch.Tensor
     inside_sublevel: torch.Tensor
+    steps: int = 0
 
     @property
     def rejection_rate(self) -> float:
-        if self.attempts == 0:
+        """Share of proposed points rejected by the true objective.
+
+        Hit-and-run has no membership rejection. Its chain length is ``steps``.
+        """
+        if self.sampler == "hit-and-run" or self.attempts == 0:
             return 0.0
         return 1.0 - float(self.weights.shape[0]) / float(self.attempts)
 
@@ -71,6 +76,7 @@ def _summarize(
     weights: torch.Tensor,
     attempts: int,
     seconds: float,
+    steps: int = 0,
 ) -> CommitteeDraw:
     stretch = fit.stretch(epsilon)
     bound = (1.0 + epsilon) * fit.objective
@@ -84,6 +90,7 @@ def _summarize(
         quad_form=quad.detach(),
         attempts=int(attempts),
         seconds=float(seconds),
+        steps=int(steps),
         inside_ellipsoid=quad <= 2.0 + 1e-4,
         inside_sublevel=values <= bound + 1e-5,
     )
@@ -255,7 +262,15 @@ class HitAndRunSampler:
                 kept.append(point.clone())
                 trace.append(float(self._values(fit, point)))
         weights = _as_rows(kept)
-        draw = _summarize(self.name, epsilon, fit, weights, steps, time.perf_counter() - started)
+        draw = _summarize(
+            self.name,
+            epsilon,
+            fit,
+            weights,
+            count,
+            time.perf_counter() - started,
+            steps=steps,
+        )
         return draw, torch.tensor(trace, dtype=torch.float64)
 
     def draw(self, fit: CenterFit, epsilon: float, count: int, rng: np.random.Generator) -> CommitteeDraw:

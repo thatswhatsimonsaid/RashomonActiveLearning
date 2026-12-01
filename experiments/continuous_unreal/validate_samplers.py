@@ -229,10 +229,23 @@ def decide(payload: dict) -> dict:
             "a feasible line-search decrease exceeds 1e-4 of the optimized value, "
             "so the recorded center is not accurate enough for the sublevel set"
         )
-    rhats = [state["mixing"]["rhat_objective"] for state in payload["states"]]
-    if max(rhats) > RHAT_LIMIT:
+    objective_rhats = [state["mixing"]["rhat_objective"] for state in payload["states"]]
+    projection_rhats = [
+        value
+        for state in payload["states"]
+        for value in (state["mixing"].get("rhat_flattest"), state["mixing"].get("rhat_sharpest"))
+        if value is not None
+    ]
+    if projection_rhats and max(projection_rhats) > RHAT_LIMIT:
         reasons.append(
-            f"largest objective R-hat is {max(rhats):.3f}, above {RHAT_LIMIT}. "
+            f"largest eigenvector-projection R-hat is {max(projection_rhats):.3f}, above {RHAT_LIMIT}. "
+            "The objective R-hat is not used for this gate: in this dimension the chain sits on the "
+            "level surface, so the objective is nearly constant even when the chains disagree. "
+            "Continuous-UNREAL is not replaced by the ellipsoid sampler."
+        )
+    elif max(objective_rhats) > RHAT_LIMIT:
+        reasons.append(
+            f"largest objective R-hat is {max(objective_rhats):.3f}, above {RHAT_LIMIT}. "
             "Continuous-UNREAL is not replaced by the ellipsoid sampler."
         )
     outside = [
