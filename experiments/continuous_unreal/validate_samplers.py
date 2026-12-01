@@ -92,7 +92,7 @@ def _draw_record(draw, fit, features) -> dict:
 
 
 def mixing_study(fit, epsilon: float, state_index: int) -> dict:
-    sampler = HitAndRunSampler(burn=PILOT_BURN, thin=PILOT_THIN, max_chord=500.0)
+    sampler = HitAndRunSampler(burn=PILOT_BURN, thin=PILOT_THIN)
     eigenvalues, eigenvectors = torch.linalg.eigh(fit.hessian)
     flat = eigenvectors[:, 0]
     sharp = eigenvectors[:, -1]
@@ -236,12 +236,25 @@ def decide(payload: dict) -> dict:
         for value in (state["mixing"].get("rhat_flattest"), state["mixing"].get("rhat_sharpest"))
         if value is not None
     ]
-    if projection_rhats and max(projection_rhats) > RHAT_LIMIT:
+    nonfinite_projection = [
+        value for value in projection_rhats if value is None or not np.isfinite(value)
+    ]
+    finite_projection = [value for value in projection_rhats if value is not None and np.isfinite(value)]
+    if nonfinite_projection:
         reasons.append(
-            f"largest eigenvector-projection R-hat is {max(projection_rhats):.3f}, above {RHAT_LIMIT}. "
+            "an eigenvector-projection R-hat is uninformative. A constant trace is not treated as R-hat 1, "
+            "and it does not pass the mixing gate."
+        )
+    elif finite_projection and max(finite_projection) > RHAT_LIMIT:
+        reasons.append(
+            f"largest eigenvector-projection R-hat is {max(finite_projection):.3f}, above {RHAT_LIMIT}. "
             "The objective R-hat is not used for this gate: in this dimension the chain sits on the "
             "level surface, so the objective is nearly constant even when the chains disagree. "
             "Continuous-UNREAL is not replaced by the ellipsoid sampler."
+        )
+    elif any(value is None or not np.isfinite(value) for value in objective_rhats):
+        reasons.append(
+            "the objective R-hat is uninformative. A constant trace is not treated as R-hat 1."
         )
     elif max(objective_rhats) > RHAT_LIMIT:
         reasons.append(

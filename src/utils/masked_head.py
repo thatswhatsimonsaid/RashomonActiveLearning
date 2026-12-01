@@ -107,6 +107,20 @@ class CenterFit:
     labels: torch.Tensor
     identity: torch.Tensor
     lam: float
+    gap_upper_bound: float = float("nan")
+
+    def containing_radius(self, epsilon: float) -> float:
+        """Euclidean radius that contains the sublevel set.
+
+        Mean cross-entropy is nonnegative, so ``f(w) >= lam * ||w||_2``.
+        Every weight with ``f(w) <= (1 + epsilon) f(w_hat)`` therefore lies
+        in the ball of this radius centered at the origin.
+        """
+        if epsilon < 0:
+            raise ValueError("epsilon must be nonnegative")
+        if self.lam <= 0:
+            raise ValueError("the norm bound needs a positive regularizer")
+        return (1.0 + epsilon) * self.objective / self.lam
 
     @property
     def condition_number(self) -> float:
@@ -135,6 +149,19 @@ class CenterFit:
         if epsilon <= 0:
             raise ValueError("epsilon must be a positive excess tolerance")
         return self.hessian / (epsilon * self.objective)
+
+    def objective_gap_upper_bound(self) -> float:
+        """Upper bound on ``f(w_hat) - f*`` from convexity and coercivity.
+
+        The minimizer satisfies ``||w*|| <= f(w_hat) / lam`` because
+        ``f(w*) <= f(w_hat)`` and ``f >= lam * ||w||_2``. Convexity gives
+        ``f(w*) >= f(w_hat) + g · (w* - w_hat)``, so the gap is at most
+        ``g · w_hat + ||g|| f(w_hat) / lam``. The Newton decrement remains
+        the gap of the local quadratic model only.
+        """
+        radius = self.objective / self.lam
+        gradient_norm = float(torch.linalg.vector_norm(self.gradient, ord=2))
+        return float(self.gradient @ self.weights) + gradient_norm * radius
 
     def curvature_note(self) -> str:
         return (
@@ -230,10 +257,11 @@ def fit_center(
     L-BFGS with a strong Wolfe line search is deterministic given the data.
     The returned gradient norm is the first-order stationarity residual.
     ``newton_decrement`` is ``½ gᵀ H⁻¹ g``, the gap of the local quadratic
-    model. It is a local estimate, not a global duality certificate: without
-    a proven strong-convexity modulus the linear underestimator of an
-    unconstrained convex function does not give a finite lower bound.
-    ``line_search_decrease`` is a feasible lower bound on the gap.
+    model. ``line_search_decrease`` is a feasible lower bound on the gap.
+    ``gap_upper_bound`` is a global upper bound: nonnegativity of
+    cross-entropy limits ``||w*||``, and convexity turns that limit into a
+    finite gap certificate. The linear underestimator alone, without that
+    norm bound, would not.
     """
     features = features.detach().to(dtype=torch.float64)
     labels = labels.detach().to(dtype=torch.long)
@@ -270,7 +298,7 @@ def fit_center(
     except torch.linalg.LinAlgError:
         newton = float("nan")
     decrease = _line_search_decrease(features, labels, vector, gradient, identity, lam, float(value))
-    return CenterFit(
+    fitted = CenterFit(
         weights=vector,
         objective=float(value),
         gradient=gradient,
@@ -284,3 +312,5 @@ def fit_center(
         identity=identity,
         lam=lam,
     )
+    fitted.gap_upper_bound = fitted.objective_gap_upper_bound()
+    return fitted

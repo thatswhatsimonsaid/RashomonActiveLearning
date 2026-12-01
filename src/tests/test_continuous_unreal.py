@@ -1,17 +1,35 @@
 """Geometry and split checks that do not need the cluster datasets."""
 
+import math
+
 import numpy as np
 import torch
 
 from src.utils.acquisition import choose_maximum
 from src.utils.continuous_samplers import (
+    _line,
     EllipsoidRejectionError,
     EllipsoidSampler,
     HitAndRunSampler,
+    ball_bracket_ellipsoid_end,
+    ball_chord_limits,
+    ball_coordinate_autocorrelation,
+    covariance_ball_chain,
+    ellipsoid_chord_limits,
+    ess_diagnostic,
+    effective_sample_size,
+    gelman_rubin,
+    hit_and_run_ball,
+    hit_and_run_ellipsoid,
+    hybrid_ball_chain,
+    mean_coordinate_autocorrelation,
+    corrected_chord,
     ray_points,
+    sample_uniform_ball,
+    split_rank_rhat,
     volume_points,
 )
-from src.utils.masked_head import fit_center, regularizer_hessian
+from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
 from src.vision.disjoint_split import label_budget, split_official_test, split_official_train
 
 
@@ -104,7 +122,129 @@ def test_ellipsoid_rejection_does_not_call_hit_and_run():
 
 def test_hit_and_run_stays_inside_the_sublevel_set():
     fit = _quadratic_fit(dimension=8)
-    sampler = HitAndRunSampler(burn=5, thin=1, max_chord=50.0)
+    sampler = HitAndRunSampler(burn=5, thin=1)
     draw = sampler.draw(fit, epsilon=0.2, count=4, rng=np.random.default_rng(1))
     assert bool(torch.all(draw.inside_sublevel))
-    assert draw.sampler == "hit-and-run"
+    assert draw.sampler == "hessian-hit-and-run"
+
+
+def test_gap_upper_bound_uses_the_norm_ball():
+    fit = _quadratic_fit()
+    assert math.isfinite(fit.gap_upper_bound)
+    assert fit.gap_upper_bound >= -1e-8
+    assert abs(fit.containing_radius(0.10) - 1.10 * fit.objective / fit.lam) < 1e-8
+
+
+def test_legacy_cap_truncates_and_the_ball_bracket_does_not():
+    point = torch.zeros(2, dtype=torch.float64)
+    direction = torch.tensor([1.0, 0.0], dtype=torch.float64)
+    low, high = ball_chord_limits(point, direction, 1000.0)
+    assert abs(high - 1000.0) < 1e-8
+    assert abs(low + 1000.0) < 1e-8
+
+    def feasible(candidate: torch.Tensor) -> bool:
+        return float(candidate @ candidate) <= 1000.0**2
+
+    reached = 0.0
+    step = 0.05
+    hit_cap = False
+    while reached + step <= 500.0:
+        trial = point + (reached + step) * direction
+        if not feasible(trial):
+            break
+        reached += step
+        step *= 1.7
+    else:
+        hit_cap = True
+    assert hit_cap
+    assert reached < 500.0
+    assert high > 500.0
+
+
+def test_constant_trace_diagnostics_are_uninformative():
+    report = ess_diagnostic(np.ones(30))
+    assert report["status"] == "uninformative"
+    assert report["ess"] is None
+    assert math.isnan(effective_sample_size(np.ones(30)))
+    ranked = split_rank_rhat([np.full(12, 0.2), np.full(12, 0.2)])
+    assert ranked["status"] == "uninformative"
+    assert math.isnan(gelman_rubin([np.ones(8), np.ones(8)]))
+
+
+def test_ball_hit_and_run_matches_the_autocorrelation_law():
+    rng = np.random.default_rng(0)
+    for dimension, steps in ((2, 8000), (10, 8000)):
+        draws = hit_and_run_ball(dimension, steps, rng)
+        for lag in (1, 5):
+            measured = mean_coordinate_autocorrelation(draws, lag)
+            expected = ball_coordinate_autocorrelation(dimension, lag)
+            assert abs(measured - expected) < 0.05
+        second_moment = float(np.mean(draws**2))
+        assert abs(second_moment - 1.0 / (dimension + 2.0)) < 0.02
+        volume = sample_uniform_ball(dimension, steps, rng)
+        assert abs(float(np.mean(volume**2)) - 1.0 / (dimension + 2.0)) < 0.02
+    high_dimension = hit_and_run_ball(160, 4000, rng)
+    measured = mean_coordinate_autocorrelation(high_dimension, 20)
+    expected = ball_coordinate_autocorrelation(160, 20)
+    assert abs(expected - 0.882) < 0.005
+    assert abs(measured - expected) < 0.05
+
+
+def test_ellipsoid_bracket_matches_the_closed_form():
+    rng = np.random.default_rng(1)
+    for dimension, condition in ((2, 25.0), (10, 100.0), (160, 1.0e4)):
+        raw = rng.normal(size=(dimension, dimension))
+        orthogonal, _ = np.linalg.qr(raw)
+        eigenvalues = np.logspace(0.0, math.log10(condition), dimension)
+        precision = (orthogonal * eigenvalues) @ orthogonal.T
+        draws = hit_and_run_ellipsoid(precision, 2000 if dimension < 160 else 800, rng)
+        whitened = draws @ ((orthogonal * np.sqrt(eigenvalues)) @ orthogonal.T).T
+        moment = float(np.mean(whitened**2))
+        assert abs(moment - 1.0 / (dimension + 2.0)) < 0.03
+        point = draws[0]
+        direction = rng.normal(size=dimension)
+        closed_low, closed_high = ellipsoid_chord_limits(point, direction, precision)
+        bracketed, width = ball_bracket_ellipsoid_end(point, direction, precision)
+        assert width < 1e-6
+        assert abs(bracketed - closed_high) < 1e-5
+        assert closed_low < 0 < closed_high
+
+
+def test_covariance_and_hybrid_ball_chains_match_uniform_moments():
+    rng = np.random.default_rng(2)
+    target = 1.0 / 4.0
+    covariance = covariance_ball_chain(2, 6000, rng, adapt_steps=500)
+    hybrid, acceptance = hybrid_ball_chain(2, 6000, rng)
+    assert abs(float(np.mean(covariance**2)) - target) < 0.03
+    assert abs(float(np.mean(hybrid**2)) - target) < 0.03
+    assert 0.0 < acceptance < 1.0
+
+
+def test_split_chains_that_are_constant_at_different_levels_are_not_one():
+    value = gelman_rubin([np.full(10, -1.0), np.full(10, 1.0)])
+    assert math.isinf(value)
+
+
+def test_line_profile_matches_the_objective_and_the_chord_is_feasible():
+    fit = _quadratic_fit(dimension=8)
+    direction = torch.randn(8, dtype=torch.float64)
+    direction = direction / torch.linalg.vector_norm(direction)
+    profile = _line(fit, fit.weights, direction)
+    for position in (0.0, 0.4, -0.25):
+        direct = float(
+            objective_value(
+                fit.features,
+                fit.labels,
+                fit.weights + position * direction,
+                fit.identity,
+                fit.lam,
+            )
+        )
+        assert abs(profile.value(position) - direct) < 1e-8
+    chord = corrected_chord(fit, fit.weights, direction, 0.20)
+    assert not chord["outside_ball"]
+    bound = 1.20 * fit.objective
+    for detail in (chord["low_detail"], chord["high_detail"]):
+        assert detail["bracket_width"] < 1e-4
+        assert detail["slack"] >= -1e-6
+        assert profile.value(detail["position"]) <= bound + 1e-6
