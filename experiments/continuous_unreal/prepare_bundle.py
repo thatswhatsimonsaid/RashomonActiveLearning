@@ -16,6 +16,7 @@ import pandas as pd
 import torch
 from torchvision import datasets, transforms
 
+from experiments.continuous_unreal.train_disjoint import skip_stl_checksum
 from src.vision.reference_protopnet import cache_similarities
 
 TEST_ID_OFFSET = 10_000_000
@@ -68,6 +69,8 @@ def main() -> None:
         model = model.cuda()
     model.eval()
     identity = model.prototype_layer.prototype_class_identity.detach().cpu().to(dtype=torch.float64)
+    if args.dataset == "stl10":
+        skip_stl_checksum(args.data_dir)
     transform = transforms.Compose(
         [
             transforms.Resize((args.image_size, args.image_size)),

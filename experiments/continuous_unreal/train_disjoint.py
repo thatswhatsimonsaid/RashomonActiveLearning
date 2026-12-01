@@ -93,6 +93,20 @@ def _train_transform(image_size: int):
     )
 
 
+def skip_stl_checksum(data_dir: str) -> None:
+    """STL-10 verifies a 2.6 GB unlabeled archive that this split never reads.
+
+    The training and test label files are still required to exist. The
+    checksum itself is the step that previously dominated STL-10 setup.
+    """
+    root = Path(data_dir) / "stl10_binary"
+    required = ("train_X.bin", "train_y.bin", "test_X.bin", "test_y.bin")
+    missing = [name for name in required if not (root / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"STL-10 is missing {missing} under {root}")
+    datasets.STL10._check_integrity = lambda self: True
+
+
 def load_sources(dataset: str, data_dir: str):
     if dataset == "cifar10":
         train = datasets.CIFAR10(root=data_dir, train=True, download=False)
@@ -184,6 +198,8 @@ def main() -> None:
     args = parser.parse_args()
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    if args.dataset == "stl10":
+        skip_stl_checksum(args.data_dir)
     raw_train, raw_test, _names, _container = load_sources(args.dataset, args.data_dir)
     parts = split_official_train(_targets(raw_train), seed=0)
     test_indices = split_official_test(_targets(raw_test), seed=1)

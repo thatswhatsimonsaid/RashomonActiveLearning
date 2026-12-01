@@ -171,6 +171,53 @@ def _line_search_decrease(
     return best
 
 
+def newton_polish(
+    features: torch.Tensor,
+    labels: torch.Tensor,
+    weights: torch.Tensor,
+    identity: torch.Tensor,
+    lam: float = LAM,
+    gradient_tolerance: float = 1e-8,
+    max_steps: int = 12,
+) -> tuple[torch.Tensor, float]:
+    """Descend along Newton directions until the gradient is small.
+
+    Each accepted step is feasible, so its decrease is a lower bound on the
+    gap at the point where the step started. The returned decrease is the
+    decrease of the last accepted step. A later step that does not decrease
+    the objective stops the loop; that zero is not an upper bound on the gap.
+    """
+    current = weights.detach().clone()
+    last_decrease = 0.0
+    for _ in range(max_steps):
+        vector = current.detach().requires_grad_(True)
+        value = objective_value(features, labels, vector, identity, lam)
+        value.backward()
+        gradient = vector.grad.detach().clone()
+        gradient_norm = float(torch.linalg.vector_norm(gradient, ord=2))
+        hessian = full_hessian(features, labels, vector.detach(), identity, lam)
+        try:
+            direction = torch.linalg.solve(hessian, gradient)
+        except torch.linalg.LinAlgError:
+            break
+        base = float(value.detach())
+        best = current
+        best_value = base
+        scale = 1.0
+        for _ in range(25):
+            candidate = current - scale * direction
+            candidate_value = float(objective_value(features, labels, candidate, identity, lam))
+            if candidate_value < best_value:
+                best = candidate
+                best_value = candidate_value
+            scale *= 0.5
+        last_decrease = base - best_value
+        current = best.detach()
+        if gradient_norm < gradient_tolerance or last_decrease <= 1e-14:
+            break
+    return current, last_decrease
+
+
 def fit_center(
     features: torch.Tensor,
     labels: torch.Tensor,
@@ -209,12 +256,12 @@ def fit_center(
         return value
 
     optimizer.step(closure)
-    if weights.grad is not None:
-        weights.grad.zero_()
-    value = objective_value(features, labels, weights, identity, lam)
+    vector, _polished_decrease = newton_polish(features, labels, weights.detach(), identity, lam)
+    vector = vector.detach().requires_grad_(True)
+    value = objective_value(features, labels, vector, identity, lam)
     value.backward()
-    gradient = weights.grad.detach().clone()
-    vector = weights.detach().clone()
+    gradient = vector.grad.detach().clone()
+    vector = vector.detach()
     hessian = full_hessian(features, labels, vector, identity, lam)
     eigenvalues = torch.linalg.eigvalsh(hessian)
     try:
