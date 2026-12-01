@@ -1,0 +1,5077 @@
+[
+  {
+    "dataset": "airquality",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -3.628263919564257,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -8.861665437164469,
+          1.6051375980359541
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -3.885156692782228,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -7.635694064507019,
+          -0.13461932105743601
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -2.5430945886477927,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -5.5504855616778475,
+          0.46429638438226206
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 2.4641303651994764,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          -0.648431109452996,
+          5.576691839851948
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -1.205248702276754,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -3.621587046320772,
+          1.2110896417672643
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.3203191377766092,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -2.0179482863798626,
+          1.3773100108266443
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -1.48761649722856,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -4.14409091805336,
+          1.1688579235962397
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -2.122117737469869,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -4.691452454427677,
+          0.4472169794879388
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.2606709723434532,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -1.505471452936326,
+          2.0268133976232323
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "yacht",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": 0.4888034392214125,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          -0.35594250406639,
+          1.333549382509215
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.34535862292624936,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          -0.6041352561430815,
+          1.29485250199558
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.2974285539243125,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.4567486414183613,
+          1.0516057492669864
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 1.0451300814743991,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 17,
+        "ties": 0,
+        "ci95": [
+          0.3675364490161507,
+          1.7227237139326474
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 1.059632298501686,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 19,
+        "ties": 0,
+        "ci95": [
+          0.38172057339081544,
+          1.7375440236125566
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.6972368266554131,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          0.027903398106108424,
+          1.3665702552047176
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.4848231940242924,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.4458594831549033,
+          1.415505871203488
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.020378229855480327,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -1.269540608214401,
+          1.22878414850344
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.15488154754187444,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -0.8280336019286096,
+          1.1377966970123585
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "sync",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 24,
+        "mean_difference": -0.019044694084624263,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.03408097566012366,
+          -0.004008412509124868
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.014248052184815748,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.02494219451369408,
+          -0.0035539098559374174
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.0024538717719071257,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.006857450039530456,
+          0.001949706495716205
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.001454996853074023,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.0032888616172653106,
+          0.0003788679111172645
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.0016246381513802116,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.004080102354089831,
+          0.0008308260513294071
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.0011499516666284456,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.002849347149163649,
+          0.0005494438159067579
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.002186415620237267,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.004150816713552117,
+          -0.00022201452692241714
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.0037631650759903782,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.00982824978021662,
+          0.0023019196282358626
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": 0.0008708805812481816,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.000573382291578169,
+          0.0023151434540745323
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "enb-cool",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 22,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.46230848182471185,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.8873469833199475,
+          -0.03726998032947615
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.755717992421214,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -1.3052575092584093,
+          -0.20617847558401847
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.4108022988935761,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.6546811273851677,
+          -0.16692347040198452
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.03609830279469326,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.21838268673345387,
+          0.2905792923228404
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.18993609639411896,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.4045760970805263,
+          0.02470390429228836
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.11985676018802283,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.3774788894429622,
+          0.13776536906691655
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.3147929542732059,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.8255668607473092,
+          0.19598095220089745
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.22707262263357644,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.528630148606424,
+          0.07448490333927113
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.5828922561992489,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.9540125135510955,
+          -0.21177199884740228
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "concrete-slump",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 19,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 21
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.4235490660578806,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -1.3394307261639335,
+          0.49233259404817237
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.5381171099569823,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          -0.3150764127032678,
+          1.3913106326172322
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.9852991330409854,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -1.8250303951200566,
+          -0.14556787096191404
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.31121810191868654,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.7311073348938584,
+          1.3535435387312316
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.003839703756355064,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -1.0850766994787389,
+          1.092756106991449
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.27651662705903546,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.9084194673826903,
+          0.3553862132646194
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.18493177948615028,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -1.0375500611370323,
+          0.6676865021647318
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.05527168850589348,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -1.241252894076036,
+          1.130709517064249
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.3245863229652012,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -1.013845379132897,
+          0.3646727332024946
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "enb-heat",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 16,
+        "reached": {
+          "10": 24,
+          "20": 23,
+          "50": 22
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 24,
+        "mean_difference": -1.0337003420614161,
+        "unreal_lower_rmse": 20,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -1.6838333574424278,
+          -0.3835673266804045
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -1.0009341277524977,
+        "unreal_lower_rmse": 21,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -1.3680951727160648,
+          -0.6337730827889304
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": -0.28547211821430685,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.6741926994651252,
+          0.10324846303651147
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.2686924162309374,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.8728115032087039,
+          0.3354266707468291
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.14001961146092282,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.3431807011954322,
+          0.0631414782735866
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": -0.041366588940167696,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.38058426974471693,
+          0.2978510918643815
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.8203281461198416,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -1.376910211824632,
+          -0.2637460804150513
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.94662233090231,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -1.5683138045932026,
+          -0.32493085721141723
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": -0.5698761472486364,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -1.2039075500522838,
+          0.06415525555501078
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "servo",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 22,
+        "reached": {
+          "10": 22,
+          "20": 22,
+          "50": 22
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 23,
+        "mean_difference": 0.0031489655951775896,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.20070252620989826,
+          0.2070004574002534
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": 0.1213307076240862,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.1008480653491411,
+          0.3435094805973135
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": 0.0980716250308142,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.20217824072131896,
+          0.3983214907829473
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.0661428974411992,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.2850930772695198,
+          0.15280728238712146
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": 0.2521025758520414,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 15,
+        "ties": 0,
+        "ci95": [
+          0.0007225110424610715,
+          0.5034826406616217
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": 0.37443014391666457,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 18,
+        "ties": 0,
+        "ci95": [
+          0.17919075446032862,
+          0.5696695333730005
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": 0.16589816117722236,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -0.13440309401721826,
+          0.46619941637166296
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": 0.22921135028000503,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 16,
+        "ties": 0,
+        "ci95": [
+          -0.042552561374784054,
+          0.5009752619347941
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": 0.35126052917413036,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 17,
+        "ties": 0,
+        "ci95": [
+          0.13696666809687835,
+          0.5655543902513824
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "optical",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 22,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 22
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 2,
+        "reached": {
+          "10": 22,
+          "20": 20,
+          "50": 16
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 22,
+        "mean_difference": -82.1701786243836,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -164.21867931414596,
+          -0.12167793462121779
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -70.07598781545816,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -133.67018477437506,
+          -6.481790856541259
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -129.9761624304441,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -247.26117497642608,
+          -12.691149884462135
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": 0.3521249735729697,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -28.721766483385235,
+          29.426016430531174
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -49.43269105637201,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -149.52855643200357,
+          50.663174319259554
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 1.1881848584695502,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -80.79948700632933,
+          83.17585672326844
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      },
+      {
+        "n": 22,
+        "mean_difference": -14.82217553810961,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -55.00654991462786,
+          25.362198838408638
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -33.21220251846229,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -111.01934689812795,
+          44.59494186120337
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 16.416130207945017,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -33.53828396396124,
+          66.37054437985128
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "real-estate",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 20,
+        "reached": {
+          "10": 21,
+          "20": 20,
+          "50": 20
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 21,
+        "mean_difference": -1.2326208344306042,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -2.162871295195703,
+          -0.30237037366550534
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -1.8599833745912373,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 3,
+        "ties": 0,
+        "ci95": [
+          -2.8398267274519218,
+          -0.8801400217305528
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.2601188617943981,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -1.560964006094949,
+          2.081201729683745
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.23292003292734909,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -1.303342955028712,
+          0.8375028891740137
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.0580515704896535,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -1.2222469121109247,
+          1.338350053090232
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 1.5579642688954713,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          0.004607687650409087,
+          3.1113208501405336
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.16651850305259144,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -1.3278432997292704,
+          0.9948062936240875
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.1323921057970768,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -1.2837735179977496,
+          1.548557729591903
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 1.4113417280163212,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.6104074228838976,
+          3.43309087891654
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "autompg",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 23,
+        "reached": {
+          "10": 24,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 22,
+        "reached": {
+          "10": 24,
+          "20": 23,
+          "50": 22
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 14,
+        "reached": {
+          "10": 20,
+          "20": 18,
+          "50": 16
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 19,
+        "mean_difference": -0.39817983109089067,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.7821688245911013,
+          -0.014190837590680072
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": -0.13458660656675225,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.6378766865989256,
+          0.3687034734654211
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 6,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 0.03625000278979462,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.2925654899774597,
+          0.3650654955570489
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.33660089183447484,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.7180878799515276,
+          0.04488609628257795
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": 0.02664252424913917,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.5525319773078584,
+          0.6058170258061367
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 6,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -0.428729625614038,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 3,
+        "ties": 0,
+        "ci95": [
+          -0.8548018470994345,
+          -0.0026574041286414607
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.5077302242932249,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -1.0050568923811596,
+          -0.010403556205290154
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": -0.33866137428608334,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -1.0283146773591807,
+          0.35099192878701413
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 6,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -0.3607898759428986,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.6803615922889357,
+          -0.04121815959686154
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "concrete",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 3,
+        "unreadable": 0,
+        "observed_files": 22,
+        "complete_curves": 0,
+        "reached": {
+          "10": 21,
+          "20": 21,
+          "50": 20
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 21,
+        "mean_difference": -1.776522013429779,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -2.9968166926265516,
+          -0.5562273342330064
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -1.0886307452133106,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -2.0171717568267202,
+          -0.16008973359990097
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.4898932768420018,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.9693803370612505,
+          -0.010406216622753095
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 22,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.9392767122523681,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -1.7945306045954488,
+          -0.0840228199092875
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.8941457075466823,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -1.5105468846009058,
+          -0.27774453049245884
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.6328659674458001,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -1.2636203397259194,
+          -0.002111595165680824
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 22,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.0726731905578639,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.8835235171395913,
+          0.7381771360238635
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.445144505025234,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -1.029821031479877,
+          0.13953202142940907
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 22,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.10607093954862937,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.5860099888028975,
+          0.37386810970563866
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 22,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "concrete-flow",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 22,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 20,
+        "reached": {
+          "10": 23,
+          "20": 21,
+          "50": 20
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 20,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 20
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 15,
+        "reached": {
+          "10": 20,
+          "20": 19,
+          "50": 15
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 20,
+        "mean_difference": 1.6296142111684877,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          -0.6400042110279962,
+          3.8992326333649716
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 19,
+        "mean_difference": -1.0670709978916484,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -3.0140507774479905,
+          0.879908781664694
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 15,
+        "mean_difference": -1.7108535269558125,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -3.7593288463532866,
+          0.3376217924416616
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 2.6239364922202233,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 14,
+        "ties": 0,
+        "ci95": [
+          0.8495976273366108,
+          4.398275357103836
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 19,
+        "mean_difference": -1.6278323198065174,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -4.061930817711776,
+          0.806266178098741
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 15,
+        "mean_difference": -0.09908867087664379,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -1.4680532756394487,
+          1.269875933886161
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 1.2371499431133963,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -0.8372957833359824,
+          3.311595669562775
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 23,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 19,
+        "mean_difference": -0.4255214571177393,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -2.42417948741202,
+          1.5731365731765414
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 23,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 15,
+        "mean_difference": -0.2839637739362619,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -2.0170691691442326,
+          1.449141621271709
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 23,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "cps",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 8,
+        "reached": {
+          "10": 19,
+          "20": 17,
+          "50": 16
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 19,
+        "mean_difference": -0.0930168089819898,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.6508535398413388,
+          0.4648199218773591
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.5617136779731619,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -1.2944753378426945,
+          0.17104798189637094
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -0.25736604604480495,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.6970157250954307,
+          0.1822836330058209
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 19,
+        "mean_difference": 0.027159347755672414,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.6518600947121956,
+          0.7061787902235405
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.11154391543599573,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.5122284641676482,
+          0.2891406332956567
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 0.0013001723064430815,
+        "unreal_lower_rmse": 6,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.5618736747374261,
+          0.5644740193503123
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 19,
+        "mean_difference": 0.059102121030599086,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.6169944579615021,
+          0.7351987000227003
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": 0.3316770088883471,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.10774584273299559,
+          0.7710998605096898
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 7,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 0.39751962495011545,
+        "unreal_lower_rmse": 4,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -0.1485832617233837,
+          0.9436225116236145
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "no2",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 22,
+        "reached": {
+          "10": 23,
+          "20": 22,
+          "50": 22
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 5,
+        "unreadable": 0,
+        "observed_files": 20,
+        "complete_curves": 9,
+        "reached": {
+          "10": 18,
+          "20": 17,
+          "50": 17
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 18,
+        "mean_difference": -0.04082034776634937,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.100804246518416,
+          0.01916355098571726
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 20,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.03495029468065985,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.08996606900789861,
+          0.02006547964657892
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.0562915543991955,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.10342770020805009,
+          -0.009155408590340905
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": 0.024232152410257654,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.032917760521400455,
+          0.08138206534191576
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 20,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.0032137679484758124,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.048893346247614725,
+          0.0424658103506631
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.01058480004563438,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.05337612663551987,
+          0.0322065265442511
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": 0.001529599679061972,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.0780881900173906,
+          0.08114738937551454
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 20,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.03543651233687273,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.09554086941008663,
+          0.024667844736341177
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.014210701466775381,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.0509633773393627,
+          0.02254197440581194
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 20,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "concrete-cs",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 2,
+        "unreadable": 0,
+        "observed_files": 23,
+        "complete_curves": 23,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 23
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 4,
+        "unreadable": 0,
+        "observed_files": 21,
+        "complete_curves": 10,
+        "reached": {
+          "10": 17,
+          "20": 16,
+          "50": 12
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 17,
+        "mean_difference": 0.06953171451677867,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -1.124406643961323,
+          1.2634700729948802
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -0.36083713095308717,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -1.336801009885963,
+          0.6151267479797888
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 12,
+        "mean_difference": -0.9229042636165246,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -1.8948549796325271,
+          0.04904645239947791
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 9,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": 0.35641572481447037,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.5481940113698519,
+          1.2610254609987925
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": 0.10934142919040085,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.8670255485381264,
+          1.085708406918928
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 12,
+        "mean_difference": -0.4531331553550062,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -1.4960365671334288,
+          0.5897702564234164
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 9,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": 0.5482773948932544,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.2876906551636026,
+          1.3842454449501114
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 16,
+        "mean_difference": -0.2907676089775696,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -1.0123191622214374,
+          0.4307839442662982
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 12,
+        "mean_difference": -0.3167611375444818,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -1.106876204036686,
+          0.47335392894772227
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 9,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "pm10",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 11,
+        "unreadable": 0,
+        "observed_files": 14,
+        "complete_curves": 12,
+        "reached": {
+          "10": 13,
+          "20": 13,
+          "50": 12
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 11,
+        "unreadable": 0,
+        "observed_files": 14,
+        "complete_curves": 11,
+        "reached": {
+          "10": 13,
+          "20": 11,
+          "50": 11
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 11,
+        "unreadable": 0,
+        "observed_files": 14,
+        "complete_curves": 9,
+        "reached": {
+          "10": 12,
+          "20": 10,
+          "50": 9
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 15,
+        "unreadable": 0,
+        "observed_files": 10,
+        "complete_curves": 3,
+        "reached": {
+          "10": 8,
+          "20": 6,
+          "50": 6
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 7,
+        "mean_difference": -0.012897531389283465,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -0.1249913524956613,
+          0.09919628971709436
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 10,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": -0.06896155395752046,
+        "unreal_lower_rmse": 3,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -0.20572873768632552,
+          0.0678056297712846
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": -0.05602239300603971,
+        "unreal_lower_rmse": 4,
+        "unreal_higher_rmse": 1,
+        "ties": 0,
+        "ci95": [
+          -0.16203835928246138,
+          0.04999357327038197
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 8,
+        "mean_difference": -0.008424262122986567,
+        "unreal_lower_rmse": 3,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.17493013046442518,
+          0.15808160621845208
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 10,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": 0.025627080322511042,
+        "unreal_lower_rmse": 3,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -0.1032402263681412,
+          0.1544943870131633
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": -0.04026677413715274,
+        "unreal_lower_rmse": 4,
+        "unreal_higher_rmse": 1,
+        "ties": 0,
+        "ci95": [
+          -0.11405850701662161,
+          0.03352495874231613
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 8,
+        "mean_difference": 0.004848647993122568,
+        "unreal_lower_rmse": 4,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.12912555646433638,
+          0.1388228524505815
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 10,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": -0.007573266929836775,
+        "unreal_lower_rmse": 3,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -0.19954963674957923,
+          0.18440310288990566
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 5,
+        "mean_difference": 0.03194311238895096,
+        "unreal_lower_rmse": 1,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.041064258341352834,
+          0.10495048311925476
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 10,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Baseline",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.07576565104685784,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 8,
+        "ties": 2,
+        "ci95": [
+          -0.22115627962374465,
+          0.06962497753002897
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.14030519058353744,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 9,
+        "ties": 1,
+        "ci95": [
+          -0.28375967652702616,
+          0.003149295359951315
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.06836482907793205,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.18159611099910347,
+          0.04486645284323937
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.04764965006705369,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 10,
+        "ties": 2,
+        "ci95": [
+          -0.19276630121977215,
+          0.09746700108566478
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.024271446333851036,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 10,
+        "ties": 4,
+        "ci95": [
+          -0.12787640172697884,
+          0.07933350905927677
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": 0.03288368939745778,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 15,
+        "ties": 1,
+        "ci95": [
+          -0.060462554905693536,
+          0.1262299337006091
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.0670692648294788,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.18576264174801677,
+          0.05162411208905916
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.05520487114109507,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 10,
+        "ties": 1,
+        "ci95": [
+          -0.1956393450138348,
+          0.08522960273164465
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.00928347559395226,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.09578190281046808,
+          0.07721495162256356
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Phi_05",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 24
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.16298900133553737,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.29677980225347117,
+          -0.02919820041760357
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.21799904924608302,
+        "unreal_lower_rmse": 20,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.3299861514060191,
+          -0.10601194708614692
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.12778402045482853,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.21886216661751265,
+          -0.03670587429214442
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.1406052419614611,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.2439194846915292,
+          -0.03729099923139299
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.15025361743603788,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.2531568922489626,
+          -0.047350342623113176
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.10239277759661453,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.21928829556313856,
+          0.014502740369909492
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.1362155412107075,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.2634749046404254,
+          -0.008956177780989616
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.0989581456939605,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.22983649781516316,
+          0.031920206427242165
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.10889248622638635,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.21071061194150187,
+          -0.007074360511270833
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Phi_10",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 20,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 21
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.16560160709560826,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.27148651487647657,
+          -0.05971669931473994
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.20761070894321557,
+        "unreal_lower_rmse": 20,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.3409762104300621,
+          -0.07424520745636906
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.11759852170288672,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.21165652633843224,
+          -0.0235405170673412
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.12884362353755263,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.23471475271652947,
+          -0.022972494358575776
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.11004581938240117,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.2178854745525684,
+          -0.0022061642122339215
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.027798814701283706,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.12417263665345239,
+          0.06857500725088499
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.11351044508736986,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.22655246685316466,
+          -0.0004684233215750677
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.05218354967082467,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.17867363706709413,
+          0.0743065377254448
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.12360374291888336,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.21620070835897126,
+          -0.031006777478795475
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Alpha_25",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 18,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 23
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.07773516576043266,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.1685333604893826,
+          0.013063028968517285
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.10851449308934308,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.21643467124903099,
+          -0.000594314929655157
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.11972497841681326,
+        "unreal_lower_rmse": 18,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.18528892893676133,
+          -0.054161027896865194
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.114725053096554,
+        "unreal_lower_rmse": 20,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.1823613019748007,
+          -0.0470888042183073
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.024534272484073683,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.09405709186997425,
+          0.044988546901826895
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.053141876803700104,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.12999698392011705,
+          0.023713230312716833
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.08379161504979084,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.16109533942456836,
+          -0.006487890675013319
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.11673089061340569,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.24362625986500017,
+          0.010164478638188784
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.08260880802417091,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.16449683886487718,
+          -0.0007207771834646381
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Alpha_50",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 18,
+        "reached": {
+          "10": 23,
+          "20": 23,
+          "50": 20
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 23,
+        "mean_difference": -0.02610742840853806,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.10240117929282455,
+          0.050186322475748425
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.1402846025948361,
+        "unreal_lower_rmse": 19,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.2116818686941135,
+          -0.0688873364955587
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.08179801550341426,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.12609436321261375,
+          -0.03750166779421477
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": 0.0025298722683069303,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 13,
+        "ties": 0,
+        "ci95": [
+          -0.060643258464465104,
+          0.06570300300107897
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.10061505263400142,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.16358782482362594,
+          -0.03764228044437691
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.07298780961910752,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 3,
+        "ties": 0,
+        "ci95": [
+          -0.11531691797440463,
+          -0.030658701263810408
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.06344240134419439,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.14277560702616937,
+          0.01589080433778059
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 23,
+        "mean_difference": -0.11096681623601111,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.18641174365079466,
+          -0.03552188882122756
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 2,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.06768483033083114,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.12887173857674952,
+          -0.006497922084912754
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Phi_25",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 25,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 18,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 20
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 25,
+        "mean_difference": -0.12864404612577338,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.25879953013371854,
+          0.0015114378821717844
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 24,
+        "mean_difference": -0.11655637194119901,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.2092111158287992,
+          -0.023901628053598814
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.05484107631747054,
+        "unreal_lower_rmse": 12,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.15980527104857137,
+          0.05012311841363029
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.1120017866197915,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.24703949518362528,
+          0.02303592194404229
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.06082942138771131,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.16605858722105096,
+          0.04439974444562834
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.0005067193185292057,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.11823146499548329,
+          0.1192449036325417
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.15064996991700966,
+        "unreal_lower_rmse": 16,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.29197446164514995,
+          -0.00932547818886939
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 25,
+        "mean_difference": -0.08864237083033548,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.21248666013900275,
+          0.03520191847833179
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 25,
+        "present_but_short": 0,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.10242036795520007,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 12,
+        "ties": 0,
+        "ci95": [
+          -0.0022860329026730547,
+          0.20712676881307318
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 25,
+        "present_but_short": 5,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Phi_45",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 1,
+        "unreadable": 0,
+        "observed_files": 24,
+        "complete_curves": 9,
+        "reached": {
+          "10": 21,
+          "20": 20,
+          "50": 14
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 21,
+        "mean_difference": -0.06974460202497744,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.21294929281727487,
+          0.07346008876731998
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.1319296811972389,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.26263510015136293,
+          -0.0012242622431149208
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 14,
+        "mean_difference": -0.05323019675324902,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.13401066420744398,
+          0.027550270700945935
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 10,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.057465266267996695,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.15680455934576215,
+          0.041874026809768775
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.09556321853174449,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.2163696426281947,
+          0.02524320556470573
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 14,
+        "mean_difference": -0.09311298556133307,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 6,
+        "ties": 0,
+        "ci95": [
+          -0.18406778936631718,
+          -0.0021581817563489786
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 10,
+        "seeds_requested": 25
+      },
+      {
+        "n": 21,
+        "mean_difference": -0.07546876984359281,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.20914726623062013,
+          0.05820972654343452
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 24,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.04313853516831183,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.1607126599028918,
+          0.07443558956626815
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 24,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 14,
+        "mean_difference": -0.06616679211703945,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.15157993053065325,
+          0.019246346296574346
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 24,
+        "present_but_short": 10,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Alpha_100",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 24,
+          "20": 24,
+          "50": 24
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 4,
+        "unreadable": 0,
+        "observed_files": 21,
+        "complete_curves": 10,
+        "reached": {
+          "10": 18,
+          "20": 18,
+          "50": 17
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 18,
+        "mean_difference": -0.024713973748856265,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.07660863541357296,
+          0.027180687915860435
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": -0.0206746586799473,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.08715250304351041,
+          0.045803185683615806
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.02637527221267209,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.059015304611457056,
+          0.006264760186112873
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": -0.03740710613429217,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.11137821033400455,
+          0.03656399806542021
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": 0.014607835080838861,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.04314142237845946,
+          0.07235709254013718
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": 0.005123316601834045,
+        "unreal_lower_rmse": 8,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.027758746619583115,
+          0.0380053798232512
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": -0.06183473338342709,
+        "unreal_lower_rmse": 14,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.11292033981535422,
+          -0.01074912695149996
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 18,
+        "mean_difference": 0.029586754977925987,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 11,
+        "ties": 0,
+        "ci95": [
+          -0.03302009234258724,
+          0.0921936022984392
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 3,
+        "seeds_requested": 25
+      },
+      {
+        "n": 17,
+        "mean_difference": -0.002459814455536463,
+        "unreal_lower_rmse": 7,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.03777839260201385,
+          0.03285876369094093
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 4,
+        "seeds_requested": 25
+      }
+    ]
+  },
+  {
+    "dataset": "Synthetic_Regression_Alpha_75",
+    "methods": {
+      "M1": {
+        "label": "Random",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 24,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M3": {
+        "label": "QBC-RF sqrt",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M4": {
+        "label": "QBC-RF all features",
+        "missing_files": 0,
+        "unreadable": 0,
+        "observed_files": 25,
+        "complete_curves": 25,
+        "reached": {
+          "10": 25,
+          "20": 25,
+          "50": 25
+        },
+        "first_error": null
+      },
+      "M5": {
+        "label": "UNREAL",
+        "missing_files": 4,
+        "unreadable": 0,
+        "observed_files": 21,
+        "complete_curves": 10,
+        "reached": {
+          "10": 20,
+          "20": 20,
+          "50": 13
+        },
+        "first_error": null
+      }
+    },
+    "comparisons": [
+      {
+        "n": 20,
+        "mean_difference": -0.011706732180228965,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.06730847831308509,
+          0.043895013952627154
+        ],
+        "baseline": "M1",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.05729392806851717,
+        "unreal_lower_rmse": 15,
+        "unreal_higher_rmse": 5,
+        "ties": 0,
+        "ci95": [
+          -0.10376513040434716,
+          -0.01082272573268718
+        ],
+        "baseline": "M1",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 13,
+        "mean_difference": -0.040138689226444195,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 2,
+        "ties": 0,
+        "ci95": [
+          -0.07263393714098951,
+          -0.0076434413118988895
+        ],
+        "baseline": "M1",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.020306267838574293,
+        "unreal_lower_rmse": 11,
+        "unreal_higher_rmse": 9,
+        "ties": 0,
+        "ci95": [
+          -0.08189122910574469,
+          0.04127869342859611
+        ],
+        "baseline": "M3",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.05802360962137852,
+        "unreal_lower_rmse": 17,
+        "unreal_higher_rmse": 3,
+        "ties": 0,
+        "ci95": [
+          -0.09520344392686297,
+          -0.020843775315894063
+        ],
+        "baseline": "M3",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 13,
+        "mean_difference": -0.0360474934824707,
+        "unreal_lower_rmse": 9,
+        "unreal_higher_rmse": 4,
+        "ties": 0,
+        "ci95": [
+          -0.08301311651513513,
+          0.01091812955019373
+        ],
+        "baseline": "M3",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": 0.014861691342489039,
+        "unreal_lower_rmse": 10,
+        "unreal_higher_rmse": 10,
+        "ties": 0,
+        "ci95": [
+          -0.03459897599483598,
+          0.06432235867981406
+        ],
+        "baseline": "M4",
+        "horizon": 10,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 20,
+        "mean_difference": -0.03017652526022776,
+        "unreal_lower_rmse": 13,
+        "unreal_higher_rmse": 7,
+        "ties": 0,
+        "ci95": [
+          -0.0817629303974316,
+          0.021409879876976075
+        ],
+        "baseline": "M4",
+        "horizon": 20,
+        "files_both_present": 21,
+        "present_but_short": 1,
+        "seeds_requested": 25
+      },
+      {
+        "n": 13,
+        "mean_difference": -0.018324738332517,
+        "unreal_lower_rmse": 5,
+        "unreal_higher_rmse": 8,
+        "ties": 0,
+        "ci95": [
+          -0.05947582761531892,
+          0.022826350950284922
+        ],
+        "baseline": "M4",
+        "horizon": 50,
+        "files_both_present": 21,
+        "present_but_short": 8,
+        "seeds_requested": 25
+      }
+    ]
+  }
+]

@@ -1,0 +1,466 @@
+{
+  "comparisons": [
+    {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epsilon": 0.0,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": true,
+      "solver_size": 1,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 1,
+      "independent_optimal_objective": 2.7,
+      "independent_optimal_sse": 0.0,
+      "bound": 2.7,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1,[1.000000],[3.000000]]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | [1 leaf | leaf]]"
+      ]
+    },
+    {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epsilon": 0.1,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": true,
+      "solver_size": 1,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 1,
+      "independent_optimal_objective": 2.7,
+      "independent_optimal_sse": 0.0,
+      "bound": 2.9700000000000006,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1,[1.000000],[3.000000]]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | [1 leaf | leaf]]"
+      ]
+    },
+    {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epsilon": 0.5,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": true,
+      "solver_size": 3,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 3,
+      "independent_optimal_objective": 2.7,
+      "independent_optimal_sse": 0.0,
+      "bound": 4.050000000000001,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1,[1.000000],[3.000000]]]",
+        "[1,[0,[-2.000000],[1.000000]],[0,[-2.000000],[3.000000]]]",
+        "[0,[-2.000000],[2.000000]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | [1 leaf | leaf]]",
+        "[1 [0 leaf | leaf] | [0 leaf | leaf]]",
+        "[0 leaf | leaf]"
+      ]
+    },
+    {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epsilon": 1.0,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": true,
+      "solver_size": 3,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 3,
+      "independent_optimal_objective": 2.7,
+      "independent_optimal_sse": 0.0,
+      "bound": 5.4,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1,[1.000000],[3.000000]]]",
+        "[1,[0,[-2.000000],[1.000000]],[0,[-2.000000],[3.000000]]]",
+        "[0,[-2.000000],[2.000000]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | [1 leaf | leaf]]",
+        "[1 [0 leaf | leaf] | [0 leaf | leaf]]",
+        "[0 leaf | leaf]"
+      ]
+    },
+    {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "epsilon": 1.0,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": false,
+      "solver_size": 5,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 5,
+      "independent_optimal_objective": 2.7,
+      "independent_optimal_sse": 0.0,
+      "bound": 5.4,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          3.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1,[1.000000],[3.000000]]]",
+        "[0,[1,[-2.000000],[-2.000000]],[1,[1.000000],[3.000000]]]",
+        "[1,[0,[-2.000000],[1.000000]],[0,[-2.000000],[3.000000]]]",
+        "[0,[-2.000000],[2.000000]]",
+        "[0,[1,[-2.000000],[-2.000000]],[2.000000]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | [1 leaf | leaf]]",
+        "[0 [1 leaf | leaf] | [1 leaf | leaf]]",
+        "[1 [0 leaf | leaf] | [0 leaf | leaf]]",
+        "[0 leaf | leaf]",
+        "[0 [1 leaf | leaf] | leaf]"
+      ]
+    },
+    {
+      "counts": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "epsilon": 1.0,
+      "depth": 2,
+      "lambda": 0.05,
+      "ignore_trivial": true,
+      "solver_size": 1,
+      "solver_flags": {
+        "optimal": true,
+        "complete_flag": true,
+        "exhausted": true,
+        "score": 0.0
+      },
+      "independent_committee": 1,
+      "independent_optimal_objective": 0.675,
+      "independent_optimal_sse": 0.0,
+      "bound": 1.35,
+      "score_matches_training_mse": true,
+      "signatures_match": true,
+      "solver_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "independent_signatures": [
+        [
+          -2.0,
+          -2.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "solver_texts": [
+        "[0,[-2.000000],[1.000000]]"
+      ],
+      "independent_structures": [
+        "[0 leaf | leaf]"
+      ]
+    }
+  ],
+  "cap": [
+    {
+      "cap": 1,
+      "size": 1,
+      "materialized": 1,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": false,
+      "size_exceeds_cap": false
+    },
+    {
+      "cap": 2,
+      "size": 2,
+      "materialized": 2,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": false,
+      "size_exceeds_cap": false
+    },
+    {
+      "cap": 3,
+      "size": 3,
+      "materialized": 3,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": false,
+      "size_exceeds_cap": false
+    },
+    {
+      "cap": 5,
+      "features": 8,
+      "depth": 3,
+      "size": 8,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": false,
+      "size_exceeds_cap": true
+    }
+  ],
+  "time_limit": [
+    {
+      "time_limit": 0.0001,
+      "depth": 3,
+      "size": 5024,
+      "seconds": 0.007086691999575123,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": true
+    },
+    {
+      "time_limit": 30.0,
+      "depth": 3,
+      "size": 5024,
+      "seconds": 0.006155226001283154,
+      "optimal": true,
+      "complete_flag": true,
+      "exhausted": true
+    },
+    {
+      "time_limit": 1.0,
+      "depth": 4,
+      "size": 6860928,
+      "seconds": 0.7894597620033892,
+      "optimal": true,
+      "complete_flag": false,
+      "exhausted": false
+    }
+  ]
+}
