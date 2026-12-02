@@ -32,8 +32,11 @@ from src.utils.continuous_samplers import (
 from src.utils.continuous_samplers import quadratic_ellipsoid_axis
 from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
 from src.utils.quadratic_head import (
+    batched_quadratic_bootstrap,
     class_preserving_resample,
     fit_quadratic,
+    one_step_weights,
+    ordinary_resample,
     quadratic_committee,
     quadratic_objective,
     quadratic_weights,
@@ -298,3 +301,57 @@ def test_class_preserving_resample_keeps_singleton_classes():
         assert len(indices) == len(labels) + 3
         assert set(labels[indices].tolist()) == {0, 1, 2}
         assert 5 in set(indices.tolist())
+
+
+def _small_identity(classes: int = 4, width: int = 4) -> torch.Tensor:
+    identity = torch.zeros(classes * width, classes, dtype=torch.float64)
+    for class_index in range(classes):
+        identity[class_index * width : (class_index + 1) * width, class_index] = 1
+    return identity
+
+
+def test_ordinary_bootstrap_can_omit_a_singleton_class():
+    labels = np.array([0, 0, 0, 0, 0, 1])
+    rng = np.random.default_rng(1)
+    omitted = False
+    for _ in range(80):
+        sample = ordinary_resample(labels, rng)
+        assert sample.shape == (labels.shape[0],)
+        omitted = omitted or (1 not in set(labels[sample].tolist()))
+    assert omitted
+
+
+def test_batched_bootstrap_matches_the_row_loop():
+    generator = torch.Generator().manual_seed(11)
+    features = torch.randn(36, 16, generator=generator, dtype=torch.float64)
+    identity = _small_identity()
+    labels = torch.randint(0, 4, (36,), generator=generator)
+    labels_np = labels.numpy()
+    for anchored in (True, False):
+        loop_rng = np.random.default_rng(19)
+        batch_rng = np.random.default_rng(19)
+        members = []
+        for _ in range(16):
+            sample = class_preserving_resample(labels_np, loop_rng) if anchored else ordinary_resample(labels_np, loop_rng)
+            members.append(quadratic_weights(features[sample], labels[sample], identity))
+        batched, _seconds = batched_quadratic_bootstrap(
+            features, labels, identity, 16, batch_rng, anchored=anchored
+        )
+        assert torch.allclose(torch.stack(members), batched, atol=1e-8)
+
+
+def test_one_step_update_matches_a_full_refit():
+    generator = torch.Generator().manual_seed(13)
+    features = torch.randn(24, 16, generator=generator, dtype=torch.float64)
+    identity = _small_identity()
+    labels = torch.randint(0, 4, (24,), generator=generator)
+    labeled = features[:18]
+    labeled_labels = labels[:18]
+    candidates = features[18:]
+    candidate_labels = labels[18:]
+    updated = one_step_weights(labeled, labeled_labels, candidates, candidate_labels, identity)
+    for index in range(candidates.shape[0]):
+        combined = torch.cat([labeled, candidates[index : index + 1]], dim=0)
+        combined_labels = torch.cat([labeled_labels, candidate_labels[index : index + 1]], dim=0)
+        expected = quadratic_weights(combined, combined_labels, identity)
+        assert torch.allclose(updated[index], expected, atol=1e-8)

@@ -236,6 +236,150 @@ def quadratic_committee(
     }
 
 
+def ordinary_resample(labels: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Indices for an ordinary nonparametric bootstrap of length ``n``.
+
+    Rows are drawn with replacement. A class that is present in ``labels`` can
+    be absent from the result. ``class_preserving_resample`` is the anchored
+    alternative that appends one row from each observed class.
+    """
+    labels = np.asarray(labels)
+    return rng.choice(labels.shape[0], size=labels.shape[0], replace=True)
+
+
+def bootstrap_index_matrix(
+    labels: np.ndarray,
+    count: int,
+    rng: np.random.Generator,
+    anchored: bool,
+) -> np.ndarray:
+    """Draw ``count`` bootstrap index rows using the same generator calls as the loop."""
+    labels = np.asarray(labels)
+    rows = []
+    for _ in range(count):
+        if anchored:
+            rows.append(class_preserving_resample(labels, rng))
+        else:
+            rows.append(ordinary_resample(labels, rng))
+    return np.stack(rows)
+
+
+def _supports(identity: torch.Tensor) -> list[torch.Tensor]:
+    return [
+        torch.nonzero(identity[:, class_index] > 0.5, as_tuple=False).flatten()
+        for class_index in range(identity.shape[1])
+    ]
+
+
+def weights_from_multiplicities(
+    features: torch.Tensor,
+    labels: torch.Tensor,
+    identity: torch.Tensor,
+    multiplicities: torch.Tensor,
+    lam: float = LAM,
+) -> torch.Tensor:
+    """Ridge minimizers for many reweightings of the same labeled rows.
+
+    ``multiplicities`` has shape ``(n,)`` or ``(batch, n)``. The objective
+    denominator is the sum of each row. This is the multiplicity form of
+    ``quadratic_weights``: a bootstrap that repeats rows is the same linear
+    system as weighting those rows by their counts.
+    """
+    features = features.detach().to(dtype=torch.float64)
+    labels = labels.detach().to(dtype=torch.long)
+    identity = identity.detach().to(dtype=torch.float64)
+    single = multiplicities.ndim == 1
+    if single:
+        multiplicities = multiplicities[None, :]
+    multiplicities = multiplicities.to(dtype=torch.float64)
+    total = multiplicities.sum(dim=1)
+    if torch.any(total <= 0):
+        raise ValueError("every bootstrap row needs a positive total count")
+    classes = identity.shape[1]
+    weights = torch.zeros(multiplicities.shape[0], identity.shape[0], dtype=torch.float64)
+    one_hot = torch.nn.functional.one_hot(labels, num_classes=classes).to(dtype=torch.float64)
+    eye_cache = {}
+    for class_index, support in enumerate(_supports(identity)):
+        phi = features[:, support]
+        weighted = multiplicities[:, :, None] * phi[None, :, :]
+        gram = torch.einsum("bnp,nq->bpq", weighted, phi)
+        moment = torch.einsum("bnp,n->bp", weighted, one_hot[:, class_index])
+        width = support.numel()
+        eye = eye_cache.setdefault(width, torch.eye(width, dtype=torch.float64))
+        system = gram / total[:, None, None] + lam * eye
+        target = (moment / total[:, None]).unsqueeze(-1)
+        solved = torch.linalg.solve(system, target).squeeze(-1)
+        weights[:, support] = solved
+    return weights[0] if single else weights
+
+
+def batched_quadratic_bootstrap(
+    features: torch.Tensor,
+    labels: torch.Tensor,
+    identity: torch.Tensor,
+    count: int,
+    rng: np.random.Generator,
+    lam: float = LAM,
+    anchored: bool = True,
+) -> tuple[torch.Tensor, float]:
+    """Bootstrap committee via one batched ridge solve per class.
+
+    ``anchored=True`` is the class-preserving resample used by the pilot.
+    ``anchored=False`` is an ordinary nonparametric bootstrap. The weights match
+    ``quadratic_weights`` on the duplicated rows. The pilot's published times
+    used the Python loop; this function is the sufficient-statistic form.
+    """
+    started = time.perf_counter()
+    labels_np = labels.detach().cpu().numpy()
+    indices = bootstrap_index_matrix(labels_np, count, rng, anchored)
+    population = labels_np.shape[0]
+    counts = np.zeros((count, population), dtype=np.float64)
+    for row, sample in enumerate(indices):
+        counts[row] = np.bincount(sample, minlength=population)
+    weights = weights_from_multiplicities(features, labels, identity, torch.tensor(counts), lam)
+    return weights, time.perf_counter() - started
+
+
+def one_step_weights(
+    labeled_features: torch.Tensor,
+    labeled_labels: torch.Tensor,
+    candidate_features: torch.Tensor,
+    candidate_labels: torch.Tensor,
+    identity: torch.Tensor,
+    lam: float = LAM,
+) -> torch.Tensor:
+    """Exact ridge minimizer after appending one candidate to the labeled set.
+
+    The candidate label is used only in this retrospective update. It is not an
+    input to an acquisition score. Each class block receives the new outer
+    product because the Gram matrix sums over every example; only the
+    candidate's own class receives the new moment.
+    """
+    labeled_features = labeled_features.detach().to(dtype=torch.float64)
+    labeled_labels = labeled_labels.detach().to(dtype=torch.long)
+    candidate_features = candidate_features.detach().to(dtype=torch.float64)
+    candidate_labels = candidate_labels.detach().to(dtype=torch.long)
+    identity = identity.detach().to(dtype=torch.float64)
+    count = labeled_features.shape[0]
+    total = float(count + 1)
+    classes = identity.shape[1]
+    weights = torch.zeros(candidate_features.shape[0], identity.shape[0], dtype=torch.float64)
+    labeled_one_hot = torch.nn.functional.one_hot(labeled_labels, num_classes=classes).to(dtype=torch.float64)
+    candidate_one_hot = torch.nn.functional.one_hot(candidate_labels, num_classes=classes).to(dtype=torch.float64)
+    for class_index, support in enumerate(_supports(identity)):
+        phi = labeled_features[:, support]
+        gram = phi.T @ phi
+        moment = phi.T @ labeled_one_hot[:, class_index]
+        added = candidate_features[:, support]
+        gram_batch = gram[None, :, :] + added[:, :, None] * added[:, None, :]
+        moment_batch = moment[None, :] + added * candidate_one_hot[:, class_index : class_index + 1]
+        eye = torch.eye(support.numel(), dtype=torch.float64)
+        target = (moment_batch / total).unsqueeze(-1)
+        solved = torch.linalg.solve(gram_batch / total + lam * eye, target).squeeze(-1)
+        weights[:, support] = solved
+    return weights
+
+
 def quadratic_bootstrap(
     features: torch.Tensor,
     labels: torch.Tensor,
