@@ -31,11 +31,20 @@ from src.utils.continuous_samplers import (
 )
 from src.utils.continuous_samplers import quadratic_ellipsoid_axis
 from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
+from src.utils.quadratic_acquire import (
+    perturbation_energy,
+    normalized_auc,
+    predictive_score_variance,
+    ridge_leverage,
+    score_margins,
+    vectorized_bootstrap_counts,
+)
 from src.utils.quadratic_dense import (
     batched_dense_bootstrap,
     dense_committee,
     dense_objective,
     dense_weights,
+    dense_weights_from_multiplicities,
     fit_dense_quadratic,
     one_step_dense_weights,
 )
@@ -434,6 +443,67 @@ def test_dense_bootstrap_and_one_step_match_full_refits():
         combined_labels = torch.cat([labeled_labels, candidate_labels[index : index + 1]], dim=0)
         expected = dense_weights(combined, combined_labels, classes=3)
         assert torch.allclose(updated[index], expected, atol=1e-8)
+
+
+def test_normalized_auc_is_the_trapezoid_mean():
+    constant = np.full(161, 0.5)
+    assert abs(normalized_auc(constant, 40, 200) - 0.5) < 1e-12
+    ramp = np.arange(161, dtype=float)
+    assert abs(normalized_auc(ramp, 40, 200) - 80.0) < 1e-12
+    assert abs(normalized_auc(ramp, 40, 100) - 30.0) < 1e-12
+
+
+def test_margin_leverage_and_vectorized_bootstrap_match_their_definitions():
+    scores = torch.tensor([[0.9, 0.2, 0.1], [0.4, 0.4, 0.0], [0.3, 0.1, 0.2]], dtype=torch.float64)
+    margins = score_margins(scores)
+    assert torch.allclose(margins, torch.tensor([0.7, 0.0, 0.1], dtype=torch.float64))
+    generator = torch.Generator().manual_seed(30)
+    labeled = torch.randn(12, 5, generator=generator, dtype=torch.float64)
+    candidates = torch.randn(7, 5, generator=generator, dtype=torch.float64)
+    gram = (labeled.T @ labeled) / labeled.shape[0]
+    system = gram + 1e-4 * torch.eye(5, dtype=torch.float64)
+    inverse = torch.linalg.inv(system)
+    manual = torch.einsum("np,pq,nq->n", candidates, inverse, candidates)
+    assert torch.allclose(ridge_leverage(candidates, inverse), manual, atol=1e-10)
+    labels = torch.tensor([0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2])
+    counts = vectorized_bootstrap_counts(labels.numpy(), 6, np.random.default_rng(4), anchored=True)
+    assert np.allclose(counts.sum(axis=1), labels.shape[0] + 3)
+    assert np.all(counts[:, labels.numpy() == 0].sum(axis=1) >= 1)
+    ordinary = vectorized_bootstrap_counts(
+        np.array([0, 1, 1, 1, 1]), 40, np.random.default_rng(5), anchored=False
+    )
+    assert np.any(ordinary[:, 0] == 0)
+    features = torch.randn(12, 5, dtype=torch.float64)
+    for row in range(counts.shape[0]):
+        indices = np.repeat(np.arange(labels.shape[0]), counts[row].astype(int))
+        expected = dense_weights(features[indices], labels[indices], classes=3)
+        solved = dense_weights_from_multiplicities(
+            features, labels, torch.tensor(counts[row]), classes=3
+        )
+        assert torch.allclose(solved, expected, atol=1e-8)
+
+
+def test_rashomon_score_variance_matches_the_uniform_ellipsoid():
+    generator = torch.Generator().manual_seed(31)
+    features = torch.randn(18, 4, generator=generator, dtype=torch.float64)
+    labels = torch.randint(0, 2, (18,), generator=generator)
+    fit = fit_dense_quadratic(features, labels, classes=2, lam=1e-3)
+    committee = dense_committee(fit, 0.20, 800, np.random.default_rng(3), identity_members=20)
+    inverse = torch.linalg.inv(fit.system())
+    probes = torch.randn(6, 4, dtype=torch.float64)
+    formula = predictive_score_variance(probes, inverse, 0.20, fit.objective, fit.dimension)
+    delta = committee["weights"] - fit.weights
+    empirical = []
+    for class_index in range(2):
+        shifts = torch.einsum("mp,np->mn", delta[:, :, class_index], probes)
+        empirical.append(shifts.var(dim=0, unbiased=False))
+    empirical = torch.stack(empirical).mean(dim=0)
+    assert torch.allclose(empirical, formula, rtol=0.2, atol=1e-6)
+    eigenvalues, eigenvectors = torch.linalg.eigh(fit.gram)
+    pool = torch.cat([features, torch.randn(10, 4, dtype=torch.float64)], dim=0)
+    energy = perturbation_energy(eigenvalues, eigenvectors, pool, fit.lam)
+    assert abs(energy["quadratic_fraction_labeled_null"] + energy["quadratic_fraction_labeled_identified"] - 1) < 1e-12
+    assert energy["euclidean_fraction_labeled_null"] >= energy["quadratic_fraction_labeled_null"] - 1e-8
 
 
 def test_one_step_update_matches_a_full_refit():
