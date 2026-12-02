@@ -924,7 +924,7 @@ def run_dataset(root: Path, dataset: str) -> None:
     bundle = torch.load(bundle_path, map_location="cpu")
     identity = bundle["identity"].to(dtype=torch.float64)
     per_class = identity.sum(dim=0)
-    if identity.shape != (160, 10) or not torch.allclose(per_class, torch.full((10,), 16.0)):
+    if identity.shape != (160, 10) or not torch.allclose(per_class, torch.full((10,), 16.0, dtype=per_class.dtype)):
         raise RuntimeError(f"unexpected prototype mask {tuple(identity.shape)} {per_class.tolist()}")
     pool_features = feature_matrix(bundle, bundle["df_pool"])
     test_features = feature_matrix(bundle, bundle["df_test"])
