@@ -98,6 +98,146 @@ def _summarize(
     )
 
 
+def quadratic_ellipsoid_axis(fit: CenterFit, epsilon: float, degrees: float | None = 5.0) -> torch.Tensor:
+    """Scale factor whose draws have the uniform covariance of the quadratic ellipsoid.
+
+    The ellipsoid ``{δ : ½ δᵀ H δ ≤ ε f(ŵ)}`` is ``{δ : δᵀ A δ ≤ 1}`` with
+    ``A = H / (2 ε f(ŵ))``. A uniform point is ``A^{-1/2}`` times a uniform
+    unit-ball point, so its covariance is
+
+        ``2 ε f(ŵ) / (d + 2) * H^{-1}``.
+
+    A Student-t with ``degrees`` of freedom and scale matrix ``S`` has
+    covariance ``degrees / (degrees - 2) * S``. The returned factor ``L``
+    satisfies ``L Lᵀ = (degrees - 2) / degrees`` times that covariance, and a
+    draw ``L z / sqrt(χ²_ν / ν)`` therefore has the uniform-ellipsoid covariance.
+    ``degrees is None`` returns the Gaussian factor of the same covariance.
+    ``H^{-1}`` itself is the hit-and-run preconditioner, not this covariance.
+    """
+    if epsilon <= 0:
+        raise ValueError("epsilon must be a positive excess tolerance")
+    eigenvalues, eigenvectors = torch.linalg.eigh(fit.hessian)
+    if float(eigenvalues.min()) <= 0:
+        raise ValueError(f"Hessian is not positive definite; minimum eigenvalue {float(eigenvalues.min())}")
+    dimension = fit.weights.numel()
+    covariance_axis = (2.0 * epsilon * fit.objective) / (dimension + 2.0) / eigenvalues
+    if degrees is None:
+        axis = covariance_axis.sqrt()
+    else:
+        if degrees <= 2.0:
+            raise ValueError("Student-t degrees of freedom must exceed 2")
+        axis = (covariance_axis * (degrees - 2.0) / degrees).sqrt()
+    return (eigenvectors * axis) @ eigenvectors.T
+
+
+def inverse_hessian_student_axis(fit: CenterFit, degrees: float = 5.0) -> torch.Tensor:
+    """Student-t factor for the unscaled covariance ``H^{-1}``.
+
+    This is the ablation that treats the preconditioner as a proposal covariance.
+    """
+    eigenvalues, eigenvectors = torch.linalg.eigh(fit.hessian)
+    covariance_axis = 1.0 / eigenvalues
+    axis = (covariance_axis * (degrees - 2.0) / degrees).sqrt()
+    return (eigenvectors * axis) @ eigenvectors.T
+
+
+def location_scale_draws(
+    location: torch.Tensor,
+    factor: torch.Tensor,
+    count: int,
+    rng: np.random.Generator,
+    degrees: float | None = 5.0,
+) -> torch.Tensor:
+    """Draw ``location + L z`` or a Student-t with the same factor."""
+    gaussian = torch.tensor(rng.normal(size=(count, location.numel())), dtype=torch.float64)
+    if degrees is None:
+        return location + gaussian @ factor.T
+    chi = torch.tensor(rng.chisquare(degrees, size=count), dtype=torch.float64)
+    return location + gaussian @ factor.T / torch.sqrt(chi / degrees)[:, None]
+
+
+def proposal_containment(
+    fit: CenterFit,
+    epsilon: float,
+    draws: torch.Tensor,
+) -> dict:
+    """How many iid proposals land in the true sublevel set and in the ellipsoid."""
+    values = objective_value(fit.features, fit.labels, draws, fit.identity, fit.lam)
+    stretch = fit.stretch(epsilon)
+    delta = draws - fit.weights
+    quad = torch.einsum("md,df,mf->m", delta, stretch, delta)
+    bound = (1.0 + epsilon) * fit.objective
+    inside = values <= bound + 1e-5
+    return {
+        "count": int(draws.shape[0]),
+        "inside_sublevel_fraction": float(inside.double().mean()),
+        "inside_ellipsoid_fraction": float((quad <= 2.0 + 1e-4).double().mean()),
+        "quad_form_mean": float(quad.mean()),
+        "objective_mean": float(values.mean()),
+    }
+
+
+def independence_metropolis(
+    fit: CenterFit,
+    epsilon: float,
+    steps: int,
+    rng: np.random.Generator,
+    factor: torch.Tensor,
+    degrees: float = 5.0,
+    start: torch.Tensor | None = None,
+) -> dict:
+    """Independence Metropolis–Hastings with a fixed Student-t proposal.
+
+    The target is uniform on the true cross-entropy sublevel set. A proposal
+    outside that set is rejected. An interior proposal ``y`` is accepted from
+    ``x`` when ``log U < log q(x) - log q(y)``.
+    """
+    eigenvalues, eigenvectors = torch.linalg.eigh(factor @ factor.T)
+    axis = eigenvalues.clamp_min(1e-30).sqrt()
+    location = fit.weights
+    bound = (1.0 + epsilon) * fit.objective
+    point = location.clone() if start is None else start.detach().clone()
+    inside = 0
+    accepts = 0
+    ratio_rejects = 0
+    kept_quad = []
+    kept_slack = []
+    stretch = fit.stretch(epsilon)
+
+    def log_density(vector: torch.Tensor) -> float:
+        coordinates = eigenvectors.T @ (vector - location)
+        quad = float(torch.sum((coordinates / axis) ** 2))
+        dimension = vector.numel()
+        return -0.5 * (degrees + dimension) * math.log1p(quad / degrees)
+
+    for step in range(steps):
+        proposal = location_scale_draws(location, factor, 1, rng, degrees)[0]
+        value = _objective_at(fit, proposal)
+        if value <= bound + 1e-5:
+            inside += 1
+            log_ratio = log_density(point) - log_density(proposal)
+            if math.log(max(float(rng.random()), 1e-300)) < min(0.0, log_ratio):
+                point = proposal
+                accepts += 1
+            else:
+                ratio_rejects += 1
+        if step >= steps // 5:
+            delta = point - location
+            kept_quad.append(float(delta @ stretch @ delta))
+            kept_slack.append(normalized_slack(float(_objective_at(fit, point)), fit.objective, epsilon))
+    return {
+        "steps": int(steps),
+        "proposals_inside": inside,
+        "accepts": accepts,
+        "ratio_rejects": ratio_rejects,
+        "inside_fraction": inside / steps,
+        "acceptance_rate": accepts / steps,
+        "ratio_reject_rate": ratio_rejects / steps,
+        "retained_quad_mean": float(np.mean(kept_quad)) if kept_quad else None,
+        "retained_slack_mean": float(np.mean(kept_slack)) if kept_slack else None,
+    }
+
+
 def whitener(hessian: torch.Tensor) -> torch.Tensor:
     """Return H^{-1/2}. Requires every eigenvalue to be positive."""
     eigenvalues, eigenvectors = torch.linalg.eigh(hessian)

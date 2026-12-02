@@ -29,7 +29,9 @@ from src.utils.continuous_samplers import (
     split_rank_rhat,
     volume_points,
 )
+from src.utils.continuous_samplers import quadratic_ellipsoid_axis
 from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
+from src.utils.quadratic_head import fit_quadratic, quadratic_committee, quadratic_objective
 from src.vision.disjoint_split import label_budget, split_official_test, split_official_train
 
 
@@ -248,3 +250,33 @@ def test_line_profile_matches_the_objective_and_the_chord_is_feasible():
         assert detail["bracket_width"] < 1e-4
         assert detail["slack"] >= -1e-6
         assert profile.value(detail["position"]) <= bound + 1e-6
+
+
+def test_quadratic_head_is_exact_and_its_committee_stays_inside():
+    generator = torch.Generator().manual_seed(4)
+    features = torch.randn(60, 16, generator=generator, dtype=torch.float64)
+    identity = torch.zeros(16, 4, dtype=torch.float64)
+    for class_index in range(4):
+        identity[class_index * 4 : (class_index + 1) * 4, class_index] = 1
+    labels = torch.randint(0, 4, (60,), generator=generator)
+    fit = fit_quadratic(features, labels, identity)
+    assert fit.gradient_norm < 1e-8
+    vector = fit.weights.detach().requires_grad_(True)
+    quadratic_objective(features, labels, vector, identity, fit.lam).backward()
+    assert float(torch.linalg.vector_norm(vector.grad, ord=2)) < 1e-8
+    delta = torch.randn(16, dtype=torch.float64)
+    shifted = fit.weights + 0.3 * delta
+    direct = float(fit.value(shifted))
+    excess = float(fit.excess(shifted))
+    assert abs(direct - (fit.objective + excess)) < 1e-8
+    committee = quadratic_committee(fit, 0.20, 300, np.random.default_rng(1))
+    assert bool(torch.all(committee["inside_sublevel"]))
+    assert float(committee["quad_form"].max()) <= 2.0 + 1e-5
+    assert committee["identity_error"] < 1e-6
+    assert abs(float(committee["quad_form"].mean()) - 2.0 * 16 / 18) < 0.08
+    factor = quadratic_ellipsoid_axis(fit, 0.20, degrees=5.0)
+    covariance = (factor @ factor.T) * (5.0 / 3.0)
+    eigenvalues, eigenvectors = torch.linalg.eigh(fit.hessian)
+    rotated = eigenvectors.T @ covariance @ eigenvectors
+    expected = (2.0 * 0.20 * fit.objective) / (16 + 2) / eigenvalues
+    assert torch.allclose(torch.diagonal(rotated), expected, rtol=1e-6, atol=1e-8)
