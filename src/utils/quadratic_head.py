@@ -103,6 +103,50 @@ class QuadraticFit:
         return 0.5 * (delta * moved).sum(dim=-1)
 
 
+def quadratic_weights(
+    features: torch.Tensor,
+    labels: torch.Tensor,
+    identity: torch.Tensor,
+    lam: float = LAM,
+) -> torch.Tensor:
+    """Closed-form minimizer of the masked ridge objective.
+
+    This is the same weight vector ``fit_quadratic`` returns. It does not form
+    the Hessian, so committee refits can skip that factorization.
+    """
+    features = features.detach().to(dtype=torch.float64)
+    labels = labels.detach().to(dtype=torch.long)
+    identity = identity.detach().to(dtype=torch.float64)
+    count = features.shape[0]
+    classes = identity.shape[1]
+    weights = torch.zeros(identity.shape[0], dtype=torch.float64)
+    one_hot = torch.nn.functional.one_hot(labels, num_classes=classes).to(dtype=torch.float64)
+    for class_index in range(classes):
+        support = torch.nonzero(identity[:, class_index] > 0.5, as_tuple=False).flatten()
+        phi = features[:, support]
+        gram = (phi.T @ phi) / count
+        moment = (phi.T @ one_hot[:, class_index]) / count
+        eye = torch.eye(support.numel(), dtype=torch.float64)
+        weights[support] = torch.linalg.solve(gram + lam * eye, moment)
+    return weights
+
+
+def class_preserving_resample(labels: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Indices for a class-preserving bootstrap, not an ordinary one.
+
+    An ordinary nonparametric bootstrap draws ``n`` rows with replacement and
+    can omit a class. This draw first keeps one row chosen uniformly from each
+    class that is present, then appends an ordinary with-replacement sample of
+    length ``n``. The result has length ``n + C`` and contains every observed
+    class. The quadratic objective separates by class, so a missing class would
+    leave that block at the ridge solution ``w_c = 0``.
+    """
+    labels = np.asarray(labels)
+    anchors = [int(rng.choice(np.flatnonzero(labels == label))) for label in np.unique(labels)]
+    resampled = rng.choice(labels.shape[0], size=labels.shape[0], replace=True)
+    return np.concatenate([np.asarray(anchors, dtype=int), resampled])
+
+
 def fit_quadratic(
     features: torch.Tensor,
     labels: torch.Tensor,
@@ -113,21 +157,17 @@ def fit_quadratic(
     features = features.detach().to(dtype=torch.float64)
     labels = labels.detach().to(dtype=torch.long)
     identity = identity.detach().to(dtype=torch.float64)
+    weights = quadratic_weights(features, labels, identity, lam)
     count = features.shape[0]
     dimension = identity.shape[0]
     classes = identity.shape[1]
-    weights = torch.zeros(dimension, dtype=torch.float64)
     hessian = torch.zeros(dimension, dimension, dtype=torch.float64)
     one_hot = torch.nn.functional.one_hot(labels, num_classes=classes).to(dtype=torch.float64)
     for class_index in range(classes):
         support = torch.nonzero(identity[:, class_index] > 0.5, as_tuple=False).flatten()
         phi = features[:, support]
-        target = one_hot[:, class_index]
         gram = (phi.T @ phi) / count
-        moment = (phi.T @ target) / count
         eye = torch.eye(support.numel(), dtype=torch.float64)
-        solved = torch.linalg.solve(gram + lam * eye, moment)
-        weights[support] = solved
         block = 2.0 * gram + 2.0 * lam * eye
         rows, cols = torch.meshgrid(support, support, indexing="ij")
         hessian[rows, cols] = block
@@ -204,14 +244,16 @@ def quadratic_bootstrap(
     rng: np.random.Generator,
     lam: float = LAM,
 ) -> tuple[torch.Tensor, float]:
-    """Refit the quadratic objective on bootstrap resamples that keep every class."""
+    """Refit the quadratic objective on class-preserving bootstrap samples.
+
+    See ``class_preserving_resample``. This is not an ordinary nonparametric
+    bootstrap. Each member is the exact ridge minimizer on its resample, and
+    the committee is scored with the same vote entropy as Quadratic-UNREAL.
+    """
     started = time.perf_counter()
     labels_np = labels.detach().cpu().numpy()
     members = []
     for _ in range(count):
-        anchors = [int(rng.choice(np.flatnonzero(labels_np == label))) for label in np.unique(labels_np)]
-        resampled = rng.choice(labels_np.shape[0], size=labels_np.shape[0], replace=True)
-        sample = np.concatenate([np.asarray(anchors, dtype=int), resampled])
-        fitted = fit_quadratic(features[sample], labels[sample], identity, lam)
-        members.append(fitted.weights)
+        sample = class_preserving_resample(labels_np, rng)
+        members.append(quadratic_weights(features[sample], labels[sample], identity, lam))
     return torch.stack(members), time.perf_counter() - started

@@ -31,7 +31,13 @@ from src.utils.continuous_samplers import (
 )
 from src.utils.continuous_samplers import quadratic_ellipsoid_axis
 from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
-from src.utils.quadratic_head import fit_quadratic, quadratic_committee, quadratic_objective
+from src.utils.quadratic_head import (
+    class_preserving_resample,
+    fit_quadratic,
+    quadratic_committee,
+    quadratic_objective,
+    quadratic_weights,
+)
 from src.vision.disjoint_split import label_budget, split_official_test, split_official_train
 
 
@@ -280,3 +286,15 @@ def test_quadratic_head_is_exact_and_its_committee_stays_inside():
     rotated = eigenvectors.T @ covariance @ eigenvectors
     expected = (2.0 * 0.20 * fit.objective) / (16 + 2) / eigenvalues
     assert torch.allclose(torch.diagonal(rotated), expected, rtol=1e-6, atol=1e-8)
+    fast = quadratic_weights(features, labels, identity, fit.lam)
+    assert torch.allclose(fast, fit.weights, atol=1e-10)
+
+
+def test_class_preserving_resample_keeps_singleton_classes():
+    labels = np.array([0, 0, 0, 1, 1, 2])
+    rng = np.random.default_rng(0)
+    for _ in range(40):
+        indices = class_preserving_resample(labels, rng)
+        assert len(indices) == len(labels) + 3
+        assert set(labels[indices].tolist()) == {0, 1, 2}
+        assert 5 in set(indices.tolist())
