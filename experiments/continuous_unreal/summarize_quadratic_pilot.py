@@ -56,7 +56,7 @@ def series(history: list[dict], key: str) -> np.ndarray:
 
 def load_runs(result_dir: Path) -> dict:
     runs = {}
-    for dataset_dir in sorted(path for path in result_dir.iterdir() if path.is_dir()):
+    for dataset_dir in sorted(path for path in result_dir.iterdir() if path.name in {"cifar10", "stl10"}):
         dataset_runs = []
         for method, epsilon, name in METHODS:
             by_seed = {}
