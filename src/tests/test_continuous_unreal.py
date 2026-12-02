@@ -31,6 +31,14 @@ from src.utils.continuous_samplers import (
 )
 from src.utils.continuous_samplers import quadratic_ellipsoid_axis
 from src.utils.masked_head import fit_center, objective_value, regularizer_hessian
+from src.utils.quadratic_dense import (
+    batched_dense_bootstrap,
+    dense_committee,
+    dense_objective,
+    dense_weights,
+    fit_dense_quadratic,
+    one_step_dense_weights,
+)
 from src.utils.quadratic_head import (
     batched_quadratic_bootstrap,
     class_preserving_resample,
@@ -338,6 +346,94 @@ def test_batched_bootstrap_matches_the_row_loop():
             features, labels, identity, 16, batch_rng, anchored=anchored
         )
         assert torch.allclose(torch.stack(members), batched, atol=1e-8)
+
+
+def test_dense_quadratic_is_exact_and_its_committee_stays_inside():
+    generator = torch.Generator().manual_seed(21)
+    features = torch.randn(40, 8, generator=generator, dtype=torch.float64)
+    labels = torch.randint(0, 3, (40,), generator=generator)
+    fit = fit_dense_quadratic(features, labels, classes=3)
+    assert fit.gradient_norm < 1e-8
+    assert fit.dimension == 24
+    delta = 0.2 * torch.randn(8, 3, dtype=torch.float64)
+    shifted = fit.weights + delta
+    direct = float(dense_objective(features, labels, shifted, fit.lam))
+    assert abs(direct - (fit.objective + float(fit.excess(shifted)))) < 1e-8
+    fast = dense_weights(features, labels, classes=3, lam=fit.lam)
+    assert torch.allclose(fast, fit.weights, atol=1e-10)
+    committee = dense_committee(fit, 0.20, 300, np.random.default_rng(2), identity_members=300)
+    assert bool(torch.all(committee["inside_sublevel"]))
+    assert float(committee["quad_form"].max()) <= 2.0 + 1e-5
+    assert committee["identity_error"] < 1e-6
+    assert abs(float(committee["quad_form"].mean()) - 2.0 * 24 / 26) < 0.08
+
+
+def test_dense_null_space_sits_on_the_ridge_floor():
+    generator = torch.Generator().manual_seed(23)
+    features = torch.randn(5, 8, generator=generator, dtype=torch.float64)
+    labels = torch.tensor([0, 1, 2, 0, 1])
+    fit = fit_dense_quadratic(features, labels, classes=3, lam=1e-4)
+    assert abs(fit.minimum_eigenvalue - 2e-4) < 1e-8
+    floor = int(torch.sum(fit.eigenvalues <= 2e-4 * 1.01))
+    assert floor == 3
+
+
+def test_dense_committee_ranking_repeats_for_the_same_seed():
+    generator = torch.Generator().manual_seed(24)
+    features = torch.randn(30, 6, generator=generator, dtype=torch.float64)
+    labels = torch.randint(0, 3, (30,), generator=generator)
+    fit = fit_dense_quadratic(features, labels, classes=3)
+    candidates = torch.randn(12, 6, dtype=torch.float64)
+
+    def scores(seed: int) -> np.ndarray:
+        from scipy.stats import entropy
+
+        committee = dense_committee(fit, 0.10, 48, np.random.default_rng(seed))
+        logits = torch.einsum("np,mpc->mnc", candidates, committee["weights"])
+        predictions = logits.argmax(dim=-1).detach().cpu().numpy().T
+        counts = np.zeros((12, 3), dtype=np.int32)
+        grid = np.broadcast_to(np.arange(12)[:, None], predictions.shape)
+        np.add.at(counts, (grid.ravel(), predictions.ravel().astype(int)), 1)
+        probabilities = counts / 48
+        return entropy(probabilities.T)
+
+    assert np.allclose(scores(7), scores(7))
+    assert not np.allclose(scores(7), scores(9))
+
+
+def test_dense_bootstrap_and_one_step_match_full_refits():
+    generator = torch.Generator().manual_seed(22)
+    features = torch.randn(28, 6, generator=generator, dtype=torch.float64)
+    labels = torch.randint(0, 3, (28,), generator=generator)
+    labels_np = labels.numpy()
+    loop_rng = np.random.default_rng(5)
+    batch_rng = np.random.default_rng(5)
+    members = []
+    for _ in range(10):
+        sample = class_preserving_resample(labels_np, loop_rng)
+        members.append(dense_weights(features[sample], labels[sample], classes=3))
+    batched, _seconds = batched_dense_bootstrap(features, labels, 3, 10, batch_rng, anchored=True)
+    assert torch.allclose(torch.stack(members), batched, atol=1e-8)
+    ordinary_loop = np.random.default_rng(6)
+    ordinary_batch = np.random.default_rng(6)
+    ordinary_members = []
+    for _ in range(8):
+        sample = ordinary_resample(labels_np, ordinary_loop)
+        ordinary_members.append(dense_weights(features[sample], labels[sample], classes=3))
+    ordinary, _seconds = batched_dense_bootstrap(
+        features, labels, 3, 8, ordinary_batch, anchored=False
+    )
+    assert torch.allclose(torch.stack(ordinary_members), ordinary, atol=1e-8)
+    labeled = features[:20]
+    labeled_labels = labels[:20]
+    candidates = features[20:]
+    candidate_labels = labels[20:]
+    updated = one_step_dense_weights(labeled, labeled_labels, candidates, candidate_labels, classes=3)
+    for index in range(candidates.shape[0]):
+        combined = torch.cat([labeled, candidates[index : index + 1]], dim=0)
+        combined_labels = torch.cat([labeled_labels, candidate_labels[index : index + 1]], dim=0)
+        expected = dense_weights(combined, combined_labels, classes=3)
+        assert torch.allclose(updated[index], expected, atol=1e-8)
 
 
 def test_one_step_update_matches_a_full_refit():
