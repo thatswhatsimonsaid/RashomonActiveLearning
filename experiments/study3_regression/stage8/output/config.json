@@ -1,0 +1,41 @@
+{
+  "bootstrap_draws": 20,
+  "bootstrap_max_trees": 200,
+  "breal_beta": 1.0,
+  "budget": 20,
+  "curve_reps": 20,
+  "depth": 2,
+  "diagnostic_noise_draws": 4,
+  "diagnostic_pool": 50,
+  "diagnostic_reps": 10,
+  "diagnostic_test": 300,
+  "epsilon_grid": [
+    0.2,
+    0.5,
+    1.0
+  ],
+  "epsilon_reps": 12,
+  "frozen_extensions": [
+    "ivr_rashomon",
+    "ivr_bootstrap"
+  ],
+  "ivr": "A(x) = mean_z K(x,z)^2 / (K(x,x) + sigma^2), K the committee predictive covariance, sigma^2 = SSE/n of the optimal tree",
+  "lambda": 0.01,
+  "n0": 20,
+  "pool": 100,
+  "primary_epsilon": 0.5,
+  "quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "rashomon_max_trees": 50000,
+  "reference": "pool",
+  "rf_trees": 40,
+  "seed_curves": 82542,
+  "seed_diagnostic": 81542,
+  "seed_epsilon": 83542,
+  "sigma_floor": 1e-08,
+  "test": 400,
+  "time_limit": 8.0
+}
