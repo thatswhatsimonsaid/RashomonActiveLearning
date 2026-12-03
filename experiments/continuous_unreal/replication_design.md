@@ -1,6 +1,6 @@
 # Quadratic-UNREAL replication design
 
-Status: design for review. No representation training and no trajectory array are submitted with this document. The cross-entropy Continuous-UNREAL pilot stays paused (`continuous_pilot_allowed` remains false).
+Status: approved and implemented. The cross-entropy Continuous-UNREAL pilot stays paused (`continuous_pilot_allowed` remains false). Training and trajectories are submitted only after the split audit, the synthetic committee and bootstrap checks, and, for each dataset, a smoke test. A smoke failure holds that dataset's trajectories and leaves the other datasets running.
 
 The two-dataset study is frozen. Its trajectories, comparison, pilot, mechanism study, dense-head study, validation, and checkpoints stay where they are. This design does not reread them to choose a dataset, a backbone, or an epsilon.
 
@@ -13,7 +13,7 @@ Exact uniform Quadratic-UNREAL at the prespecified ε = 0.10 has a paired fresh-
 - Exact uniform sampling of the quadratic Rashomon set, masked and dense, with λ = 1e-4 on the squared Euclidean norm.
 - The same predictor in every arm: the exact ridge minimizer, refit after each acquired image.
 - The nine acquisition settings: random, ordinary bootstrap, anchored bootstrap, margin on the fitted scores, ridge leverage, and Quadratic-UNREAL at 0.05, 0.10, 0.20, and 0.50.
-- ε = 0.10 versus random as the primary contrast. The sweep is reported in full and does not replace 0.10.
+- ε = 0.10 is the prespecified UNREAL setting. The primary family is four equal-weight tests, Holm-adjusted together: ε = 0.10 versus random and ε = 0.10 versus ordinary bootstrap, separately on the masked head and the dense head. Anchored bootstrap, margin, and ridge leverage are secondary. The epsilon sweep is reported in full and does not replace 0.10.
 - The labeling path from 40 to 200, one image per query.
 - Committee sizes from the finished study: 1,024 for the masked head and both bootstraps, 8,192 for dense Quadratic-UNREAL. A Spearman diagnostic is recorded for every new representation and does not change these sizes. The CIFAR-10 dense shortfall at 8,192 (minimum replicate Spearman 0.9495) stays on the record.
 - SqueezeNet 1.0, ImageNet initialization, the verify schedule, 16 prototypes per class, 56-pixel images, and `class_specific=False`, which is the configuration of the frozen CIFAR-10 and STL-10 checkpoints.
@@ -47,15 +47,15 @@ The representation-label budget is the official training split minus 1,500 image
 
 CIFAR-10, STL-10, and Fashion-MNIST use photographs or drawings that are not ImageNet images. Their class names overlap ImageNet categories. SVHN, MNIST, KMNIST, and USPS do not share ImageNet image identity.
 
-The primary analysis keeps all nine datasets and records this overlap as a covariate. A sensitivity recomputes the two co-primary means after removing Imagenette and Imagewoof. That sensitivity is declared here, before any run. It does not extend to any other dataset.
+The primary analysis keeps all nine datasets and records this overlap as a covariate. A sensitivity recomputes the four primary tests after removing Imagenette and Imagewoof. That sensitivity is declared here, before any run. It does not extend to any other dataset. Representation-training labels are reported separately from the 40–200 active-learning budget.
 
 ## Independent replicates, and how independent the images are
 
-Proposed size: R = 4 representation replicates and S = 5 active-learning seeds nested in each replicate. Split seeds are 11, 12, 13, and 14, distinct from the frozen study's split seed 0. Each seed redraws the pool, the validation slice, and the representation-training remainder, then trains a new ProtoPNet. The five active-learning seeds are 0–4 inside that fixed pool. All nine acquisition settings and both heads share the initial 40, the pool, the test images, and the objective. Ties stay uniform among exact maxima.
+R = 4 representation replicates and S = 5 active-learning seeds nested in each replicate. Replicate indices are 0, 1, 2, and 3. Splitting, representation training, initial labeled-set selection, acquisition, and the pool-row shuffle each have their own SHA-256 stream under the prefix `vreal-replication-v1`. Those streams are distinct from each other and from the frozen study's split seed 0. The trainer's hardcoded seed 1234 is replaced, only on this path, by the training stream. The frozen call is not patched. One training is run per split. The replicate variance mixes the pool composition, the training-set composition, and the optimization draw.
 
-R = 4 is the proposed outer sample because the independent unit of the new claim is the representation-and-pool replicate, and because the GPU cap below is the planning constraint. It is not chosen from an accuracy target. S = 5 estimates the within-replicate seed dispersion. The frozen 25-seed intervals stay the record of seed noise on one pool; they are not reused as replicates.
+The five active-learning seeds are 0–4 inside a fixed pool. All nine acquisition settings and both heads share the initial 40, the pool, the test images, and the objective. Ties stay uniform among exact maxima. Intervals average seeds inside a replicate and then average replicates. The seeds are not independent replicates.
 
-`train_vanilla_cosine.run` currently fixes `SEED = 1234` inside the function. Before any launch, an optional seed argument has to be threaded through, defaulting to 1234 so the frozen call is unchanged. The replication will set that seed equal to the split seed. One training is run per split. The replicate variance therefore mixes three sources: which images sit in the pool, which images sit in representation training, and the optimization draw. A crossed design with two trainings on each split would separate the optimization draw, at twice the GPU cost. That crossed design is not part of this proposal.
+R = 4 is the outer sample because the independent unit is the representation-and-pool replicate, within the GPU cap below. It is not chosen from an accuracy target. The frozen 25-seed intervals stay the record of seed noise on one pool.
 
 Independent splits still share images. For a class of size N and a pool of 100, two independent pools have expected intersection 10,000 / N. Expected pairwise pool overlap:
 
@@ -75,27 +75,19 @@ On CIFAR-10 the pools are nearly distinct, while two representation-training set
 
 ## Estimands
 
-Let δ_{d,h,r,s} be the paired difference, in percentage points, of normalized accuracy AULC on labels 40 through 200 between ε = 0.10 and random, for dataset d, head h, replicate r, and active-learning seed s.
+Let δ_{d,h,r,s}(baseline) be the paired difference of normalized accuracy AULC on labels 40 through 200 between ε = 0.10 and a baseline, for dataset d, head h, replicate r, and active-learning seed s.
 
-The replicate summary is the mean over the S seeds. The dataset estimate Δ_{d,h} is the mean of the R replicate summaries. The co-primary estimands are the equal-weight means across the nine datasets,
+The replicate summary is the mean over its completed seeds. The dataset estimate is the mean of its replicate summaries. The equal-weight mean averages the included datasets. Datasets are this closed set of nine. Dataset-level t intervals, on the replicate means, are reported for every dataset and are not a second multiplicity gate.
 
-μ_h = (1/9) Σ_d Δ_{d,h},
-
-one for the masked head and one for the dense head. Datasets are a fixed closed set. μ_h is the average on these nine, with each dataset weighted equally, under new draws of the representation, the pool, and the nested seeds. It is not an average over a future population of vision tasks.
-
-Dataset-level intervals use a one-sample t on the R replicate means, degrees of freedom R − 1 = 3. The critical value is 3.182. This interval follows the representation and the pool. The active-learning seeds enter through the replicate mean.
-
-The co-primary test treats the nine dataset estimates as independent. The variance of μ_h is the average of the nine dataset variances of Δ_{d,h}. Degrees of freedom use the Satterthwaite approximation from those nine variance estimates. Holm adjustment is applied across the two heads. A nested bootstrap percentile interval, 10,000 draws, resampling replicates and then seeds inside the drawn replicate, is reported beside the t interval. The prespecified decision follows the Satterthwaite t test. When the bootstrap interval and the t interval disagree about zero, both are written down.
-
-The same estimator is used for the secondary families below. Squared-error differences and threshold differences do not enter the accuracy families.
+The primary tests are the four equal-weight means: masked and dense, each versus random and versus ordinary bootstrap. Their four two-sided Satterthwaite p-values are Holm-adjusted together. A replicate enters the dataset mean when at least 3 of its 5 seeds finished as a paired comparison. A dataset enters the equal-weight mean when at least 2 replicates enter. A dataset that misses that bar is reported and omitted. The denominator is the number of included datasets.
 
 ### Families, in order
 
-1. Co-primary, Holm across 2. Equal-weight μ_h for ε = 0.10 minus random, separately by head.
-2. Dataset report, Holm across 18. The nine-by-two values of Δ_{d,h} for the same contrast. Every dataset and both signs are reported.
-3. Competitors, Holm across 8. Equal-weight mean of ε = 0.10 minus ordinary bootstrap, anchored bootstrap, margin, and ridge leverage, separately by head.
+1. Primary, Holm across 4. Equal-weight ε = 0.10 minus random, and ε = 0.10 minus ordinary bootstrap, separately by head.
+2. Dataset report. The same contrasts, with a t interval on each dataset's replicate means. These intervals are unadjusted.
+3. Secondary, Holm across 6. Equal-weight ε = 0.10 minus anchored bootstrap, margin, and ridge leverage, separately by head.
 4. Epsilon sweep, Holm across 4 within each head. Equal-weight mean of each of 0.05, 0.10, 0.20, and 0.50 minus random. The sweep does not change the primary setting.
-5. Sensitivity. Families 1–4 recomputed on the seven datasets other than Imagenette and Imagewoof. This is a separate report, not a replacement of the nine-dataset primary.
+5. Sensitivity. The four primary tests recomputed on the included datasets other than Imagenette and Imagewoof.
 
 ### Secondary outcomes
 
@@ -105,7 +97,7 @@ Threshold attainment uses a target computed from the random arm of the same seed
 
 T_{d,r,s} = A_random(40) + 0.5 (A_random(200) − A_random(40)).
 
-When the random arm ends at or below its value at 40 labels, the target is the random accuracy at 200. The hitting time is the first label count at which the curve reaches the target. A curve that never reaches it scores 201. The estimand is the paired difference of these horizon scores. Reach counts (both, only ε = 0.10, only the comparison arm, neither) are reported with the mean. The absolute thresholds from the frozen study, 0.65 / 0.70 / 0.72 on CIFAR-10 and 0.50 / 0.55 / 0.56 on STL-10, are a continuity check on those two datasets only.
+When the random arm ends at or below its value at 40 labels, the target is the random accuracy at 200. The hitting time is the first label count at which the curve reaches the target. A curve that never reaches it scores 201. The estimand is the paired difference of these horizon scores, aggregated at the replicate level like the accuracy area.
 
 ### Variance components
 
@@ -134,13 +126,14 @@ Measured costs, from the frozen study, used as the planning rates:
 | ProtoPNet training | 9 × 4 = 36 | 2 h GPU cap | 72 GPU-hours at the cap |
 | Bundle, geometry, stability | 36 | 40 min CPU | 24 CPU-hours |
 | Trajectory tasks | 9 × 4 × 5 = 180 | 30 min CPU | 90 CPU-hours |
-| Trajectory wall clock at 10-way concurrency | 18 waves | 30 min | about 9 hours |
+| Trajectory wall clock | 20 tasks per dataset, 2 at a time | 30 min | about 5 hours after that dataset's training |
 
 The committee cost depends on the pool size (1,000), the 160-dimensional representation, and the committee size. Those are the same on every dataset, so the 30-minute rate is the planning figure for all nine. Featurizing the official test is extra and is covered by the 40-minute bundle allowance.
 
-## Before a launch, and only after this plan is accepted
+## Execution rules
 
-- Add the optional trainer seed, default 1234.
-- Extend the disjoint trainer and the bundle builder from CIFAR-10 and STL-10 to the other seven datasets, writing a new output directory and refusing the frozen directories.
-- Keep `continuous_pilot_allowed` false.
-- Submit nothing from this document.
+Checkpoint selection, declared before any new accuracy is observed: `PPNXT_MIN_SAVE=0`, so the logger threshold does not drop a finished run. Among the saved files, a last-only checkpoint outranks a project checkpoint, and within a phase the higher validation accuracy in the filename wins. Pool accuracy and test accuracy are not inputs.
+
+The shared augmentation is the frozen CIFAR-10 geometric augmentation, including horizontal flip, on every dataset. Committee sizes stay at 1,024 and 8,192. Each dataset's smoke records a Spearman correlation of two committees at those sizes. An undefined correlation or a membership failure stops that dataset. A finite correlation below 0.95 is reported and does not change the size or stop the run.
+
+A technical failure is a crash, a missing checkpoint, a failed smoke, or a replicate that does not reach the seed minimum above. The job logs the failure and the remaining datasets continue. `continuous_pilot_allowed` stays false. Outputs stay under `models/replication/` and `results/study_vision_continuous/quadratic_replication/`.
