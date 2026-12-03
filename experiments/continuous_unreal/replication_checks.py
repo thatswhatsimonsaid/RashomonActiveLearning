@@ -69,11 +69,14 @@ def assert_multiplicity_matches_refit(features: torch.Tensor, labels: torch.Tens
     for kind, anchored in (("masked", False), ("dense", True)):
         counts = vectorized_bootstrap_counts(labels_np, 1, np.random.default_rng(19 + anchored), anchored)[0]
         repeats = np.repeat(np.arange(labels_np.shape[0]), counts.astype(int))
+        multiplicity = torch.tensor(counts)
         if kind == "masked":
-            solved = weights_from_multiplicities(features, labels, identity, torch.tensor(counts))[0]
+            solved = weights_from_multiplicities(features, labels, identity, multiplicity)
             refit = quadratic_weights(features[repeats], labels[repeats], identity)
         else:
-            solved = dense_weights_from_multiplicities(features, labels, torch.tensor(counts), int(identity.shape[1]))[0]
+            solved = dense_weights_from_multiplicities(
+                features, labels, multiplicity, int(identity.shape[1])
+            )
             refit = fit_dense_quadratic(features[repeats], labels[repeats], int(identity.shape[1])).weights
         if not torch.allclose(solved, refit, atol=1e-8, rtol=1e-6):
             gap = float(torch.max(torch.abs(solved - refit)))
