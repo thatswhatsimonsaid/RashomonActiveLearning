@@ -1,0 +1,326 @@
+{
+  "0.2": {
+    "ivr_e0.2": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 11.061108899803884,
+        "low": 8.74722443352945,
+        "mean": 9.904166666666667,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2714552887568267,
+        "low": 0.1824293618527193,
+        "mean": 0.22694232530477298,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": false,
+        "high": 0.46345632021650945,
+        "low": 0.21987701311682378,
+        "mean": 0.3416666666666666,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.21291227461497614,
+        "low": 0.1282054831886416,
+        "mean": 0.17055887890180887,
+        "n": 12
+      }
+    },
+    "paired_ivr_minus_unreal": {
+      "integrated": {
+        "contains_zero": true,
+        "high": 0.0052604633095808834,
+        "low": -0.007659350152411409,
+        "mean": -0.0011994434214152628,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": true,
+        "high": 0.012378474726765147,
+        "low": -0.010136054205912593,
+        "mean": 0.0011212102604262776,
+        "n": 12
+      }
+    },
+    "unreal_e0.2": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 11.099590383248268,
+        "low": 8.625409616751734,
+        "mean": 9.8625,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2724561205490952,
+        "low": 0.1838274169032812,
+        "mean": 0.2281417687261882,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.21448665510519987,
+        "low": 0.1243886821775654,
+        "mean": 0.16943766864138263,
+        "n": 12
+      }
+    }
+  },
+  "0.5": {
+    "ivr_e0.5": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 16.940925847993196,
+        "low": 10.442407485340143,
+        "mean": 13.691666666666668,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2611947623462592,
+        "low": 0.16633235904126037,
+        "mean": 0.2137635606937598,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": false,
+        "high": 0.4356732311623261,
+        "low": 0.264326768837674,
+        "mean": 0.35000000000000003,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.21768933982287217,
+        "low": 0.13170411916963795,
+        "mean": 0.17469672949625506,
+        "n": 12
+      }
+    },
+    "paired_ivr_minus_unreal": {
+      "integrated": {
+        "contains_zero": true,
+        "high": 0.014660017979593997,
+        "low": -0.006451081620194861,
+        "mean": 0.004104468179699569,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": true,
+        "high": 0.018066725917852283,
+        "low": -0.013958063573669037,
+        "mean": 0.002054331172091623,
+        "n": 12
+      }
+    },
+    "unreal_e0.5": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 16.200841500160383,
+        "low": 10.715825166506285,
+        "mean": 13.458333333333334,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2523287728609225,
+        "low": 0.166989412167198,
+        "mean": 0.20965909251406026,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.21672766442025138,
+        "low": 0.12855713222807547,
+        "mean": 0.17264239832416342,
+        "n": 12
+      }
+    }
+  },
+  "1.0": {
+    "ivr_e1": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 65.36414778212527,
+        "low": 23.1275188845414,
+        "mean": 44.24583333333334,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2737088979964333,
+        "low": 0.18344940298445694,
+        "mean": 0.2285791504904451,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": false,
+        "high": 0.543466713016263,
+        "low": 0.3648666203170701,
+        "mean": 0.4541666666666666,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.2177070019774504,
+        "low": 0.13009004003038488,
+        "mean": 0.17389852100391764,
+        "n": 12
+      }
+    },
+    "paired_ivr_minus_unreal": {
+      "integrated": {
+        "contains_zero": true,
+        "high": 0.02631079523449343,
+        "low": -0.011064434880804525,
+        "mean": 0.007623180176844452,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": true,
+        "high": 0.0204293216183378,
+        "low": -0.029166824288558307,
+        "mean": -0.004368751335110252,
+        "n": 12
+      }
+    },
+    "unreal_e1": {
+      "approximate_fraction": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "committee_size": {
+        "contains_zero": false,
+        "high": 61.50682246892684,
+        "low": 24.15984419773984,
+        "mean": 42.83333333333334,
+        "n": 12
+      },
+      "integrated": {
+        "contains_zero": false,
+        "high": 0.2535848096062991,
+        "low": 0.18832713102090232,
+        "mean": 0.2209559703136007,
+        "n": 12
+      },
+      "ivr_disagreement_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "n": 12,
+      "sigma_fallback_rate": {
+        "contains_zero": true,
+        "high": 0.0,
+        "low": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "terminal": {
+        "contains_zero": false,
+        "high": 0.2150080679795099,
+        "low": 0.14152647669854596,
+        "mean": 0.17826727233902792,
+        "n": 12
+      }
+    }
+  }
+}
