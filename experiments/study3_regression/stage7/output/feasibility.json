@@ -1,0 +1,551 @@
+{
+  "config": {
+    "seed_confirm": 71542,
+    "seed_complex": 71543,
+    "seed_real": 71544,
+    "reps_confirm": 100,
+    "reps_complex": 30,
+    "reps_real": 20,
+    "n0": 20,
+    "pool": 100,
+    "budget": 20,
+    "test": 400,
+    "lambda": 0.01,
+    "quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "primary_epsilon": 0.5,
+    "historical_epsilon": 1.0,
+    "breal_beta": 1.0,
+    "learner_depths": [
+      2,
+      3
+    ],
+    "complex_noise": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "complex_features": 5,
+    "complex_signal": 3,
+    "complex_irrelevant": 2,
+    "gaussian": {
+      "name": "gaussian_noise",
+      "n_features": 2,
+      "alpha": 0.0,
+      "phi": 0.5
+    },
+    "bootstrap_draws": 20,
+    "bootstrap_max_trees": 200,
+    "rashomon_max_trees": 50000,
+    "time_limit": 8.0,
+    "rf_trees": 40,
+    "confirmation_criterion": "The Stage 6 terminal separation is replicated for a baseline when the new paired 95% interval for UNREAL at epsilon 0.5 minus that baseline, at 40 labels, lies entirely below zero. The integrated non-separation is replicated when the integrated interval contains zero. The two samples are not pooled. An interval that contains zero is not equivalence.",
+    "stage6_seed_stream": "[1542, gaussian dgp index 2, rep, 0] for reps 0..29",
+    "objective": "J = SSE + lambda * SST * n_leaves; BREAL weights use J/SST",
+    "final_predictor": "single optimal tree: lowest J, fewer leaves, structure text",
+    "thresholds": "quantiles of the initial labeled features and the pool only, frozen"
+  },
+  "learner_depth_stage6": 2,
+  "confirmation_query": {
+    "unreal_e0.5": {
+      "seconds": 0.010293106999597512,
+      "choice": 14,
+      "exact_fits": 1,
+      "acquisition_fits": 1,
+      "approximate_fits": 0,
+      "committee_size": 11.0,
+      "error": null,
+      "solver_seconds": 0.005021764001867268
+    },
+    "bootstrap_rand": {
+      "seconds": 0.015594609998515807,
+      "choice": 42,
+      "exact_fits": 20,
+      "acquisition_fits": 20,
+      "approximate_fits": 0,
+      "committee_size": null,
+      "error": null,
+      "solver_seconds": 0.013117189995682565
+    },
+    "n_columns": 6
+  },
+  "confirmation_one_rep_seconds": 0.8216529829987849,
+  "confirmation_one_rep_failed": false,
+  "confirmation_estimated_wall_seconds": 20.54132457496962,
+  "complexity_phi0": [
+    {
+      "phi": 0.0,
+      "depth": 2,
+      "seconds": 1.1052549550004187,
+      "failed": false,
+      "error": null,
+      "n_columns": 15,
+      "initial_committee": {
+        "0.5": {
+          "size": 15,
+          "exact": true,
+          "exhausted": true,
+          "hit_cap": false,
+          "optimal": true,
+          "failed": false,
+          "seconds": 0.0023885039991000667,
+          "error": null,
+          "signatures": 14
+        },
+        "1": {
+          "size": 158,
+          "exact": true,
+          "exhausted": true,
+          "hit_cap": false,
+          "optimal": true,
+          "failed": false,
+          "seconds": 0.017551097000250593,
+          "error": null,
+          "signatures": 147
+        }
+      },
+      "cuts": {
+        "min_abs_cut_on_signal": 0.060635428711606335,
+        "signal_cuts": [
+          [
+            -0.5962279493191177,
+            0.12665308107485393,
+            0.6338815565617314
+          ],
+          [
+            -0.5613917772369238,
+            0.060635428711606335,
+            0.5467970051980864
+          ],
+          [
+            -0.9166063730150777,
+            -0.1734300825007446,
+            0.5535500436980659
+          ]
+        ],
+        "any_cut_exactly_zero": false
+      },
+      "method_seconds": {
+        "passive": 0.02079454700651695,
+        "rf_qbc": 0.020216773002175614,
+        "bootstrap_rand": 0.3222375330187788,
+        "igs": 0.020499412010394735,
+        "unreal_e0.5": 0.18728425701192464
+      },
+      "method_failures": {
+        "passive": null,
+        "rf_qbc": null,
+        "bootstrap_rand": null,
+        "igs": null,
+        "unreal_e0.5": null
+      }
+    },
+    {
+      "phi": 0.0,
+      "depth": 3,
+      "seconds": 28.86692627699813,
+      "failed": false,
+      "error": null,
+      "n_columns": 15,
+      "initial_committee": {
+        "0.5": {
+          "size": 6876,
+          "exact": true,
+          "exhausted": true,
+          "hit_cap": false,
+          "optimal": true,
+          "failed": false,
+          "seconds": 0.7276667500009353,
+          "error": null,
+          "signatures": 6059
+        },
+        "1": {
+          "size": 50000,
+          "exact": false,
+          "exhausted": false,
+          "hit_cap": true,
+          "optimal": true,
+          "failed": false,
+          "seconds": 5.3990927310005645,
+          "error": null,
+          "signatures": 41722
+        }
+      },
+      "cuts": {
+        "min_abs_cut_on_signal": 0.060635428711606335,
+        "signal_cuts": [
+          [
+            -0.5962279493191177,
+            0.12665308107485393,
+            0.6338815565617314
+          ],
+          [
+            -0.5613917772369238,
+            0.060635428711606335,
+            0.5467970051980864
+          ],
+          [
+            -0.9166063730150777,
+            -0.1734300825007446,
+            0.5535500436980659
+          ]
+        ],
+        "any_cut_exactly_zero": false
+      },
+      "method_seconds": {
+        "passive": 0.03693310399830807,
+        "rf_qbc": 0.054720235988497734,
+        "bootstrap_rand": 1.0599637950253964,
+        "igs": 0.0421212920009566,
+        "unreal_e0.5": 18.56327291800335
+      },
+      "method_failures": {
+        "passive": null,
+        "rf_qbc": null,
+        "bootstrap_rand": null,
+        "igs": null,
+        "unreal_e0.5": null
+      }
+    }
+  ],
+  "complexity_estimated_wall_seconds": 1732.0155766198877,
+  "catalog": [
+    {
+      "name": "airquality",
+      "n": 111,
+      "p": 16,
+      "xhash": "e162a78853ec779aa8d4c66c0da2f214a279f1ad"
+    },
+    {
+      "name": "yacht",
+      "n": 308,
+      "p": 35,
+      "xhash": "d3bba10e442f3a095956fbe20cb48907a4733278"
+    },
+    {
+      "name": "sync",
+      "n": 557,
+      "p": 12,
+      "xhash": "89cc801e594595da236b3feb8b43f7ff8dccc676"
+    },
+    {
+      "name": "enb-cool",
+      "n": 768,
+      "p": 27,
+      "xhash": "c374a39ad608290866d7a67fb2387aac6a031c9b"
+    },
+    {
+      "name": "concrete-slump",
+      "n": 103,
+      "p": 7,
+      "xhash": "7b5d5c2fbb69277483ec3439b0eeffa35412b8dd"
+    },
+    {
+      "name": "enb-heat",
+      "n": 768,
+      "p": 27,
+      "xhash": "c374a39ad608290866d7a67fb2387aac6a031c9b"
+    },
+    {
+      "name": "servo",
+      "n": 167,
+      "p": 15,
+      "xhash": "61a145093a675a5a7dbb612b33577595b6d9ff9f"
+    },
+    {
+      "name": "optical",
+      "n": 640,
+      "p": 29,
+      "xhash": "d22a74f768e94c6d265e0721b54196ee31680d3a"
+    },
+    {
+      "name": "real-estate",
+      "n": 414,
+      "p": 18,
+      "xhash": "713f1f9d22c74ef9c0656e58db2598cb0b76a825"
+    },
+    {
+      "name": "autompg",
+      "n": 392,
+      "p": 9,
+      "xhash": "3a764f8358885651d241e663a451908af7de595b"
+    },
+    {
+      "name": "concrete",
+      "n": 1030,
+      "p": 8,
+      "xhash": "1c0599fd4183541bfbc9b481e37206336d2f3ff5"
+    },
+    {
+      "name": "concrete-flow",
+      "n": 103,
+      "p": 7,
+      "xhash": "7b5d5c2fbb69277483ec3439b0eeffa35412b8dd"
+    },
+    {
+      "name": "cps",
+      "n": 534,
+      "p": 16,
+      "xhash": "0817a6c42cb52b921aabb9dd60a9925d7e9a6ceb"
+    },
+    {
+      "name": "no2",
+      "n": 500,
+      "p": 7,
+      "xhash": "b8a7dc8d02fa1727d44956069a93c6a7a38a4dcc"
+    },
+    {
+      "name": "concrete-cs",
+      "n": 103,
+      "p": 7,
+      "xhash": "7b5d5c2fbb69277483ec3439b0eeffa35412b8dd"
+    },
+    {
+      "name": "pm10",
+      "n": 500,
+      "p": 7,
+      "xhash": "2b8dd30a48d628904f4931a5897ebf84ace9d10c"
+    }
+  ],
+  "eligible_order": [
+    "concrete-cs",
+    "autompg",
+    "no2",
+    "pm10",
+    "sync",
+    "concrete"
+  ],
+  "bridge_timing": [
+    {
+      "dataset": "concrete-cs",
+      "n": 103,
+      "p": 7,
+      "n_columns": 21,
+      "n_pool": 62,
+      "n_test": 21,
+      "unreal_e0.5": {
+        "seconds": 3.4555546480005432,
+        "choice": 61,
+        "exact_fits": 1,
+        "acquisition_fits": 1,
+        "approximate_fits": 0,
+        "committee_size": 32735.0,
+        "error": null,
+        "solver_seconds": 3.3048610769983497
+      },
+      "unreal_e1": {
+        "seconds": 5.726044589002413,
+        "choice": 61,
+        "exact_fits": 0,
+        "acquisition_fits": 1,
+        "approximate_fits": 1,
+        "committee_size": 50301.0,
+        "error": null,
+        "solver_seconds": 5.028961735999474
+      },
+      "bootstrap_rand": {
+        "seconds": 0.2020117889987887,
+        "choice": 31,
+        "exact_fits": 18,
+        "acquisition_fits": 20,
+        "approximate_fits": 2,
+        "committee_size": null,
+        "error": null,
+        "solver_seconds": 0.19521479499599081
+      },
+      "accepted": true,
+      "bootstrap_accepted": true
+    },
+    {
+      "dataset": "autompg",
+      "n": 392,
+      "p": 9,
+      "n_columns": 19,
+      "n_pool": 100,
+      "n_test": 79,
+      "unreal_e0.5": {
+        "seconds": 6.662228966000839,
+        "choice": 1,
+        "exact_fits": 0,
+        "acquisition_fits": 1,
+        "approximate_fits": 1,
+        "committee_size": 50000.0,
+        "error": null,
+        "solver_seconds": 5.88565542699871
+      },
+      "unreal_e1": {
+        "seconds": 7.054095743002108,
+        "choice": 1,
+        "exact_fits": 0,
+        "acquisition_fits": 1,
+        "approximate_fits": 1,
+        "committee_size": 50000.0,
+        "error": null,
+        "solver_seconds": 5.915785374996631
+      },
+      "bootstrap_rand": {
+        "seconds": 0.16229319400008535,
+        "choice": 17,
+        "exact_fits": 19,
+        "acquisition_fits": 20,
+        "approximate_fits": 1,
+        "committee_size": null,
+        "error": null,
+        "solver_seconds": 0.1551427090053039
+      },
+      "accepted": true,
+      "bootstrap_accepted": true
+    },
+    {
+      "dataset": "no2",
+      "n": 500,
+      "p": 7,
+      "n_columns": 21,
+      "n_pool": 100,
+      "n_test": 100,
+      "unreal_e0.5": {
+        "seconds": 0.5283770749992982,
+        "choice": 71,
+        "exact_fits": 1,
+        "acquisition_fits": 1,
+        "approximate_fits": 0,
+        "committee_size": 3710.0,
+        "error": null,
+        "solver_seconds": 0.5039361620001728
+      },
+      "unreal_e1": {
+        "seconds": 7.729479806002928,
+        "choice": 71,
+        "exact_fits": 0,
+        "acquisition_fits": 1,
+        "approximate_fits": 1,
+        "committee_size": 50045.0,
+        "error": null,
+        "solver_seconds": 6.871918241002277
+      },
+      "bootstrap_rand": {
+        "seconds": 0.22438030700141098,
+        "choice": 19,
+        "exact_fits": 18,
+        "acquisition_fits": 20,
+        "approximate_fits": 2,
+        "committee_size": null,
+        "error": null,
+        "solver_seconds": 0.21751336300803814
+      },
+      "accepted": true,
+      "bootstrap_accepted": true
+    },
+    {
+      "dataset": "pm10",
+      "n": 500,
+      "p": 7,
+      "n_columns": 21,
+      "n_pool": 100,
+      "n_test": 100,
+      "unreal_e0.5": {
+        "seconds": 3.9119382810022216,
+        "choice": 61,
+        "exact_fits": 1,
+        "acquisition_fits": 1,
+        "approximate_fits": 0,
+        "committee_size": 26770.0,
+        "error": null,
+        "solver_seconds": 3.606059941001149
+      },
+      "unreal_e1": {
+        "seconds": 7.881720104000124,
+        "choice": 61,
+        "exact_fits": 0,
+        "acquisition_fits": 1,
+        "approximate_fits": 1,
+        "committee_size": 50012.0,
+        "error": null,
+        "solver_seconds": 6.821093594000558
+      },
+      "bootstrap_rand": {
+        "seconds": 0.6758302909984195,
+        "choice": 14,
+        "exact_fits": 13,
+        "acquisition_fits": 20,
+        "approximate_fits": 7,
+        "committee_size": null,
+        "error": null,
+        "solver_seconds": 0.6634381440017023
+      },
+      "accepted": true,
+      "bootstrap_accepted": true
+    }
+  ],
+  "bridge_selected": [
+    {
+      "dataset": "concrete-cs",
+      "n": 103,
+      "p": 7,
+      "bootstrap": true,
+      "dataset_index": 0
+    },
+    {
+      "dataset": "autompg",
+      "n": 392,
+      "p": 9,
+      "bootstrap": true,
+      "dataset_index": 1
+    },
+    {
+      "dataset": "no2",
+      "n": 500,
+      "p": 7,
+      "bootstrap": true,
+      "dataset_index": 2
+    },
+    {
+      "dataset": "pm10",
+      "n": 500,
+      "p": 7,
+      "bootstrap": true,
+      "dataset_index": 3
+    }
+  ],
+  "bridge_one_rep": {
+    "dataset": "autompg",
+    "seconds": 364.41409594799916,
+    "failed": false,
+    "error": null,
+    "method_seconds": {
+      "passive": 0.04487575099119567,
+      "rf_qbc": 0.03724163300648797,
+      "igs": 0.0384555820019159,
+      "unreal_e0.5": 37.65780156901383,
+      "breal_e0.5_b1": 38.13445687100466,
+      "unreal_e1": 117.79064875100084,
+      "breal_e1_b1": 117.18860665499233,
+      "bootstrap_rand": 1.7757208430230094
+    },
+    "method_failures": {
+      "passive": null,
+      "rf_qbc": null,
+      "igs": null,
+      "unreal_e0.5": null,
+      "breal_e0.5_b1": null,
+      "unreal_e1": null,
+      "breal_e1_b1": null,
+      "bootstrap_rand": null
+    },
+    "approximate_acquisition_fits": {
+      "passive": 0,
+      "rf_qbc": 0,
+      "igs": 0,
+      "unreal_e0.5": 0,
+      "breal_e0.5_b1": 0,
+      "unreal_e1": 20,
+      "breal_e1_b1": 20,
+      "bootstrap_rand": 9
+    }
+  },
+  "seconds": 439.49124939600006
+}
