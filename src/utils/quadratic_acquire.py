@@ -11,6 +11,32 @@ import numpy as np
 import torch
 
 
+def first_crossing(values: np.ndarray, threshold: float, origin: int = 40):
+    """First label count at which ``values`` reaches ``threshold``.
+
+    The series is ordered from ``origin``. A curve that never reaches the
+    threshold returns ``None``. Later dips below the threshold do not move
+    the crossing.
+    """
+    series = np.asarray(values, dtype=float)
+    hits = np.flatnonzero(series >= threshold)
+    if hits.size == 0:
+        return None
+    return int(origin + int(hits[0]))
+
+
+def horizon_label(hit, horizon: int = 200) -> int:
+    """Map a missing crossing to one label past the last recorded budget.
+
+    Reaching the threshold at the horizon stays strictly better than missing
+    it. The returned value is a horizon score, not a latent hitting time
+    beyond the experiment.
+    """
+    if hit is None:
+        return int(horizon) + 1
+    return int(hit)
+
+
 def normalized_auc(values: np.ndarray, start: int, end: int, origin: int = 40) -> float:
     """Trapezoid over the integer label axis, divided by ``end - start``."""
     left = start - origin

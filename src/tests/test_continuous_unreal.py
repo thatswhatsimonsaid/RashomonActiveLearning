@@ -445,6 +445,18 @@ def test_dense_bootstrap_and_one_step_match_full_refits():
         assert torch.allclose(updated[index], expected, atol=1e-8)
 
 
+def test_threshold_crossings_keep_curves_that_never_arrive():
+    from src.utils.quadratic_acquire import first_crossing, horizon_label
+
+    series = [0.40, 0.50, 0.62, 0.59, 0.70]
+    assert first_crossing(series, 0.60, origin=40) == 42
+    assert first_crossing(series, 0.40, origin=40) == 40
+    assert first_crossing(series, 0.71, origin=40) is None
+    assert horizon_label(42, horizon=44) == 42
+    assert horizon_label(None, horizon=44) == 45
+    assert horizon_label(None, horizon=44) > horizon_label(44, horizon=44)
+
+
 def test_normalized_auc_is_the_trapezoid_mean():
     constant = np.full(161, 0.5)
     assert abs(normalized_auc(constant, 40, 200) - 0.5) < 1e-12
