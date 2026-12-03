@@ -123,7 +123,13 @@ def split_seed(dataset: str, replicate: int) -> int:
 
 
 def training_seed(dataset: str, replicate: int) -> int:
-    return stream_seed("train", dataset, int(replicate))
+    """Low 32 bits of the training stream.
+
+    ``numpy.random.seed`` and the trainer's legacy seeding reject integers
+    above ``2**32 - 1``. The other streams stay on the full SHA-256 prefix
+    because they use ``numpy.random.Generator``.
+    """
+    return stream_seed("train", dataset, int(replicate)) % (2**32)
 
 
 def initial_seed(dataset: str, replicate: int, al_seed: int) -> int:

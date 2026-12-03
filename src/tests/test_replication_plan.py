@@ -36,9 +36,11 @@ def test_streams_are_separate_and_reproducible():
                 stream_seed("bundle-order", dataset, replicate),
             ]
             assert len(set(values)) == 5
+            assert 0 <= training_seed(dataset, replicate) < 2**32
             assert split_seed(dataset, replicate) == split_seed(dataset, replicate)
             assert split_seed(dataset, replicate) != split_seed(dataset, replicate + 1)
         assert split_seed(dataset, 0) != training_seed(dataset, 0)
+    assert len({training_seed(dataset, replicate) for dataset in DATASETS for replicate in range(4)}) == 36
 
 
 def test_task_maps_cover_the_grid_once():
