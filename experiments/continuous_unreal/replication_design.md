@@ -137,3 +137,5 @@ Checkpoint selection, declared before any new accuracy is observed: `PPNXT_MIN_S
 The shared augmentation is the frozen CIFAR-10 geometric augmentation, including horizontal flip, on every dataset. Committee sizes stay at 1,024 and 8,192. Each dataset's smoke records a Spearman correlation of two committees at those sizes. An undefined correlation or a membership failure stops that dataset. A finite correlation below 0.95 is reported and does not change the size or stop the run.
 
 A technical failure is a crash, a missing checkpoint, a failed smoke, or a replicate that does not reach the seed minimum above. The job logs the failure and the remaining datasets continue. `continuous_pilot_allowed` stays false. Outputs stay under `models/replication/` and `results/study_vision_continuous/quadratic_replication/`.
+
+Representation training sets `WANDB_MODE=disabled`. The trainer's local wandb service timed out on some replicates and wrote no checkpoint; those replicates are retrained and the finished bundles stay. Bootstrap draws have no ellipsoid membership, so a trajectory records `inside_fraction` only when the sampler returns a Rashomon committee.

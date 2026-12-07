@@ -155,9 +155,11 @@ def run_arm(
             scores, disagreement = committee_scores(kind, weights, identity, unlabeled_features)
             choice, ties, margin = choose_maximum(scores, rng)
             record["disagreement"] = disagreement
-            record["inside_fraction"] = float(committee["inside_sublevel"].to(dtype=torch.float64).mean())
-            record["quad_form_max"] = float(committee["quad_form"].max())
-            record["identity_error"] = float(committee["identity_error"])
+            # Bootstrap draws have no ellipsoid membership. Quadratic-UNREAL does.
+            if committee is not None:
+                record["inside_fraction"] = float(committee["inside_sublevel"].to(dtype=torch.float64).mean())
+                record["quad_form_max"] = float(committee["quad_form"].max())
+                record["identity_error"] = float(committee["identity_error"])
             del weights
         selected = int(unlabeled[choice])
         record["selected_pool_row"] = selected

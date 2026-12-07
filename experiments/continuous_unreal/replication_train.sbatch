@@ -16,7 +16,7 @@ cd /homes/simondn/VREAL
 mkdir -p logs
 export OMP_NUM_THREADS=4
 export PYTHONUNBUFFERED=1
-export WANDB_MODE=offline
+export WANDB_MODE=disabled
 export PPNXT_BATCH=95
 export PPNXT_MIN_SAVE=0
 

@@ -17,6 +17,11 @@ import os
 import textwrap
 from pathlib import Path
 
+# Offline mode still launches the wandb service. That service timed out on
+# several replicates and left no checkpoint. Disabled mode keeps the verify
+# schedule and the saved weights.
+os.environ["WANDB_MODE"] = "disabled"
+
 import numpy as np
 import torch
 from PIL import Image

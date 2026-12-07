@@ -108,6 +108,31 @@ def test_expected_pool_overlap_uses_class_sizes():
     assert abs(expected_pool_overlap([500] * 10) - 200.0) < 1e-9
 
 
+def test_bootstrap_draw_has_no_ellipsoid_record():
+    import inspect
+
+    from experiments.continuous_unreal.replication_checks import synthetic_quadratic_case
+    from experiments.continuous_unreal.run_quadratic_replication import run_arm
+    from experiments.continuous_unreal.run_quadratic_trajectories import draw_committee
+    from src.utils.quadratic_head import fit_quadratic
+
+    features, labels, identity = synthetic_quadratic_case()
+    fit = fit_quadratic(features, labels, identity)
+    weights, committee = draw_committee(
+        "masked",
+        fit,
+        features,
+        labels,
+        None,
+        False,
+        8,
+        np.random.default_rng(0),
+    )
+    assert committee is None
+    assert weights is not None
+    assert "if committee is not None" in inspect.getsource(run_arm)
+
+
 def test_vectorized_bootstrap_matches_the_reference_loop():
     labels = np.array([0, 0, 0, 1, 1, 2, 2, 2, 2, 3])
     for anchored in (False, True):
