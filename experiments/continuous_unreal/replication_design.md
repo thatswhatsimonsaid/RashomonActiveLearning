@@ -139,3 +139,19 @@ The shared augmentation is the frozen CIFAR-10 geometric augmentation, including
 A technical failure is a crash, a missing checkpoint, a failed smoke, or a replicate that does not reach the seed minimum above. The job logs the failure and the remaining datasets continue. `continuous_pilot_allowed` stays false. Outputs stay under `models/replication/` and `results/study_vision_continuous/quadratic_replication/`.
 
 Representation training sets `WANDB_MODE=disabled`. The trainer's local wandb service timed out on some replicates and wrote no checkpoint; those replicates are retrained and the finished bundles stay. Bootstrap draws have no ellipsoid membership, so a trajectory records `inside_fraction` only when the sampler returns a Rashomon committee.
+
+## Technical corrections
+
+Three engineering failures were corrected without changing datasets, heads, ε = 0.10, committee sizes, the four primary tests, or the inclusion rule. The original SLURM logs remain in `/homes/simondn/VREAL/logs/`. Copies are kept under `results/study_vision_continuous/quadratic_replication/failure_logs/`.
+
+| Failure | Evidence | Correction |
+| --- | --- | --- |
+| Training array `6112224`, December 2, exited before the first epoch | `vreal_repl_train_6112224_0.err`: `ValueError: Seed must be between 0 and 2**32 - 1` | Commit `4b48b1a` passes the low 32 bits of the training stream to NumPy's legacy seeder. The other streams stay on the full SHA-256 prefix. |
+| Eleven tasks of array `6114878`, December 3, wrote no checkpoint | `vreal_repl_train_6114878_3.err` and the same traceback on tasks 13 and 24–31 and 33: `wandb.sdk.service.service.ServiceStartTimeoutError` | Commit `747558f` sets `WANDB_MODE=disabled`. The 25 bundles that finished are kept. |
+| Smoke crashed on the first bootstrap query | `vreal_repl_smoke_6114881.err`: `TypeError: 'NoneType' object is not subscriptable` at `inside_fraction` | The same commit records ellipsoid membership only when `draw_committee` returns a Rashomon committee. A bootstrap draw returns no committee. |
+
+Checked at 10:59 AM PT on December 8, 2026. Retrain array `6133367` completed all 11 tasks with exit 0, the last at 10:02 PM PT on December 6. All nine smokes completed with membership failures 0. All 180 trajectory tasks completed with exit 0 and `REPLICATION_SEED_DONE`, the last at 2:05 AM PT on December 7. The 3,240 trajectory files each cover labels 40 through 200, and their membership-failure total is 0.
+
+The first representation is CIFAR-10 replicate 0. Task `6114878_0` wrote `3_last_only_0.7760.pth`, a `VanillaProtoPNet` with 56 finite parameter tensors and prototype shape `(160, 512, 1, 1)`. Its bundle has identity `(160, 10)`, 16 prototypes in each class, a pool of 1,000, and the official 10,000-image test, with no overlap among representation training, validation, and the pool. Smoke `6133368` printed `REPLICATION_SMOKE_OK cifar10`. The first resubmitted representation, CIFAR-10 replicate 3, task `6133367_3`, wrote `3_last_only_0.7520.pth` under the same checkpoint rule and `REPLICATION_TRAIN_BUNDLE_OK`.
+
+Smoke Spearman correlations below 0.95 stayed finite, so the committee sizes were not changed: SVHN masked 0.947, Fashion-MNIST masked 0.944 and dense 0.941, and MNIST dense 0.913.
