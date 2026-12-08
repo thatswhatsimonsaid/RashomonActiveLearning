@@ -1,0 +1,4526 @@
+{
+  "catalog": {
+    "curve_triggered": false,
+    "heteroskedastic": {
+      "pooled_leaf_variance": [
+        0.625,
+        0.625
+      ],
+      "pooled_ties": true,
+      "sizes": [
+        4.0,
+        4.0
+      ],
+      "true_choice": 1,
+      "true_leaf_variance": [
+        0.25,
+        1.0
+      ]
+    },
+    "improvements": [],
+    "skewed_leaf": {
+      "disagree": true,
+      "leaf_mean_variance": [
+        1.0,
+        0.2
+      ],
+      "masses": [
+        0.02,
+        0.98
+      ],
+      "reduction_choice": 1,
+      "risk_reduction": [
+        0.01,
+        0.03266666666666666
+      ],
+      "sizes": [
+        1.0,
+        5.0
+      ],
+      "variance_choice": 0
+    },
+    "states": [
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 0.685,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.015222222222222226,
+              0.03044444444444446,
+              0.02188194444444445,
+              0.0437638888888889
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.015222222222222226,
+              0.03044444444444446,
+              0.02188194444444445,
+              0.0437638888888889
+            ],
+            "selected": 3
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.685,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 1.37,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.03805555555555556,
+              0.09894444444444446,
+              0.053277777777777785,
+              0.10655555555555557
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.03805555555555556,
+              0.09894444444444446,
+              0.053277777777777785,
+              0.10655555555555557
+            ],
+            "selected": 3
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 1.37,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 0.685,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.015222222222222226,
+              0.03044444444444446,
+              0.02188194444444445,
+              0.0437638888888889
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.015222222222222226,
+              0.03044444444444446,
+              0.02188194444444445,
+              0.0437638888888889
+            ],
+            "selected": 3
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.685,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.37,
+        "lambda": 0.01,
+        "max_member_slack": 1.37,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.03805555555555556,
+              0.09894444444444446,
+              0.053277777777777785,
+              0.10655555555555557
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.03805555555555556,
+              0.09894444444444446,
+              0.053277777777777785,
+              0.10655555555555557
+            ],
+            "selected": 3
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 1.37,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.08,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0352623453363794,
+              0.09703183081001132,
+              0.38733237888664074,
+              0.4375624051317608
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.08,
+        "lambda": 0.01,
+        "max_member_slack": 0.54,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0352623453363794,
+              0.09703183081001132,
+              0.38733237888664074,
+              0.4375624051317608
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.021000000000000008,
+              0.021000000000000008,
+              0.03450000000000001,
+              0.03450000000000001
+            ],
+            "selected": 2
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.021000000000000008,
+              0.021000000000000008,
+              0.03450000000000001,
+              0.03450000000000001
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.54,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 1.08,
+        "lambda": 0.01,
+        "max_member_slack": 1.08,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0352623453363794,
+              0.09703183081001132,
+              0.38733237888664074,
+              0.4375624051317608
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.05700000000000001,
+              0.05700000000000001,
+              0.08400000000000002,
+              0.08400000000000002
+            ],
+            "selected": 2
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.05700000000000001,
+              0.05700000000000001,
+              0.08400000000000002,
+              0.08400000000000002
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 1.08,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4444444444444444
+        ],
+        "initial_risk": 1.0,
+        "j_star": 0.27,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          2
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.00013732700609070392,
+              0.00013732700609070392,
+              0.8108128735329951,
+              0.8108128735329951
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 1.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4444444444444444
+        ],
+        "initial_risk": 1.0,
+        "j_star": 0.27,
+        "lambda": 0.01,
+        "max_member_slack": 0.135,
+        "member_dimensions": [
+          2,
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.00013732700609070392,
+              0.00013732700609070392,
+              0.8108128735329951,
+              0.8108128735329951
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0028125000000000003,
+              0.0028125000000000003,
+              0.0084375,
+              2.2584375
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0028125000000000003,
+              0.0028125000000000003,
+              0.0084375,
+              0.0084375
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 2,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.135,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 1.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4444444444444444
+        ],
+        "initial_risk": 1.0,
+        "j_star": 0.27,
+        "lambda": 0.01,
+        "max_member_slack": 0.27,
+        "member_dimensions": [
+          2,
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.00013732700609070392,
+              0.00013732700609070392,
+              0.8108128735329951,
+              0.8108128735329951
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 1.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.009000000000000001,
+              0.012375,
+              0.023625,
+              2.273625
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 1.0,
+            "regret": 1.0,
+            "score": [
+              0.009000000000000001,
+              0.012375,
+              0.023625,
+              0.023625
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 2,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.27,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 1.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 0.0,
+        "lambda": 0.0,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 0.0,
+        "lambda": 0.0,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 3,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 0.0,
+        "lambda": 0.0,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0021967365321562404,
+              0.006071927859826243,
+              0.03184862028612723,
+              0.4031079910222042
+            ],
+            "selected": 3
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 3,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | [1 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          6,
+          1,
+          1,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "initial_risk": 0.4,
+        "j_star": 0.1575,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          2
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              5.364417750008954e-07,
+              5.364417750008954e-07,
+              2.029876459061109,
+              2.029876459061109
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 0.4,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          6,
+          1,
+          1,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "initial_risk": 0.4,
+        "j_star": 0.1575,
+        "lambda": 0.01,
+        "max_member_slack": 0.07875000000000001,
+        "member_dimensions": [
+          2,
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              5.364417750008954e-07,
+              5.364417750008954e-07,
+              2.029876459061109,
+              2.029876459061109
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0014062500000000002,
+              0.0014062500000000002,
+              0.009843750000000002,
+              2.25984375
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0014062500000000002,
+              0.0014062500000000002,
+              0.009843750000000002,
+              0.009843750000000002
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 2,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.07875000000000001,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 0.4,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 2,
+        "counts": [
+          6,
+          1,
+          1,
+          0
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "initial_risk": 0.4,
+        "j_star": 0.1575,
+        "lambda": 0.01,
+        "max_member_slack": 0.1575,
+        "member_dimensions": [
+          2,
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              5.364417750008954e-07,
+              5.364417750008954e-07,
+              2.029876459061109,
+              2.029876459061109
+            ],
+            "selected": 2
+          },
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              2.25
+            ],
+            "selected": 3
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.4,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.004124999999999999,
+              0.010687499999999999,
+              0.027562499999999997,
+              2.2775625
+            ],
+            "selected": 3
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.4,
+            "regret": 0.4,
+            "score": [
+              0.004124999999999999,
+              0.010687499999999999,
+              0.027562499999999997,
+              0.027562499999999997
+            ],
+            "selected": 2
+          }
+        },
+        "n_members": 2,
+        "n_signatures": 2,
+        "n_trees": 4,
+        "optimal_leaves": 2,
+        "optimal_slack": 0.1575,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 leaf | leaf]",
+        "oracle_atom": 3,
+        "oracle_reduction": 0.4,
+        "oracle_structure": "[0 leaf | [1 leaf | leaf]]",
+        "population": [
+          0.7,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "structure_changed": true
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 10.700000000000001,
+        "lambda": 0.05,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          4
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 23,
+        "optimal_leaves": 4,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 10.700000000000001,
+        "lambda": 0.05,
+        "max_member_slack": 5.35,
+        "member_dimensions": [
+          4,
+          3,
+          4
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.3472222222222222,
+              0.3472222222222222,
+              0.3472222222222222,
+              0.3472222222222222,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.125,
+              0.125,
+              0.125,
+              0.125,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "selected": 4
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.2222222222222222,
+              0.2222222222222222,
+              0.2222222222222222,
+              0.2222222222222222,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.4754166666666666,
+              0.4754166666666666,
+              0.4754166666666666,
+              0.4754166666666666,
+              0.3202777777777777,
+              0.3202777777777777,
+              0.3202777777777777,
+              0.3202777777777777
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.2531944444444444,
+              0.2531944444444444,
+              0.2531944444444444,
+              0.2531944444444444,
+              0.3202777777777777,
+              0.3202777777777777,
+              0.3202777777777777,
+              0.3202777777777777
+            ],
+            "selected": 4
+          }
+        },
+        "n_members": 3,
+        "n_signatures": 2,
+        "n_trees": 23,
+        "optimal_leaves": 4,
+        "optimal_slack": 5.35,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 10.700000000000001,
+        "lambda": 0.05,
+        "max_member_slack": 10.700000000000001,
+        "member_dimensions": [
+          4,
+          3,
+          4,
+          3,
+          2,
+          4,
+          3
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              1.0344387755102042,
+              0.6332908163265307,
+              0.667091836734694,
+              0.6332908163265307,
+              1.4100765306122454,
+              0.9170918367346939,
+              1.4100765306122454,
+              0.9170918367346939
+            ],
+            "selected": 4
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.3303571428571429,
+              0.3883928571428572,
+              0.3303571428571429,
+              0.3883928571428572,
+              0.30803571428571436,
+              0.36607142857142866,
+              0.30803571428571436,
+              0.36607142857142866
+            ],
+            "selected": 1
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.7040816326530613,
+              0.24489795918367346,
+              0.33673469387755106,
+              0.2448979591836735,
+              1.102040816326531,
+              0.5510204081632653,
+              1.102040816326531,
+              0.5510204081632653
+            ],
+            "selected": 4
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              1.090837585034014,
+              0.6343324829931974,
+              0.7234906462585036,
+              0.6343324829931974,
+              1.5245110544217693,
+              0.9761692176870749,
+              1.5245110544217693,
+              0.9761692176870749
+            ],
+            "selected": 4
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.38675595238095256,
+              0.389434523809524,
+              0.38675595238095256,
+              0.389434523809524,
+              0.42247023809523826,
+              0.4251488095238097,
+              0.42247023809523826,
+              0.4251488095238097
+            ],
+            "selected": 5
+          }
+        },
+        "n_members": 7,
+        "n_signatures": 5,
+        "n_trees": 23,
+        "optimal_leaves": 4,
+        "optimal_slack": 10.700000000000001,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 5,
+        "counts": [
+          3,
+          1,
+          2,
+          1,
+          3,
+          1,
+          2,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 15.142857142857142,
+        "lambda": 0.05,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          4
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 28,
+        "optimal_leaves": 4,
+        "optimal_slack": 0.0,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 5,
+        "counts": [
+          3,
+          1,
+          2,
+          1,
+          3,
+          1,
+          2,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 15.142857142857142,
+        "lambda": 0.05,
+        "max_member_slack": 7.571428571428573,
+        "member_dimensions": [
+          4,
+          3,
+          4,
+          4
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.19239067055393583,
+              0.3123906705539359,
+              0.3281049562682216,
+              0.3481049562682216,
+              0.0730612244897959,
+              0.18265306122448977,
+              0.0730612244897959,
+              0.18265306122448977
+            ],
+            "selected": 3
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.06606413994169096,
+              0.1389212827988338,
+              0.06606413994169096,
+              0.1389212827988338,
+              0.0730612244897959,
+              0.18265306122448977,
+              0.0730612244897959,
+              0.18265306122448977
+            ],
+            "selected": 5
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.12632653061224486,
+              0.17346938775510207,
+              0.26204081632653065,
+              0.20918367346938777,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 2
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.2501955782312925,
+              0.3166241496598641,
+              0.4121995464852608,
+              0.37862811791383233,
+              0.120952380952381,
+              0.3023809523809525,
+              0.120952380952381,
+              0.3023809523809525
+            ],
+            "selected": 2
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.12386904761904767,
+              0.14315476190476198,
+              0.15015873015873019,
+              0.16944444444444454,
+              0.120952380952381,
+              0.3023809523809525,
+              0.120952380952381,
+              0.3023809523809525
+            ],
+            "selected": 5
+          }
+        },
+        "n_members": 4,
+        "n_signatures": 3,
+        "n_trees": 28,
+        "optimal_leaves": 4,
+        "optimal_slack": 7.571428571428573,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": false,
+        "analytical_unit_noise_choice": 5,
+        "counts": [
+          3,
+          1,
+          2,
+          1,
+          3,
+          1,
+          2,
+          1
+        ],
+        "depth": 2,
+        "design": "design_b",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_risk": 0.0,
+        "j_star": 15.142857142857142,
+        "lambda": 0.05,
+        "max_member_slack": 15.142857142857142,
+        "member_dimensions": [
+          4,
+          3,
+          4,
+          4,
+          3,
+          2,
+          4,
+          4
+        ],
+        "methods": {
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.3158372813411078,
+              0.3983372813411078,
+              0.5158053935860059,
+              0.49830539358600584,
+              0.29786215379008746,
+              1.3973009293002914,
+              0.37208090379008746,
+              1.2840196793002916
+            ],
+            "selected": 5
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.14379646501457724,
+              0.18022503644314866,
+              0.17233600583090378,
+              0.20876457725947523,
+              0.13499544460641397,
+              0.1897913629737609,
+              0.15396865889212827,
+              0.2087645772594752
+            ],
+            "selected": 3
+          },
+          "single_tree": {
+            "matches_oracle": true,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.17204081632653057,
+              0.21811224489795916,
+              0.3434693877551021,
+              0.2895408163265306,
+              0.1628667091836735,
+              1.2075095663265305,
+              0.2181122448979592,
+              1.0752551020408163
+            ],
+            "selected": 5
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.43981079931972783,
+              0.5901679421768706,
+              0.6584863945578232,
+              0.708843537414966,
+              0.4158450255102041,
+              1.7499521683673467,
+              0.4793990929705215,
+              1.6260062358276643
+            ],
+            "selected": 5
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.0,
+            "refit_risk": 0.0,
+            "regret": 0.0,
+            "score": [
+              0.26776998299319726,
+              0.3720556972789115,
+              0.3150170068027211,
+              0.4193027210884353,
+              0.25297831632653056,
+              0.5424426020408162,
+              0.2612868480725623,
+              0.5507511337868479
+            ],
+            "selected": 7
+          }
+        },
+        "n_members": 8,
+        "n_signatures": 6,
+        "n_trees": 28,
+        "optimal_leaves": 4,
+        "optimal_slack": 15.142857142857142,
+        "optimal_sse": 0.0,
+        "optimal_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "oracle_atom": 0,
+        "oracle_reduction": 0.0,
+        "oracle_structure": "[0 [1 leaf | leaf] | [2 leaf | leaf]]",
+        "population": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "refit_reductions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 91.33333333333333,
+        "lambda": 1.0,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          1
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 7,
+        "optimal_leaves": 1,
+        "optimal_slack": 0.0,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 0,
+        "design": "four",
+        "epsilon": 0.0,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 46.12333333333333,
+        "lambda": 0.01,
+        "max_member_slack": 0.0,
+        "member_dimensions": [
+          1
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 1,
+        "optimal_leaves": 1,
+        "optimal_slack": 0.0,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 91.33333333333333,
+        "lambda": 1.0,
+        "max_member_slack": 45.66666666666667,
+        "member_dimensions": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.8406635802469136,
+              2.302083333333333,
+              1.035108024691358,
+              1.621527777777778
+            ],
+            "selected": 1
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.18267746913580246,
+              0.3524305555555556,
+              0.18267746913580246,
+              0.3524305555555556
+            ],
+            "selected": 1
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.657986111111111,
+              1.9496527777777775,
+              0.8524305555555556,
+              1.2690972222222223
+            ],
+            "selected": 1
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              1.4577546296296298,
+              2.874421296296296,
+              1.6521990740740742,
+              2.193865740740741
+            ],
+            "selected": 1
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.7997685185185186,
+              0.9247685185185186,
+              0.7997685185185186,
+              0.9247685185185186
+            ],
+            "selected": 1
+          }
+        },
+        "n_members": 4,
+        "n_signatures": 4,
+        "n_trees": 7,
+        "optimal_leaves": 1,
+        "optimal_slack": 45.66666666666667,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 0,
+        "design": "four",
+        "epsilon": 0.5,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 46.12333333333333,
+        "lambda": 0.01,
+        "max_member_slack": 23.06166666666666,
+        "member_dimensions": [
+          1
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.6406018518518517,
+              0.6406018518518517,
+              0.6406018518518517,
+              0.6406018518518517
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.6406018518518517,
+              0.6406018518518517,
+              0.6406018518518517,
+              0.6406018518518517
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 1,
+        "optimal_leaves": 1,
+        "optimal_slack": 23.06166666666666,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 2,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 91.33333333333333,
+        "lambda": 1.0,
+        "max_member_slack": 91.33333333333333,
+        "member_dimensions": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.7453546233308139,
+              2.685893801965231,
+              0.9321460065507684,
+              1.6144652305366596
+            ],
+            "selected": 1
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.1705246913580247,
+              0.5056216931216932,
+              0.18044532627865964,
+              0.3865740740740741
+            ],
+            "selected": 1
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.5748299319727892,
+              2.1802721088435377,
+              0.7517006802721088,
+              1.2278911564625854
+            ],
+            "selected": 1
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              2.1307558578987154,
+              4.932388510959939,
+              2.457785336356765,
+              4.048261526832955
+            ],
+            "selected": 1
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": 0.02186061801446293,
+            "refit_risk": 4.505917159763314,
+            "regret": 0.0,
+            "score": [
+              1.555925925925926,
+              2.7521164021164015,
+              1.706084656084656,
+              2.82037037037037
+            ],
+            "selected": 3
+          }
+        },
+        "n_members": 7,
+        "n_signatures": 6,
+        "n_trees": 7,
+        "optimal_leaves": 1,
+        "optimal_slack": 91.33333333333333,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      },
+      {
+        "analytical_matches_single_tree": true,
+        "analytical_unit_noise_choice": 0,
+        "counts": [
+          5,
+          1,
+          4,
+          2
+        ],
+        "depth": 0,
+        "design": "four",
+        "epsilon": 1.0,
+        "fixed_structure_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "initial_risk": 4.527777777777777,
+        "j_star": 46.12333333333333,
+        "lambda": 0.01,
+        "max_member_slack": 46.12333333333333,
+        "member_dimensions": [
+          1
+        ],
+        "methods": {
+          "bootstrap": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096,
+              0.3171296292666096
+            ],
+            "selected": 0
+          },
+          "calibrated": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "calibrated_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "single_tree": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296,
+              0.3171296296296296
+            ],
+            "selected": 0
+          },
+          "structural": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": 0
+          },
+          "tolerance": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              1.2812037037037036,
+              1.2812037037037036,
+              1.2812037037037036,
+              1.2812037037037036
+            ],
+            "selected": 0
+          },
+          "tolerance_within": {
+            "matches_oracle": false,
+            "refit_reduction": -0.06689677843524056,
+            "refit_risk": 4.594674556213017,
+            "regret": 0.08875739644970349,
+            "score": [
+              1.2812037037037036,
+              1.2812037037037036,
+              1.2812037037037036,
+              1.2812037037037036
+            ],
+            "selected": 0
+          }
+        },
+        "n_members": 1,
+        "n_signatures": 1,
+        "n_trees": 1,
+        "optimal_leaves": 1,
+        "optimal_slack": 46.12333333333333,
+        "optimal_sse": 45.666666666666664,
+        "optimal_structure": "leaf",
+        "oracle_atom": 2,
+        "oracle_reduction": 0.02186061801446293,
+        "oracle_structure": "leaf",
+        "population": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "refit_reductions": [
+          -0.06689677843524056,
+          -0.06689677843524056,
+          0.02186061801446293,
+          0.02186061801446293
+        ],
+        "structure_changed": false
+      }
+    ]
+  },
+  "config": {
+    "constructions": {
+      "calibrated": "uniform on structures, then Var(leaf mean) = sigma^2 / n_leaf",
+      "single_tree": "calibrated variance of the tie-broken optimal tree only",
+      "tolerance": "uniform on structures, then uniform on each objective ellipsoid"
+    },
+    "curve_rule": "run a learning curve only if some Rashomon mixture, at the primary epsilon, selects a one-step refit with strictly smaller population excess risk than both structural variance and single-tree calibrated variance, on at least one prespecified state",
+    "depth": 2,
+    "epsilon_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "lambda_atom": 0.01,
+    "lambda_design_b": 0.05,
+    "lambda_unpenalized": 0.0,
+    "primary_epsilon": 0.5,
+    "sigma_floor": 1e-08
+  }
+}
