@@ -1,0 +1,7 @@
+- Ribbons and interval columns are pointwise 95% Student-t intervals across the four representation means (df = 3, critical value 3.182).
+- A simultaneous confidence band over labels 40–200 was not computed. With four representations, a Bonferroni correction over 161 budgets is not informative, and the locked estimand is the scalar AULC.
+- Aggregation averages the five active-learning seeds inside a representation, then averages the four representations.
+- Disagreement is the mean pairwise vote disagreement of the committee. It is recorded at labels 40 through 199 for ordinary bootstrap, anchored bootstrap, and the four quadratic tolerances. It is absent at label 200. Random, margin, and ridge leverage have no committee, so they have no disagreement curve.
+- Drawn ribbons cover random, ordinary bootstrap, and Quadratic ε = 0.10. The other methods are means only, so six overlapping bands do not hide the traces. Every method still has its interval in the CSV.
+- Attainment ribbons drawn on the figure are truncated to [0, 1]. label_attainment.csv keeps the untruncated pointwise interval.
+- Learned prototype patches were not saved. Each replicate directory contains the VanillaProtoPNet checkpoint and split.json, and no prototype-img files.
