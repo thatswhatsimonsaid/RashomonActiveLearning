@@ -1,0 +1,19 @@
+{
+  "protocol": {
+    "dataset": "kmnist",
+    "head": "masked",
+    "base_method": "quadratic_eps0.10",
+    "epsilon": 0.1,
+    "delta": 0.05,
+    "metric": "normalized accuracy AULC, labels 40 through 200",
+    "aggregation": "mean of the two active-learning seeds within each representation replicate",
+    "direction": "clustered minus the paired standard trajectory",
+    "status": "exploratory, specified before pilot accuracies",
+    "control_dataset": "imagewoof"
+  },
+  "replicate_aulc_differences": [
+    0.002327656250000143,
+    0.0011668750000000117
+  ],
+  "mean_replicate_aulc_difference": 0.0017472656250000773
+}

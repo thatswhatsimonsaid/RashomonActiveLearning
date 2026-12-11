@@ -125,6 +125,7 @@ def redundancy_curves(steps: pd.DataFrame, directory: Path) -> None:
                 )
                 axes[1, column].plot(variation.index, variation.values, color=color, ls=style, lw=1.2)
         axes[0, column].set_title(DISPLAY[dataset])
+        axes[0, column].set_ylim(0, 1040)
         axes[1, column].set_xlabel("Labels")
     axes[0, 0].set_ylabel("Clusters")
     axes[1, 0].set_ylabel("Total variation")
