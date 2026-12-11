@@ -108,6 +108,31 @@ def cluster_weights(labels: np.ndarray) -> np.ndarray:
     return weights.astype(np.float64)
 
 
+def cluster_weight_total_variation(labels: np.ndarray) -> float:
+    """Total variation between model-frequency and equal-cluster masses.
+
+    Q puts mass |G_k| / M on cluster k. Q_δ puts mass 1/K on each cluster.
+    TV(Q, Q_δ) = 0.5 Σ_k | |G_k| / M − 1/K |. Equal sizes, a single cluster,
+    and all singletons each give TV 0.
+    """
+    labels = np.asarray(labels)
+    if labels.ndim != 1 or labels.size == 0:
+        raise ValueError("labels must be one nonempty cluster id per member")
+    counts = np.unique(labels, return_counts=True)[1].astype(np.float64)
+    frequency = counts / counts.sum()
+    equal = np.full(counts.size, 1.0 / counts.size)
+    return float(0.5 * np.abs(frequency - equal).sum())
+
+
+def copy_generator(rng: np.random.Generator) -> np.random.Generator:
+    """A generator at the same state. Drawing from it does not move ``rng``."""
+    import copy
+
+    fork = np.random.default_rng()
+    fork.bit_generator.state = copy.deepcopy(rng.bit_generator.state)
+    return fork
+
+
 def uniform_weights(members: int) -> np.ndarray:
     if members <= 0:
         raise ValueError("a committee needs at least one member")
