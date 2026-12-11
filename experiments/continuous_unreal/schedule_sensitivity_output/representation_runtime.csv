@@ -1,0 +1,7 @@
+dataset,replicate,seconds,selected_checkpoint
+kmnist,0,1322.201400494203,12_last_only_0.9800.pth
+kmnist,1,1357.5237500015646,37_last_only_1.0000.pth
+cifar10,0,1283.6823245594278,36_last_only_0.8920.pth
+cifar10,1,1312.6857693353668,37_last_only_0.8640.pth
+imagewoof,0,3475.783022938296,11_last_only_0.5340.pth
+imagewoof,1,3489.551059635356,11_last_only_0.5460.pth

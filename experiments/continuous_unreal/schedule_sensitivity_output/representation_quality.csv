@@ -1,0 +1,13 @@
+dataset,replicate,schedule,selected_checkpoint,filename_validation_accuracy,recomputed_validation_accuracy,official_test_accuracy,selection_used_official_test
+kmnist,0,epoch4,2_project_0.9540.pth,0.954,0.954,0.8575,False
+kmnist,0,epoch40,12_last_only_0.9800.pth,0.98,0.98,0.9421,False
+kmnist,1,epoch4,3_last_only_0.9600.pth,0.96,0.96,0.8794,False
+kmnist,1,epoch40,37_last_only_1.0000.pth,1.0,1.0,0.9593,False
+cifar10,0,epoch4,3_last_only_0.7760.pth,0.776,0.776,0.7627,False
+cifar10,0,epoch40,36_last_only_0.8920.pth,0.892,0.892,0.854,False
+cifar10,1,epoch4,2_project_0.7480.pth,0.748,0.748,0.7501,False
+cifar10,1,epoch40,37_last_only_0.8640.pth,0.864,0.864,0.8584,False
+imagewoof,0,epoch4,3_last_only_0.4840.pth,0.484,0.484,0.47518452532451005,False
+imagewoof,0,epoch40,11_last_only_0.5340.pth,0.534,0.534,0.552048867396284,False
+imagewoof,1,epoch4,3_last_only_0.4280.pth,0.428,0.428,0.45787732247391194,False
+imagewoof,1,epoch40,11_last_only_0.5460.pth,0.546,0.546,0.5502672435734284,False
