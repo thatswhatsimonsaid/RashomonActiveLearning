@@ -100,18 +100,19 @@ def learning_curves(steps: pd.DataFrame, directory: Path) -> None:
             axis.set_title(DISPLAY[dataset])
             axis.set_xlabel("Labels")
         axes[0].set_ylabel("Official-test accuracy")
-        axes[2].legend(frameon=False, fontsize=6, loc="lower right")
+        handles, labels = axes[0].get_legend_handles_labels()
+        figure.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=6, bbox_to_anchor=(0.5, -0.08))
         figure.suptitle(f"{DISPLAY[head]} head. Solid is 40 epochs and dashed is the locked 4-epoch control.", fontsize=9)
-        figure.tight_layout()
+        figure.tight_layout(rect=(0, 0.08, 1, 0.94))
         save(figure, directory, f"fig_learning_curves_{head}")
 
 
 def _heatmap(values: np.ndarray, row_labels: list[str], col_labels: list[str], title: str, cbar: str, directory: Path, stem: str) -> None:
     limit = max(float(np.max(np.abs(values))), 1e-6)
-    figure, axis = plt.subplots(figsize=(7.4, 3.3))
-    image = axis.imshow(values, cmap="RdYlGn", norm=TwoSlopeNorm(vmin=-limit, vcenter=0.0, vmax=limit))
+    figure, axis = plt.subplots(figsize=(8.2, 3.6))
+    image = axis.imshow(values, cmap="RdYlGn", norm=TwoSlopeNorm(vmin=-limit, vcenter=0.0, vmax=limit), aspect="auto")
     axis.set_xticks(range(len(col_labels)))
-    axis.set_xticklabels(col_labels)
+    axis.set_xticklabels(col_labels, fontsize=8)
     axis.set_yticks(range(len(row_labels)))
     axis.set_yticklabels(row_labels)
     for i in range(values.shape[0]):
