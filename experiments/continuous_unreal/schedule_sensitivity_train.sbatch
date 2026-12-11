@@ -1,7 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=vreal_sched40_train
 #SBATCH --partition=gpu
-#SBATCH --exclude=cls-cmp-gpu1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
