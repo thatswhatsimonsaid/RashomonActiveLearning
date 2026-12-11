@@ -11,8 +11,10 @@ from scipy.stats import entropy
 from src.utils.predictive_equivalence import (
     allowed_disagreements,
     cluster_labels,
+    cluster_weight_total_variation,
     cluster_weights,
     compare_scores,
+    copy_generator,
     finite_pair_disagreement,
     independent_disagreement,
     redundancy_summary,
@@ -22,6 +24,23 @@ from src.utils.predictive_equivalence import (
     vote_entropy,
     vote_probabilities,
 )
+
+
+def test_total_variation_matches_the_cluster_mass_formula():
+    labels = np.array([0] * 80 + [1] * 15 + [2] * 5)
+    frequency = np.array([80, 15, 5], dtype=float) / 100.0
+    expected = 0.5 * np.abs(frequency - (1.0 / 3.0)).sum()
+    assert cluster_weight_total_variation(labels) == pytest.approx(expected)
+    assert cluster_weight_total_variation(np.zeros(8, dtype=int)) == pytest.approx(0.0)
+    assert cluster_weight_total_variation(np.arange(6)) == pytest.approx(0.0)
+    assert cluster_weight_total_variation(np.array([0, 0, 1, 1, 2, 2])) == pytest.approx(0.0)
+
+
+def test_copy_generator_does_not_move_the_source():
+    source = np.random.default_rng(7)
+    fork = copy_generator(source)
+    assert int(fork.integers(0, 1000)) == int(np.random.default_rng(7).integers(0, 1000))
+    assert int(source.integers(0, 1000)) == int(np.random.default_rng(7).integers(0, 1000))
 
 
 def test_weights_are_nonnegative_and_sum_to_one():
