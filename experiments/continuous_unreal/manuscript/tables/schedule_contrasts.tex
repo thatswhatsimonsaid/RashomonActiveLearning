@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Exploratory 40-epoch contrast. Change, in percentage points of accuracy area, of the gap between $\varepsilon = 0.10$ and the baseline. A positive entry means the advantage grew after 40 epochs. Each entry is a nested mean of four seeds and is outside the confirmatory family.}
+\label{tab:schedule}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Head & Versus random & Versus bootstrap & Versus margin \\
+\midrule
+KMNIST & Masked & $-3.65$ & $+0.13$ & $-0.31$ \\
+KMNIST & Dense & $-0.04$ & $-0.06$ & $-0.02$ \\
+CIFAR-10 & Masked & $+1.62$ & $-0.28$ & $+1.84$ \\
+CIFAR-10 & Dense & $-0.22$ & $+0.37$ & $-0.03$ \\
+Imagewoof & Masked & $-0.43$ & $-0.25$ & $-0.09$ \\
+Imagewoof & Dense & $-0.88$ & $-0.68$ & $-0.54$ \\
+\bottomrule
+\end{tabular}
+\end{table}

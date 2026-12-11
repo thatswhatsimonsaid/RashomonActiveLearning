@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Prespecified sensitivity. The same primary contrasts after dropping Imagenette and Imagewoof. Holm adjustment is recomputed on these four tests. The dense comparison with random does not survive.}
+\label{tab:sensitivity}
+\begin{tabular}{llrr}
+\toprule
+Head & Baseline & Estimate & Holm $p$ \\
+\midrule
+Masked & Random & $+1.67\ [+1.35,\ +1.99]$ & $3.7\times 10^{-6}$ \\
+Dense & Random & $+0.20\ [+0.03,\ +0.37]$ & 0.085 \\
+Masked & Ordinary bootstrap & $+0.17$ & 0.25 \\
+Dense & Ordinary bootstrap & $+0.05$ & 0.48 \\
+\bottomrule
+\end{tabular}
+\end{table}
