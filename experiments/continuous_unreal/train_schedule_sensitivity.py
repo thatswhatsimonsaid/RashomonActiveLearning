@@ -332,7 +332,7 @@ def score_checkpoint(dataset: str, replicate: int, data_dir: str, model_director
         "selection_used_official_test": False,
         "selection_used_active_learning": False,
         "checkpoint_rule": "last_only phase, then validation accuracy in the filename",
-        "prototype_shape": list(model.prototype_layer.prototype_tensors().detach().cpu().shape),
+        "prototype_shape": list(model.prototype_layer.prototype_tensors.detach().cpu().shape),
         "prototypes_per_class": 16,
         "pretraining": PRETRAINING[dataset],
     }
