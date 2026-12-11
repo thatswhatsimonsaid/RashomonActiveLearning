@@ -182,8 +182,12 @@ def assert_writable(path: str) -> None:
     blocked = parts & BLOCKED_OUTPUT_PARTS
     if blocked:
         raise RuntimeError(f"refusing to write {path}: blocked path parts {sorted(blocked)}")
-    allowed = "quadratic_replication" in parts or "replication" in parts
-    if not allowed:
+    allowed_parts = {
+        "quadratic_replication",
+        "replication",
+        "replication_schedule_sensitivity",
+    }
+    if not parts & allowed_parts:
         raise RuntimeError(f"refusing to write outside the replication directories: {path}")
 
 
