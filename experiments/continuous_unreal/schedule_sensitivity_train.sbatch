@@ -13,7 +13,9 @@
 set -euo pipefail
 source /homes/simondn/VREAL/experiments/study_vision/env.sh
 export PYTHONPATH="/homes/simondn/schedule_sensitivity_code:${PYTHONPATH:-}"
-cd /homes/simondn/VREAL
+# The VREAL checkout also contains an experiments package. Running from that
+# directory would hide this code. Data and outputs stay under VREAL via --root.
+cd /homes/simondn/schedule_sensitivity_code
 mkdir -p logs
 export OMP_NUM_THREADS=4
 export PYTHONUNBUFFERED=1
