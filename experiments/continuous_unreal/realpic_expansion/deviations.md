@@ -39,3 +39,9 @@ Wave 1, replicates 0–3, reads the locked bundles and recomputes from label 40.
 Wave 2, replicates 4–9, starts when that dataset's six training tasks succeed. Nine arrays, tasks 40–99, at most 20 at a time: 6161677, 6161679, 6161721, 6161723, 6161725, 6161727, 6161729, 6161731, 6161733. The dependencies are `afterok` on 6161671 tasks `6d` through `6d+5`.
 
 Each acquisition job asks for 4 cores, 16 GB, and 5 hours on the medium partition. Training asks for one GPU, 4 cores, 32 GB, and 2 hours, with no node exclusion.
+
+## Completion, December 15, 2026
+
+Training array 6161671 finished all 54 tasks. The acquisition arrays finished with 25,200 complete trajectory files and no failed task in the replacement waves. The overlap check compared 3,240 locked prefixes, the original nine rules on both heads for replicates 0–3 and seeds 0–4, and every selected-row sequence matched.
+
+The summary is job 6164108. It used the script that was committed before any expanded accuracy was read. No sample size, committee size, temperature, ε, or method list was changed after the estimates were computed. The estimates are in `results.md`. The value 501 remains a restricted-horizon convention. Gaussian committee members outside the ellipsoid were kept; across the finished Gaussian trajectories the mean outside fraction is 0.441 masked and 0.481 dense.

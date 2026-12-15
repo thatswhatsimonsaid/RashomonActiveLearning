@@ -17,3 +17,39 @@
 \includegraphics{fig_workload.pdf}
 \caption{Trajectory compute for the launched grid: nine datasets, ten representations, ten seeds, labels 40 through 500, both heads, and fourteen acquisition rules including Rashomon-BALD. Hours are historical totals scaled by the probe's shape and by the ratio of each new rule to Quadratic-UNREAL.}
 \end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_accuracy_curves_masked.pdf}
+\caption{Masked-head official-test accuracy from 40 to 500 labels. Each curve is the mean across ten representations of the seed-averaged trajectory. Quadratic $\varepsilon=0.10$, Gaussian query-by-committee, and continuous BREAL stay together. Gaussian-head BALD and Rashomon-BALD fall behind on several datasets, including KMNIST.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_accuracy_curves_dense.pdf}
+\caption{Dense-head official-test accuracy from 40 to 500 labels, with the same averaging as the masked figure. The gaps are smaller than on the masked head. Margin is omitted from the plotted subset and is reported in the secondary table.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_primary_contrasts.pdf}
+\caption{Confirmatory 40-to-500 accuracy-area contrasts, in percentage points. A positive value means Quadratic $\varepsilon=0.10$ has the larger area. Intervals are equal-weight Welch intervals across the nine datasets. All four intervals exclude zero. This family does not replace the locked 40-to-200 analysis.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_new_method_contrasts.pdf}
+\caption{The ten-test family for the added rules. Quadratic $\varepsilon=0.10$ minus Gaussian query-by-committee and minus continuous BREAL have intervals that cover zero. The same contrast against Gaussian-head BALD, Rashomon-BALD, and core-set is positive on both heads.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_runtime.pdf}
+\caption{Median trajectory time on the medium partition with 4 cores and 16 GB. Committee sizes are 1{,}024 for masked committee rules and bootstrap, and 8{,}192 for dense committee rules. Core-set, random, and margin draw no committee.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_log_volume.pdf}
+\caption{Equal-weight mean, across datasets, of the change in log volume of the $\varepsilon=0.10$ ellipsoid from the initial 40 labels. The masked and dense heads are separate curves.}
+\end{figure}

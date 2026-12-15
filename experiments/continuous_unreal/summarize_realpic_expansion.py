@@ -124,6 +124,10 @@ def window_key(start: int, end: int, metric: str) -> str:
     return f"{metric}_{start}_{end}"
 
 
+def latex_label(method: str) -> str:
+    return METHOD_LABELS[method].replace("ε", r"$\varepsilon$")
+
+
 def trajectory_path(root: Path, dataset: str, replicate: int, seed: int, head: str, method: str) -> Path:
     return root / expansion_trajectory_dir(dataset, replicate) / f"seed{seed}_{head}_{method}.json"
 
@@ -254,6 +258,7 @@ def load_grid(root: Path) -> tuple[dict, dict]:
                         del cell[head][method]["log_volume_change"]
                         del cell[head][method]["agreement_curve"]
                 store[dataset][replicate][seed] = cell
+            print(f"loaded {dataset} replicate {replicate}", flush=True)
     return store, {"curves": curve_sum, "runtime_configuration": configuration}
 
 
@@ -543,7 +548,7 @@ def write_contrast_tex(path: Path, rows: list[dict], title_scale: float) -> None
         mean = title_scale * float(estimate["mean"])
         low = title_scale * float(estimate["ci95_low"])
         high = title_scale * float(estimate["ci95_high"])
-        contrast = f"{METHOD_LABELS[row['method']]} $-$ {METHOD_LABELS[row['baseline']]}"
+        contrast = f"{latex_label(row['method'])} $-$ {latex_label(row['baseline'])}"
         holm_text = "outside family" if estimate.get("holm") is None else f"{float(estimate['holm']):.3g}"
         lines.append(
             f"{row['head']} & {contrast} & {mean:.3f} & [{low:.3f}, {high:.3f}] & {estimate['p_value']:.3g} & {holm_text} \\\\"
