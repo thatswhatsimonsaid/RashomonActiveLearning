@@ -1,0 +1,449 @@
+{
+  "rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+  "runs": [
+    {
+      "dataset": "kmnist",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "12_last_only_0.9800.pth",
+      "inherited_filename_validation_accuracy": 0.98,
+      "inherited_official_test_accuracy": 0.9421,
+      "inherited_recomputed_validation_accuracy": 0.98,
+      "prototype_similarities_change": true,
+      "replicate": 0,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.9800.pth",
+            "11_last_only_0.9800.pth",
+            "12_last_only_0.9800.pth",
+            "13_last_only_0.9800.pth",
+            "14_last_only_0.9800.pth",
+            "15_last_only_0.9800.pth"
+          ],
+          "prototype_hash": "1a0dbbf6657c2f99",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "43566caaf3a727d9"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.9840.pth"
+          ],
+          "prototype_hash": "3a5b8a1da4d4904d",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "9b1e2bc7a72d2c73"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.9820.pth"
+          ],
+          "prototype_hash": "9448edc47066723c",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "fec1eb0d1cde3d18"
+        }
+      ],
+      "representation_max_abs_difference": 0.9859930872917175,
+      "saved_embedded_checkpoints": [
+        "10_project_0.9800.pth",
+        "11_last_only_0.9800.pth",
+        "12_last_only_0.9800.pth",
+        "13_last_only_0.9800.pth",
+        "14_last_only_0.9800.pth",
+        "15_last_only_0.9800.pth",
+        "21_project_0.9840.pth",
+        "32_project_0.9820.pth"
+      ],
+      "selected_checkpoint": "21_project_0.9840.pth",
+      "selected_filename_validation_accuracy": 0.984,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    },
+    {
+      "dataset": "kmnist",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "37_last_only_1.0000.pth",
+      "inherited_filename_validation_accuracy": 1.0,
+      "inherited_official_test_accuracy": 0.9593,
+      "inherited_recomputed_validation_accuracy": 1.0,
+      "prototype_similarities_change": false,
+      "replicate": 1,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.9880.pth"
+          ],
+          "prototype_hash": "30cfd6b4f8a46e66",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "06142214a5a6f32d"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.9900.pth",
+            "22_last_only_0.9940.pth",
+            "23_last_only_0.9940.pth",
+            "24_last_only_0.9940.pth",
+            "25_last_only_0.9940.pth",
+            "26_last_only_0.9940.pth"
+          ],
+          "prototype_hash": "5e7bf43771e4d210",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "e8d2c380d5d823d8"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.9980.pth",
+            "33_last_only_1.0000.pth",
+            "34_last_only_1.0000.pth",
+            "36_last_only_1.0000.pth",
+            "37_last_only_1.0000.pth"
+          ],
+          "prototype_hash": "a5155239d13d6cd5",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "089264fe65da5834"
+        }
+      ],
+      "representation_max_abs_difference": 0.0,
+      "saved_embedded_checkpoints": [
+        "10_project_0.9880.pth",
+        "21_project_0.9900.pth",
+        "22_last_only_0.9940.pth",
+        "23_last_only_0.9940.pth",
+        "24_last_only_0.9940.pth",
+        "25_last_only_0.9940.pth",
+        "26_last_only_0.9940.pth",
+        "32_project_0.9980.pth",
+        "33_last_only_1.0000.pth",
+        "34_last_only_1.0000.pth",
+        "36_last_only_1.0000.pth",
+        "37_last_only_1.0000.pth"
+      ],
+      "selected_checkpoint": "37_last_only_1.0000.pth",
+      "selected_filename_validation_accuracy": 1.0,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    },
+    {
+      "dataset": "cifar10",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "36_last_only_0.8920.pth",
+      "inherited_filename_validation_accuracy": 0.892,
+      "inherited_official_test_accuracy": 0.854,
+      "inherited_recomputed_validation_accuracy": 0.892,
+      "prototype_similarities_change": false,
+      "replicate": 0,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.8360.pth",
+            "11_last_only_0.8560.pth",
+            "12_last_only_0.8560.pth",
+            "13_last_only_0.8560.pth",
+            "14_last_only_0.8600.pth"
+          ],
+          "prototype_hash": "c98cad404281789d",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "bad9a74e8e4e7e73"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.8680.pth",
+            "22_last_only_0.8820.pth",
+            "24_last_only_0.8820.pth",
+            "26_last_only_0.8840.pth"
+          ],
+          "prototype_hash": "910a34c855890ec8",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "ea783d5fb6222ef1"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.8820.pth",
+            "33_last_only_0.8880.pth",
+            "34_last_only_0.8880.pth",
+            "36_last_only_0.8920.pth"
+          ],
+          "prototype_hash": "6fb80ccd326731da",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "f7e07aca6b7484da"
+        }
+      ],
+      "representation_max_abs_difference": 0.0,
+      "saved_embedded_checkpoints": [
+        "10_project_0.8360.pth",
+        "11_last_only_0.8560.pth",
+        "12_last_only_0.8560.pth",
+        "13_last_only_0.8560.pth",
+        "14_last_only_0.8600.pth",
+        "21_project_0.8680.pth",
+        "22_last_only_0.8820.pth",
+        "24_last_only_0.8820.pth",
+        "26_last_only_0.8840.pth",
+        "32_project_0.8820.pth",
+        "33_last_only_0.8880.pth",
+        "34_last_only_0.8880.pth",
+        "36_last_only_0.8920.pth"
+      ],
+      "selected_checkpoint": "36_last_only_0.8920.pth",
+      "selected_filename_validation_accuracy": 0.892,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    },
+    {
+      "dataset": "cifar10",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "37_last_only_0.8640.pth",
+      "inherited_filename_validation_accuracy": 0.864,
+      "inherited_official_test_accuracy": 0.8584,
+      "inherited_recomputed_validation_accuracy": 0.864,
+      "prototype_similarities_change": false,
+      "replicate": 1,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.8200.pth",
+            "11_last_only_0.8380.pth",
+            "13_last_only_0.8420.pth"
+          ],
+          "prototype_hash": "52178e3d11d51924",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "5d2fc26f570651c8"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.8400.pth",
+            "22_last_only_0.8540.pth",
+            "24_last_only_0.8540.pth",
+            "25_last_only_0.8540.pth",
+            "26_last_only_0.8560.pth"
+          ],
+          "prototype_hash": "0083e6674586da45",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "edcb02d573e86d80"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.8580.pth",
+            "33_last_only_0.8580.pth",
+            "35_last_only_0.8580.pth",
+            "36_last_only_0.8600.pth",
+            "37_last_only_0.8640.pth"
+          ],
+          "prototype_hash": "733dba534a6ca10e",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "1f00f6a1c7fd269e"
+        }
+      ],
+      "representation_max_abs_difference": 0.0,
+      "saved_embedded_checkpoints": [
+        "10_project_0.8200.pth",
+        "11_last_only_0.8380.pth",
+        "13_last_only_0.8420.pth",
+        "21_project_0.8400.pth",
+        "22_last_only_0.8540.pth",
+        "24_last_only_0.8540.pth",
+        "25_last_only_0.8540.pth",
+        "26_last_only_0.8560.pth",
+        "32_project_0.8580.pth",
+        "33_last_only_0.8580.pth",
+        "35_last_only_0.8580.pth",
+        "36_last_only_0.8600.pth",
+        "37_last_only_0.8640.pth"
+      ],
+      "selected_checkpoint": "37_last_only_0.8640.pth",
+      "selected_filename_validation_accuracy": 0.864,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    },
+    {
+      "dataset": "imagewoof",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "11_last_only_0.5340.pth",
+      "inherited_filename_validation_accuracy": 0.534,
+      "inherited_official_test_accuracy": 0.552048867396284,
+      "inherited_recomputed_validation_accuracy": 0.534,
+      "prototype_similarities_change": true,
+      "replicate": 0,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.5200.pth",
+            "11_last_only_0.5340.pth"
+          ],
+          "prototype_hash": "3c3b5cfa977cb0a8",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "6f0ed82729bb1264"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.5760.pth"
+          ],
+          "prototype_hash": "779aaed6758cd0fd",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "a64bf4689f40d85e"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.5640.pth"
+          ],
+          "prototype_hash": "e7d2d759a3d6d455",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "98cb3b7d76374a21"
+        }
+      ],
+      "representation_max_abs_difference": 0.9998685121536255,
+      "saved_embedded_checkpoints": [
+        "10_project_0.5200.pth",
+        "11_last_only_0.5340.pth",
+        "21_project_0.5760.pth",
+        "32_project_0.5640.pth"
+      ],
+      "selected_checkpoint": "21_project_0.5760.pth",
+      "selected_filename_validation_accuracy": 0.576,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    },
+    {
+      "dataset": "imagewoof",
+      "head_parameter_excluded_from_similarity_comparison": "prototype_prediction_head.class_connection_layer.weight",
+      "inherited_checkpoint": "11_last_only_0.5460.pth",
+      "inherited_filename_validation_accuracy": 0.546,
+      "inherited_official_test_accuracy": 0.5502672435734284,
+      "inherited_recomputed_validation_accuracy": 0.546,
+      "prototype_similarities_change": true,
+      "replicate": 1,
+      "representation_groups": [
+        {
+          "checkpoints": [
+            "10_project_0.5300.pth",
+            "11_last_only_0.5460.pth"
+          ],
+          "prototype_hash": "333fca9055726e54",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "0511ca7f409fd261"
+        },
+        {
+          "checkpoints": [
+            "21_project_0.5800.pth"
+          ],
+          "prototype_hash": "eee2f676f7991b92",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "44518fba703cab4c"
+        },
+        {
+          "checkpoints": [
+            "32_project_0.5740.pth"
+          ],
+          "prototype_hash": "59d03c2084790ffc",
+          "prototype_shape": [
+            160,
+            512,
+            1,
+            1
+          ],
+          "representation_hash": "a23ca028d921ff65"
+        }
+      ],
+      "representation_max_abs_difference": 0.9988214373588562,
+      "saved_embedded_checkpoints": [
+        "10_project_0.5300.pth",
+        "11_last_only_0.5460.pth",
+        "21_project_0.5800.pth",
+        "32_project_0.5740.pth"
+      ],
+      "selected_checkpoint": "21_project_0.5800.pth",
+      "selected_filename_validation_accuracy": 0.58,
+      "selection_rule": "Among saved embedded checkpoints, whose filenames contain project or last_only, choose the highest validation accuracy written in the filename. If those accuracies tie, choose the later epoch, then the filename. The phase does not break a tie. Official-test accuracy and active-learning outcomes are not inputs.",
+      "selection_used_active_learning": false,
+      "selection_used_official_test": false
+    }
+  ]
+}
