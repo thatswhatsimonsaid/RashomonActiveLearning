@@ -1,0 +1,8 @@
+{
+  "flat_random_seed_head_counts": 24,
+  "seed_head_counts": 1800,
+  "validation": {
+    "contrasts_checked": 48,
+    "max_gap": 3.469446951953614e-18
+  }
+}

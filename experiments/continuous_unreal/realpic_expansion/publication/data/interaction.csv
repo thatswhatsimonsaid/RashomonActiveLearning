@@ -1,0 +1,11 @@
+head,sampling_law,score,method,accuracy_area_pp,ci95_low_pp,ci95_high_pp,p_value,cell_check_pp,status
+masked,uniform,vote entropy,quadratic_eps0.10,75.92475229243773,75.67934463931127,76.17015994556418,,,absolute area of a launched method; the interaction contrast below is exploratory
+masked,gaussian,vote entropy,gaussian_qbc,75.92427905724347,75.68267360876978,76.16588450571714,,,absolute area of a launched method; the interaction contrast below is exploratory
+masked,uniform,BALD,rashomon_bald,73.33719412548007,72.84123014939807,73.83315810156206,,,absolute area of a launched method; the interaction contrast below is exploratory
+masked,gaussian,BALD,gaussian_head_bald,73.33499174947849,72.8376266996002,73.83235679935677,,,absolute area of a launched method; the interaction contrast below is exploratory
+masked,interaction,(uniform−BALD gap) minus (Gaussian−BALD gap),exploratory_interaction,-0.0017291408073132127,-0.021529899096170358,0.018071617481543935,0.8602260111777972,-0.0017291408073134562,exploratory; not in a Holm family
+dense,uniform,vote entropy,quadratic_eps0.10,77.09231515836797,76.94816691978015,77.23646339695578,,,absolute area of a launched method; the interaction contrast below is exploratory
+dense,gaussian,vote entropy,gaussian_qbc,77.0938819731119,76.95179785337154,77.23596609285227,,,absolute area of a launched method; the interaction contrast below is exploratory
+dense,uniform,BALD,rashomon_bald,76.57702168512672,76.41105299283409,76.74299037741936,,,absolute area of a launched method; the interaction contrast below is exploratory
+dense,gaussian,BALD,gaussian_head_bald,76.57861863846473,76.41314642180545,76.74409085512403,,,absolute area of a launched method; the interaction contrast below is exploratory
+dense,interaction,(uniform−BALD gap) minus (Gaussian−BALD gap),exploratory_interaction,3.0138594064113482e-05,-0.03334812682667508,0.03340840401480331,0.9985047327380732,3.0138594070194813e-05,exploratory; not in a Holm family

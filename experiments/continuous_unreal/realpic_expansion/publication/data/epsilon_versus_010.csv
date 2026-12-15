@@ -1,0 +1,7 @@
+head,method,window,difference_pp,ci95_low_pp,ci95_high_pp,p_value,status
+masked,quadratic_eps0.05,40-500,0.014895905849065692,-0.022966325026040638,0.05275813672417202,0.42408083436607835,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
+masked,quadratic_eps0.20,40-500,-0.043540408108705866,-0.07511209169284154,-0.011968724524570205,0.008761880030560061,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
+masked,quadratic_eps0.50,40-500,-0.16082282752792523,-0.21249026010116456,-0.10915539495468587,3.054752145748209e-07,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
+dense,quadratic_eps0.05,40-500,-0.0024650249950419604,-0.044329749169217766,0.03939969917913385,0.900617809858383,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
+dense,quadratic_eps0.20,40-500,-0.018370945934633176,-0.05161849907974726,0.014876607210480912,0.26561050102554545,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
+dense,quadratic_eps0.50,40-500,-0.011123792331046803,-0.045807107231859975,0.02355952256976637,0.5132262313230492,exploratory contrast against ε = 0.10; the prespecified ε family compares each radius with random
