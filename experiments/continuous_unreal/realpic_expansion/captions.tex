@@ -1,0 +1,19 @@
+% Captions for the design figures. Result figures are added after the trajectories exist.
+
+\begin{figure}
+\centering
+\includegraphics{fig_sample_size.pdf}
+\caption{Model standard error, in percentage points, of the equal-weight mean of the nine dataset estimates. The variance components are the locked 40-to-200 accuracy areas. The shaded design, ten representations and ten seeds, is the expansion. Twenty-five seeds are shown and are not used.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_radius_laws.pdf}
+\caption{Whitened squared radius under the four laws at the masked dimension and the dense dimension. The dashed line is the ellipsoid boundary. Gibbs weighting with $\alpha=1$ sits on the uniform shell. Continuous BREAL puts the radial mode at $\|z\|^2=1$. The covariance-matched Gaussian has the uniform law's second-moment matrix and is not truncated.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{fig_workload.pdf}
+\caption{Trajectory compute for the launched grid: nine datasets, ten representations, ten seeds, labels 40 through 500, both heads. Hours are historical totals scaled by the probe's shape and by the ratio of each new rule to Quadratic-UNREAL. Rashomon-BALD is not included.}
+\end{figure}

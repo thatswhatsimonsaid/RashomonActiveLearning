@@ -1,0 +1,26 @@
+\begin{tabular}{llrr}
+\toprule
+Method & Head & Size vs reference & Spearman \\
+\midrule
+gaussian\_qbc & masked & 256 vs 1024 & 0.950 \\
+gaussian\_qbc & masked & 512 vs 1024 & 0.965 \\
+bald\_gaussian & masked & 256 vs 1024 & 0.985 \\
+bald\_gaussian & masked & 512 vs 1024 & 0.994 \\
+bald\_rashomon & masked & 256 vs 1024 & 0.989 \\
+bald\_rashomon & masked & 512 vs 1024 & 0.992 \\
+breal & masked & 256 vs 1024 & 0.947 \\
+breal & masked & 512 vs 1024 & 0.944 \\
+quadratic\_unreal & masked & 256 vs 1024 & 0.958 \\
+quadratic\_unreal & masked & 512 vs 1024 & 0.966 \\
+gaussian\_qbc & dense & 1024 vs 8192 & 0.945 \\
+gaussian\_qbc & dense & 4096 vs 8192 & 0.952 \\
+bald\_gaussian & dense & 1024 vs 8192 & 0.999 \\
+bald\_gaussian & dense & 4096 vs 8192 & 1.000 \\
+bald\_rashomon & dense & 1024 vs 8192 & 0.999 \\
+bald\_rashomon & dense & 4096 vs 8192 & 1.000 \\
+breal & dense & 1024 vs 8192 & 0.925 \\
+breal & dense & 4096 vs 8192 & 0.944 \\
+quadratic\_unreal & dense & 1024 vs 8192 & 0.965 \\
+quadratic\_unreal & dense & 4096 vs 8192 & 0.975 \\
+\bottomrule
+\end{tabular}

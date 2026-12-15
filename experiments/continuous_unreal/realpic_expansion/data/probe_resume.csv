@@ -1,0 +1,9 @@
+method,head,steps,resume_at,suffix_matches_fresh
+gaussian_qbc,masked,4,2,1
+bald_gaussian,masked,4,2,1
+breal,masked,4,2,1
+coreset,masked,4,2,1
+gaussian_qbc,dense,2,1,1
+bald_gaussian,dense,2,1,1
+breal,dense,2,1,1
+coreset,dense,2,1,1

@@ -1,0 +1,19 @@
+\begin{tabular}{ll}
+\toprule
+Factor & Locked value \\
+\midrule
+Datasets & 9 existing datasets \\
+Representations per dataset & 10, replicates 0--9 \\
+Active-learning seeds per representation & 10, seeds 0--9 \\
+Heads & masked and dense \\
+Label path & 40 to 500 \\
+Original acquisition rules & all nine \\
+Added rules & Gaussian QBC, conventional BALD, continuous BREAL, core-set \\
+Primary tolerance & $\varepsilon = 0.10$ \\
+BREAL radial mode & $\|z\|^2 = 1$ \\
+BALD temperature & 1, softmax of quadratic scores \\
+Committee sizes & 1{,}024 masked, 8{,}192 dense \\
+Confirmatory window & accuracy AULC, 40--500 \\
+Locked window, not replaced & accuracy AULC, 40--200, on the original $4\times 5$ grid \\
+\bottomrule
+\end{tabular}
