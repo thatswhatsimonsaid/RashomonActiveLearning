@@ -1,0 +1,301 @@
+head,method,committee_size,labels,metric,equal_weight_mean,measurement
+masked,ordinary_bootstrap,1024,40,pairwise_hamming,0.2952783985783538,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,100,pairwise_hamming,0.21218269473021006,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,200,pairwise_hamming,0.1334706695749076,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,350,pairwise_hamming,0.06583273842191864,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,500,pairwise_hamming,0.10326273316040173,"independent side-stream committee on the full pool of 1,000 images"
+masked,anchored_bootstrap,1024,40,pairwise_hamming,0.22786976201836506,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,100,pairwise_hamming,0.19153614116935141,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,200,pairwise_hamming,0.12586690489355704,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,350,pairwise_hamming,0.06264206174105574,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,500,pairwise_hamming,0.10122903181228254,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.05,1024,40,pairwise_hamming,0.07193076631419251,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,100,pairwise_hamming,0.06986845696754727,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,200,pairwise_hamming,0.06067720518599492,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,350,pairwise_hamming,0.038860305085658256,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,500,pairwise_hamming,0.09033102849294683,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.10,1024,40,pairwise_hamming,0.10037431108176538,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,100,pairwise_hamming,0.10393752065855198,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,200,pairwise_hamming,0.09762813263370773,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,350,pairwise_hamming,0.07279407754298592,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,500,pairwise_hamming,0.13001458932138782,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.20,1024,40,pairwise_hamming,0.13929549009429984,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,100,pairwise_hamming,0.15650257922351782,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,200,pairwise_hamming,0.15657098493515917,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,350,pairwise_hamming,0.12717305980501614,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,500,pairwise_hamming,0.1856742248569662,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.50,1024,40,pairwise_hamming,0.21212339309921313,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,100,pairwise_hamming,0.26427451404743785,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,200,pairwise_hamming,0.2751009214065728,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,350,pairwise_hamming,0.23511616254631024,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,500,pairwise_hamming,0.28104968983576595,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_qbc,1024,40,pairwise_hamming,0.10024679782417034,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,100,pairwise_hamming,0.1040867432307144,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,200,pairwise_hamming,0.0976633408969681,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,350,pairwise_hamming,0.07253277069795692,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,500,pairwise_hamming,0.13003142420566974,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_head_bald,1024,40,pairwise_hamming,0.10028618676515388,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,100,pairwise_hamming,0.10066127025462963,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,200,pairwise_hamming,0.1064078621137917,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,350,pairwise_hamming,0.11202225708557043,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,500,pairwise_hamming,0.09877146055018755,"independent side-stream committee on the full pool of 1,000 images"
+masked,rashomon_bald,1024,40,pairwise_hamming,0.1003312652160994,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,100,pairwise_hamming,0.10084436125342768,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,200,pairwise_hamming,0.10614855476606667,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,350,pairwise_hamming,0.11220864590128289,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,500,pairwise_hamming,0.09880222533940801,"independent side-stream committee on the full pool of 1,000 images"
+masked,breal,1024,40,pairwise_hamming,0.07253395418876442,acquisition committee on the unlabeled pool
+masked,breal,1024,100,pairwise_hamming,0.0709220088134347,acquisition committee on the unlabeled pool
+masked,breal,1024,200,pairwise_hamming,0.06114440638207694,acquisition committee on the unlabeled pool
+masked,breal,1024,350,pairwise_hamming,0.03971895659277937,acquisition committee on the unlabeled pool
+masked,breal,1024,500,pairwise_hamming,0.0910933255446157,"independent side-stream committee on the full pool of 1,000 images"
+masked,ordinary_bootstrap,1024,40,unique_signatures,1023.9777777777776,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,100,unique_signatures,963.3888888888889,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,200,unique_signatures,770.44,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,350,unique_signatures,477.59666666666675,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,500,unique_signatures,988.7744444444444,"independent side-stream committee on the full pool of 1,000 images"
+masked,anchored_bootstrap,1024,40,unique_signatures,1023.6366666666667,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,100,unique_signatures,943.5288888888889,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,200,unique_signatures,757.5288888888888,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,350,unique_signatures,471.4111111111112,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,500,unique_signatures,987.0944444444443,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.05,1024,40,unique_signatures,999.4555555555556,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,100,unique_signatures,806.5522222222222,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,200,unique_signatures,578.0866666666666,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,350,unique_signatures,416.9822222222222,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,500,unique_signatures,978.8188888888888,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.10,1024,40,unique_signatures,1016.7555555555555,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,100,unique_signatures,839.9611111111111,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,200,unique_signatures,667.0144444444445,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,350,unique_signatures,475.7155555555556,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,500,unique_signatures,1007.7188888888888,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.20,1024,40,unique_signatures,1023.0288888888889,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,100,unique_signatures,896.1322222222223,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,200,unique_signatures,780.05,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,350,unique_signatures,574.8244444444445,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,500,unique_signatures,1021.2177777777777,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.50,1024,40,unique_signatures,1023.9933333333332,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,100,unique_signatures,987.9599999999999,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,200,unique_signatures,872.2422222222222,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,350,unique_signatures,772.2922222222222,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,500,unique_signatures,1023.9688888888891,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_qbc,1024,40,unique_signatures,1016.5822222222222,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,100,unique_signatures,839.1233333333333,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,200,unique_signatures,665.0911111111111,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,350,unique_signatures,476.0766666666667,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,500,unique_signatures,1007.3877777777777,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_head_bald,1024,40,unique_signatures,1016.5988888888888,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,100,unique_signatures,1009.3177777777778,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,200,unique_signatures,992.7966666666666,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,350,unique_signatures,964.6399999999999,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,500,unique_signatures,1013.241111111111,"independent side-stream committee on the full pool of 1,000 images"
+masked,rashomon_bald,1024,40,unique_signatures,1016.7777777777778,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,100,unique_signatures,1008.6111111111111,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,200,unique_signatures,993.8877777777777,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,350,unique_signatures,965.39,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,500,unique_signatures,1013.2877777777778,"independent side-stream committee on the full pool of 1,000 images"
+masked,breal,1024,40,unique_signatures,999.7544444444445,acquisition committee on the unlabeled pool
+masked,breal,1024,100,unique_signatures,806.8822222222223,acquisition committee on the unlabeled pool
+masked,breal,1024,200,unique_signatures,578.5533333333334,acquisition committee on the unlabeled pool
+masked,breal,1024,350,unique_signatures,417.75111111111113,acquisition committee on the unlabeled pool
+masked,breal,1024,500,unique_signatures,977.811111111111,"independent side-stream committee on the full pool of 1,000 images"
+masked,ordinary_bootstrap,1024,40,predictive_effective_size,1023.9692309507942,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,100,predictive_effective_size,919.6054926056671,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,200,predictive_effective_size,712.4390952460176,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,350,predictive_effective_size,434.57245263711684,acquisition committee on the unlabeled pool
+masked,ordinary_bootstrap,1024,500,predictive_effective_size,974.192738261902,"independent side-stream committee on the full pool of 1,000 images"
+masked,anchored_bootstrap,1024,40,predictive_effective_size,1023.4558932320147,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,100,predictive_effective_size,897.6445062125772,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,200,predictive_effective_size,694.3586559658028,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,350,predictive_effective_size,429.947293176752,acquisition committee on the unlabeled pool
+masked,anchored_bootstrap,1024,500,predictive_effective_size,971.9848831815406,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.05,1024,40,predictive_effective_size,989.3771258790509,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,100,predictive_effective_size,791.3278469515311,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,200,predictive_effective_size,545.9031719876257,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,350,predictive_effective_size,384.47285257125327,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.05,1024,500,predictive_effective_size,962.9072203095833,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.10,1024,40,predictive_effective_size,1013.150857007401,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,100,predictive_effective_size,819.8806871246028,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,200,predictive_effective_size,608.8651233548998,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,350,predictive_effective_size,453.0976327220674,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.10,1024,500,predictive_effective_size,999.632116696795,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.20,1024,40,predictive_effective_size,1022.5362331953145,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,100,predictive_effective_size,861.4945089162876,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,200,predictive_effective_size,743.2857188252264,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,350,predictive_effective_size,501.15324304593236,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.20,1024,500,predictive_effective_size,1019.8006017614275,"independent side-stream committee on the full pool of 1,000 images"
+masked,quadratic_eps0.50,1024,40,predictive_effective_size,1023.9901937353142,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,100,predictive_effective_size,958.760795399635,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,200,predictive_effective_size,819.2451259539396,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,350,predictive_effective_size,707.2368832060204,acquisition committee on the unlabeled pool
+masked,quadratic_eps0.50,1024,500,predictive_effective_size,1023.9569395704997,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_qbc,1024,40,predictive_effective_size,1012.846189313564,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,100,predictive_effective_size,818.5482512099962,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,200,predictive_effective_size,605.2505850458163,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,350,predictive_effective_size,451.31808642843976,acquisition committee on the unlabeled pool
+masked,gaussian_qbc,1024,500,predictive_effective_size,999.0589870603619,"independent side-stream committee on the full pool of 1,000 images"
+masked,gaussian_head_bald,1024,40,predictive_effective_size,1012.9240638327956,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,100,predictive_effective_size,1002.374096939662,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,200,predictive_effective_size,979.1640493630252,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,350,predictive_effective_size,941.8977715041351,acquisition committee on the unlabeled pool
+masked,gaussian_head_bald,1024,500,predictive_effective_size,1007.6862225823505,"independent side-stream committee on the full pool of 1,000 images"
+masked,rashomon_bald,1024,40,predictive_effective_size,1013.1656940696935,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,100,predictive_effective_size,1001.1607615118742,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,200,predictive_effective_size,980.8217443861582,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,350,predictive_effective_size,942.9296036594579,acquisition committee on the unlabeled pool
+masked,rashomon_bald,1024,500,predictive_effective_size,1007.7968141205737,"independent side-stream committee on the full pool of 1,000 images"
+masked,breal,1024,40,predictive_effective_size,989.6421447162751,acquisition committee on the unlabeled pool
+masked,breal,1024,100,predictive_effective_size,792.1216435103872,acquisition committee on the unlabeled pool
+masked,breal,1024,200,predictive_effective_size,543.8802661551589,acquisition committee on the unlabeled pool
+masked,breal,1024,350,predictive_effective_size,383.19064953363267,acquisition committee on the unlabeled pool
+masked,breal,1024,500,predictive_effective_size,960.7941574136136,"independent side-stream committee on the full pool of 1,000 images"
+dense,ordinary_bootstrap,1024,40,pairwise_hamming,0.2778342779029182,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,100,pairwise_hamming,0.17594872259556726,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,200,pairwise_hamming,0.11305799986027873,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,350,pairwise_hamming,0.06141502237892434,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,500,pairwise_hamming,0.10327972547530713,"independent side-stream committee on the full pool of 1,000 images"
+dense,anchored_bootstrap,1024,40,pairwise_hamming,0.19389081389622176,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,100,pairwise_hamming,0.15725932712387658,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,200,pairwise_hamming,0.10635113606346148,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,350,pairwise_hamming,0.05875265936261228,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,500,pairwise_hamming,0.10179052426478583,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.05,8192,40,pairwise_hamming,0.022706884556821683,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,100,pairwise_hamming,0.02116068461440893,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,200,pairwise_hamming,0.01616152703670295,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,350,pairwise_hamming,0.00790009659290481,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,500,pairwise_hamming,0.02891989445735486,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.10,8192,40,pairwise_hamming,0.03187296819330912,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,100,pairwise_hamming,0.030174935400736267,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,200,pairwise_hamming,0.02415836242423625,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,350,pairwise_hamming,0.013284572680933984,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,500,pairwise_hamming,0.04188226457178191,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.20,8192,40,pairwise_hamming,0.04461608628368882,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,100,pairwise_hamming,0.04318770483015632,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,200,pairwise_hamming,0.036578667258677165,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,350,pairwise_hamming,0.02292113761666416,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,500,pairwise_hamming,0.06137501133908188,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.50,8192,40,pairwise_hamming,0.06939570341520122,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,100,pairwise_hamming,0.06818126267447935,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,200,pairwise_hamming,0.0633879088864427,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,350,pairwise_hamming,0.04793519682372422,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,500,pairwise_hamming,0.09981889592166775,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_qbc,8192,40,pairwise_hamming,0.03185288494165681,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,100,pairwise_hamming,0.02998387939293868,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,200,pairwise_hamming,0.02415274593704134,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,350,pairwise_hamming,0.013330668456353386,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,500,pairwise_hamming,0.04203233133221897,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_head_bald,8192,40,pairwise_hamming,0.031871027702679355,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,100,pairwise_hamming,0.039330722258461986,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,200,pairwise_hamming,0.04190554511892871,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,350,pairwise_hamming,0.039247014727804536,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,500,pairwise_hamming,0.04210319550615624,"independent side-stream committee on the full pool of 1,000 images"
+dense,rashomon_bald,8192,40,pairwise_hamming,0.03185186407038498,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,100,pairwise_hamming,0.039293491508570706,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,200,pairwise_hamming,0.04178588811978487,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,350,pairwise_hamming,0.039227428569337815,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,500,pairwise_hamming,0.04209002532819634,"independent side-stream committee on the full pool of 1,000 images"
+dense,breal,8192,40,pairwise_hamming,0.022735616026058086,acquisition committee on the unlabeled pool
+dense,breal,8192,100,pairwise_hamming,0.021059952986458408,acquisition committee on the unlabeled pool
+dense,breal,8192,200,pairwise_hamming,0.01617184909423244,acquisition committee on the unlabeled pool
+dense,breal,8192,350,pairwise_hamming,0.007952165735235084,acquisition committee on the unlabeled pool
+dense,breal,8192,500,pairwise_hamming,0.02867952271383725,"independent side-stream committee on the full pool of 1,000 images"
+dense,ordinary_bootstrap,1024,40,unique_signatures,1015.3422222222222,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,100,unique_signatures,926.6144444444445,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,200,unique_signatures,676.4944444444444,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,350,unique_signatures,449.30888888888893,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,500,unique_signatures,985.4044444444444,"independent side-stream committee on the full pool of 1,000 images"
+dense,anchored_bootstrap,1024,40,unique_signatures,997.6555555555556,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,100,unique_signatures,913.1311111111112,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,200,unique_signatures,667.7366666666667,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,350,unique_signatures,446.2633333333334,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,500,unique_signatures,984.6488888888889,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.05,8192,40,unique_signatures,5435.433333333333,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,100,unique_signatures,4518.417777777777,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,200,unique_signatures,3272.134444444445,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,350,unique_signatures,1583.9577777777777,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,500,unique_signatures,5297.914444444444,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.10,8192,40,unique_signatures,5998.903333333334,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,100,unique_signatures,4846.598888888889,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,200,unique_signatures,3506.2477777777776,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,350,unique_signatures,1811.27,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,500,unique_signatures,5746.016666666666,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.20,8192,40,unique_signatures,6550.781111111111,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,100,unique_signatures,5194.7155555555555,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,200,unique_signatures,3687.4588888888884,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,350,unique_signatures,2253.9477777777774,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,500,unique_signatures,6295.125555555555,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.50,8192,40,unique_signatures,7178.167777777778,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,100,unique_signatures,5638.076666666667,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,200,unique_signatures,4287.6322222222225,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,350,unique_signatures,3381.5522222222226,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,500,unique_signatures,7169.6177777777775,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_qbc,8192,40,unique_signatures,5998.822222222221,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,100,unique_signatures,4862.984444444443,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,200,unique_signatures,3506.0711111111104,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,350,unique_signatures,1824.238888888889,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,500,unique_signatures,5732.944444444444,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_head_bald,8192,40,unique_signatures,5999.66,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,100,unique_signatures,5675.42,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,200,unique_signatures,5291.287777777778,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,350,unique_signatures,4914.493333333333,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,500,unique_signatures,5822.0377777777785,"independent side-stream committee on the full pool of 1,000 images"
+dense,rashomon_bald,8192,40,unique_signatures,5998.237777777777,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,100,unique_signatures,5660.702222222222,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,200,unique_signatures,5294.07,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,350,unique_signatures,4911.538888888888,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,500,unique_signatures,5818.483333333334,"independent side-stream committee on the full pool of 1,000 images"
+dense,breal,8192,40,unique_signatures,5436.718888888889,acquisition committee on the unlabeled pool
+dense,breal,8192,100,unique_signatures,4506.156666666666,acquisition committee on the unlabeled pool
+dense,breal,8192,200,unique_signatures,3274.4455555555555,acquisition committee on the unlabeled pool
+dense,breal,8192,350,unique_signatures,1599.5500000000002,acquisition committee on the unlabeled pool
+dense,breal,8192,500,unique_signatures,5273.352222222222,"independent side-stream committee on the full pool of 1,000 images"
+dense,ordinary_bootstrap,1024,40,predictive_effective_size,1010.4214650269397,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,100,predictive_effective_size,902.3566882750633,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,200,predictive_effective_size,644.4893072527793,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,350,predictive_effective_size,433.6607625635303,acquisition committee on the unlabeled pool
+dense,ordinary_bootstrap,1024,500,predictive_effective_size,971.4833693603593,"independent side-stream committee on the full pool of 1,000 images"
+dense,anchored_bootstrap,1024,40,predictive_effective_size,986.782708131854,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,100,predictive_effective_size,886.940494997307,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,200,predictive_effective_size,633.2495895537159,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,350,predictive_effective_size,431.3692609256303,acquisition committee on the unlabeled pool
+dense,anchored_bootstrap,1024,500,predictive_effective_size,970.6960496025434,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.05,8192,40,predictive_effective_size,5133.055134387232,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,100,predictive_effective_size,4357.508259366379,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,200,predictive_effective_size,3153.4123947882213,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,350,predictive_effective_size,1456.4781581895186,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.05,8192,500,predictive_effective_size,5087.188559041595,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.10,8192,40,predictive_effective_size,5699.101193896568,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,100,predictive_effective_size,4671.517357099386,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,200,predictive_effective_size,3443.897194712572,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,350,predictive_effective_size,1735.1031760942371,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.10,8192,500,predictive_effective_size,5518.080475394045,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.20,8192,40,predictive_effective_size,6283.415897132567,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,100,predictive_effective_size,5027.504258249795,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,200,predictive_effective_size,3601.3141504804366,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,350,predictive_effective_size,1920.74762598475,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.20,8192,500,predictive_effective_size,5964.615013507672,"independent side-stream committee on the full pool of 1,000 images"
+dense,quadratic_eps0.50,8192,40,predictive_effective_size,6997.88326381956,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,100,predictive_effective_size,5447.040773169524,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,200,predictive_effective_size,4031.301088847906,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,350,predictive_effective_size,3236.6693559347755,acquisition committee on the unlabeled pool
+dense,quadratic_eps0.50,8192,500,predictive_effective_size,6962.737821248299,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_qbc,8192,40,predictive_effective_size,5698.9599471631,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,100,predictive_effective_size,4703.280993161173,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,200,predictive_effective_size,3441.6927043897736,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,350,predictive_effective_size,1759.3583251080624,acquisition committee on the unlabeled pool
+dense,gaussian_qbc,8192,500,predictive_effective_size,5506.098603150574,"independent side-stream committee on the full pool of 1,000 images"
+dense,gaussian_head_bald,8192,40,predictive_effective_size,5699.479556927689,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,100,predictive_effective_size,5413.0926407135785,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,200,predictive_effective_size,5040.315176821354,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,350,predictive_effective_size,4691.581346460581,acquisition committee on the unlabeled pool
+dense,gaussian_head_bald,8192,500,predictive_effective_size,5525.187608202501,"independent side-stream committee on the full pool of 1,000 images"
+dense,rashomon_bald,8192,40,predictive_effective_size,5698.737242072645,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,100,predictive_effective_size,5387.058492627934,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,200,predictive_effective_size,5045.713337655952,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,350,predictive_effective_size,4692.059959081668,acquisition committee on the unlabeled pool
+dense,rashomon_bald,8192,500,predictive_effective_size,5520.043889573595,"independent side-stream committee on the full pool of 1,000 images"
+dense,breal,8192,40,predictive_effective_size,5133.318479460547,acquisition committee on the unlabeled pool
+dense,breal,8192,100,predictive_effective_size,4323.261422223556,acquisition committee on the unlabeled pool
+dense,breal,8192,200,predictive_effective_size,3143.6239203674136,acquisition committee on the unlabeled pool
+dense,breal,8192,350,predictive_effective_size,1470.8125441235013,acquisition committee on the unlabeled pool
+dense,breal,8192,500,predictive_effective_size,5045.540372930177,"independent side-stream committee on the full pool of 1,000 images"
