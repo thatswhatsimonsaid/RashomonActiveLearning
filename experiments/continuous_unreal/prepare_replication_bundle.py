@@ -70,7 +70,12 @@ def main() -> None:
     parser.add_argument("--image-size", type=int, default=56)
     args = parser.parse_args()
     output = Path(args.output)
-    assert_writable(str(output))
+    if "realpic_expansion" in output.parts or "realpic_expansion" in output.resolve().parts:
+        from experiments.continuous_unreal.realpic_expansion_plan import assert_expansion_path
+
+        assert_expansion_path(str(output))
+    else:
+        assert_writable(str(output))
     if output.name != Path(bundle_path(args.dataset, args.replicate)).name:
         raise SystemExit("bundle filename does not match the replication plan")
     model_dir = Path(args.model_dir)

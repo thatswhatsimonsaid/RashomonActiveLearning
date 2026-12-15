@@ -1,0 +1,9 @@
+component,hours
+"Dense quadratic, four radii",569.6
+Dense Gaussian-head BALD,290.8
+Dense Rashomon-BALD,284.8
+All masked committee rules,237.2
+"Dense bootstrap, both rules",148.9
+Dense continuous BREAL,147.9
+Dense Gaussian QBC,140.3
+Core-set and pointwise rules,5.8

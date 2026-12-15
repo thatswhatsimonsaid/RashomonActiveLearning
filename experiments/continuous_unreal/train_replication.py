@@ -196,7 +196,13 @@ def open_split(dataset: str, data_dir: str, split: str, transform):
 
 
 def write_split(path: Path, payload: dict) -> None:
-    assert_writable(str(path))
+    text = str(path)
+    if "realpic_expansion" in Path(text).resolve().parts:
+        from experiments.continuous_unreal.realpic_expansion_plan import assert_expansion_path
+
+        assert_expansion_path(text)
+    else:
+        assert_writable(text)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload))
     print(f"wrote {path}", flush=True)
@@ -220,10 +226,16 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--image-size", type=int, default=56)
     args = parser.parse_args()
-    if args.replicate < 0 or args.replicate > 3:
-        raise SystemExit(f"replicate {args.replicate} is outside 0..3")
+    if args.replicate < 0 or args.replicate > 9:
+        raise SystemExit(f"replicate {args.replicate} is outside 0..9")
     output_dir = Path(args.output_dir)
-    assert_writable(str(output_dir))
+    if args.replicate > 3:
+        from experiments.continuous_unreal.realpic_expansion_plan import assert_expansion_path
+
+        # Replicates 4–9 are the expansion. They cannot be written into the locked tree.
+        assert_expansion_path(str(output_dir))
+    else:
+        assert_writable(str(output_dir))
     output_dir.mkdir(parents=True, exist_ok=True)
     raw_train = open_split(args.dataset, args.data_dir, "train", transform=None)
     raw_test = open_split(args.dataset, args.data_dir, "test", transform=None)
