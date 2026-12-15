@@ -1,0 +1,33 @@
+% Exploratory final-accuracy contrasts. They do not replace the 40-to-500 AULC analysis.
+\begin{tabular}{llrrr}
+\hline
+Head & Method & Difference (pp) & 95\% low & 95\% high \\
+\hline
+masked & Random & -1.24 & -1.39 & -1.10 \\
+masked & Ordinary bootstrap & -0.05 & -0.09 & -0.02 \\
+masked & Anchored bootstrap & -0.06 & -0.09 & -0.03 \\
+masked & Margin & 0.04 & -0.01 & 0.08 \\
+masked & Leverage & -2.03 & -2.43 & -1.63 \\
+masked & Quadratic $\varepsilon$ = 0.05 & -0.08 & -0.10 & -0.05 \\
+masked & Quadratic $\varepsilon$ = 0.20 & 0.01 & -0.03 & 0.04 \\
+masked & Quadratic $\varepsilon$ = 0.50 & -0.04 & -0.11 & 0.03 \\
+masked & Gaussian QBC & 0.01 & -0.00 & 0.03 \\
+masked & Gaussian-head BALD & -2.47 & -2.94 & -2.01 \\
+masked & Rashomon-BALD & -2.47 & -2.93 & -2.01 \\
+masked & Continuous BREAL & -0.06 & -0.09 & -0.04 \\
+masked & Core-set & -1.69 & -2.10 & -1.27 \\
+dense & Random & -0.22 & -0.27 & -0.16 \\
+dense & Ordinary bootstrap & 0.01 & -0.03 & 0.04 \\
+dense & Anchored bootstrap & -0.00 & -0.03 & 0.02 \\
+dense & Margin & 0.02 & -0.01 & 0.05 \\
+dense & Leverage & -0.28 & -0.37 & -0.20 \\
+dense & Quadratic $\varepsilon$ = 0.05 & -0.03 & -0.05 & -0.01 \\
+dense & Quadratic $\varepsilon$ = 0.20 & 0.00 & -0.02 & 0.03 \\
+dense & Quadratic $\varepsilon$ = 0.50 & 0.01 & -0.02 & 0.04 \\
+dense & Gaussian QBC & -0.01 & -0.03 & 0.01 \\
+dense & Gaussian-head BALD & -0.28 & -0.36 & -0.20 \\
+dense & Rashomon-BALD & -0.28 & -0.37 & -0.20 \\
+dense & Continuous BREAL & -0.03 & -0.05 & -0.01 \\
+dense & Core-set & -0.31 & -0.42 & -0.20 \\
+\hline
+\end{tabular}

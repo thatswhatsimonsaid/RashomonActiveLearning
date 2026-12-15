@@ -1,153 +1,223 @@
-% Captions for the manuscript figures. Each file exists as PDF and PNG.
-% The ribbon on an absolute curve is the pointwise representation-level 95% interval.
-% It is not simultaneous over labels.
+% Captions for the manuscript figures. PDF and PNG are both written by the script.
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_absolute_masked.pdf}
-\caption{Masked-head official-test accuracy. Each line is the mean across ten representations of the seed-averaged trajectory. The band is the pointwise Student-$t$ interval for Quadratic $\varepsilon=0.10$. Intervals for the other rules are in the supplementary ribbon figures and in \texttt{accuracy\_absolute.csv}.}
+\includegraphics[width=\textwidth]{fig_accuracy_primary_masked.pdf}
+\caption{masked official-test accuracy for the primary comparison, including margin. REALPIC is the thick line. Bands are pointwise 95\% intervals across representation means.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_absolute_dense.pdf}
-\caption{Dense-head official-test accuracy, with the same averaging and the same reference band as the masked figure.}
+\includegraphics[width=\textwidth]{fig_accuracy_matched_masked.pdf}
+\caption{masked official-test accuracy with the y-axis matched to the other architecture for each dataset.}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\textwidth]{fig_accuracy_relative_masked.pdf}
-\caption{Masked-head accuracy minus Quadratic $\varepsilon=0.10$, in percentage points. The band is the pointwise interval of the paired representation means. A negative value means the competitor is below $\varepsilon=0.10$. This is the opposite sign from the confirmatory forests.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_accuracy_relative_dense.pdf}
-\caption{Dense-head accuracy minus Quadratic $\varepsilon=0.10$. The gaps are smaller than on the masked head.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_aulc_difference_masked.pdf}
-\caption{Masked-head 40-to-500 accuracy area, competitor minus $\varepsilon=0.10$, in percentage points. Red is worse than $\varepsilon=0.10$ and green is better. Each cell is a dataset mean. It is not an additional test.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_aulc_difference_dense.pdf}
-\caption{Dense-head 40-to-500 accuracy area, competitor minus $\varepsilon=0.10$, on the same color scale convention as the masked heatmap.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_aulc_ratio_masked.pdf}
-\caption{Masked-head ratio of 40-to-500 accuracy areas, competitor over $\varepsilon=0.10$. A ratio below 1 means $\varepsilon=0.10$ has the larger area. This is the prespecified ratio, shown per dataset.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_aulc_ratio_dense.pdf}
-\caption{Dense-head accuracy-area ratio, competitor over $\varepsilon=0.10$.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_forest_prespecified.pdf}
-\caption{Stored paired accuracy-area contrasts, in percentage points, with the Holm value from the family named in the panel. A positive value means $\varepsilon=0.10$ has the larger area. The seven-dataset panel drops Imagenette and Imagewoof and does not replace the nine-dataset family.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_sensitivity_seven.pdf}
-\caption{The four confirmatory contrasts on all nine datasets, beside the same contrasts after dropping Imagenette and Imagewoof. Both sets are the stored estimates.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_forest_epsilon_versus_random.pdf}
-\caption{Prespecified $\varepsilon$ sweep versus random, Holm-adjusted within each head. A positive value means that radius has a larger 40-to-500 accuracy area than random. This family does not replace $\varepsilon=0.10$.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_epsilon_versus_010.pdf}
-\caption{Exploratory contrast of the other radii minus $\varepsilon=0.10$. A negative value means that radius has the smaller area. These intervals are not in a Holm family. The prespecified $\varepsilon$ family is the comparison with random.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_windows_prespecified.pdf}
-\caption{Prespecified window contrasts for $\varepsilon=0.10$ minus random and minus ordinary bootstrap. Early is 40--200 and late is 200--500. The 40--100 window is included. None of these rows is in the confirmatory family. The late ordinary-bootstrap intervals include zero.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_label_efficiency_masked.pdf}
-\caption{Masked-head relative label efficiency. The milestone is a fraction of the paired random curve's growth from 40 to 500 labels. Each box is the representation-level mean of hitting-time ratios among seeds that reached the milestone. The lower row is the nonattainment rate. A miss is not plotted as a hitting time. The sentinel 501 is a restricted-horizon convention, not a labeling requirement.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_label_efficiency_dense.pdf}
-\caption{Dense-head relative label efficiency, with the same milestone definition and the same separation of nonattainment.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_runtime_total.pdf}
-\caption{Median trajectory time. The whiskers are the interquartile range. The parenthetical count is the committee size. Pointwise rules and core-set draw none. Bootstrap uses 1{,}024 members on both heads. The other committee rules use 1{,}024 masked members and 8{,}192 dense members. Every job used 4 cores, 16 GB, and the medium partition.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_runtime_per_query.pdf}
-\caption{Seconds per recorded step, equal-weight across datasets. The band is the $t$ interval across the nine dataset means. The title committee size is the size used by $\varepsilon=0.10$. Component traces are in the supplement.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=0.72\textwidth]{fig_log_volume_normalized.pdf}
-\caption{Change in log volume from the initial 40 labels, divided by the head dimension. The division is a display normalization. The recorded series is the undivided change. The band is the $t$ interval across the nine dataset means for $\varepsilon=0.10$.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_diversity_masked.pdf}
-\caption{Masked-head predictive diversity for rules that draw a committee. Circles at 40, 100, 200, and 350 use the acquisition committee on the unlabeled pool. Diamonds at 500 use an independent side-stream committee on all 1{,}000 pool images, because the final record does not draw a query. Pairwise Hamming uses 512 members. Unique signatures and effective size use the full committee.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_diversity_dense.pdf}
-\caption{Dense-head predictive diversity. Bootstrap remains at 1{,}024 members, so its signature count is not on the same scale as the 8{,}192-member rules. The label-500 marker is the full-pool side stream.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_interaction.pdf}
-\caption{The launched two-by-two of sampling law and score. The points are absolute 40-to-500 accuracy areas, in percentage points, with equal-weight intervals. Vote entropy is Quadratic $\varepsilon=0.10$ and Gaussian query-by-committee. BALD is Rashomon-BALD and Gaussian-head BALD. The sampling-law gap is small beside the score gap. The interaction contrast in \texttt{interaction.csv} is exploratory and is not in a Holm family.}
+\caption{masked accuracy minus REALPIC, in percentage points. The horizontal line is zero. Bands use paired representation-level differences.}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\textwidth]{fig_reference_agreement_masked.pdf}
-\caption{Masked-head agreement between the current head and a quadratic head fit on all 1{,}000 pool labels. Agreement is measured on the official test set after the query is chosen. It is not an acquisition score. The band is the pointwise interval for $\varepsilon=0.10$.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_reference_agreement_dense.pdf}
-\caption{Dense-head agreement with the full-pool reference, on the official test set.}
+\caption{masked agreement with the quadratic head fit on all 1,000 pool labels, measured on the official test set.}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\textwidth]{fig_squared_error_masked.pdf}
-\caption{Masked-head squared-score error of the ridge minimizer on the labels that rule acquired. The band is the pointwise interval for $\varepsilon=0.10$. Squared-error areas stay outside both Holm families.}
+\caption{masked squared-score error of the ridge minimizer on the labels that rule acquired.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_diversity_masked.pdf}
+\caption{masked predictive diversity at the recorded checkpoints. Circles use the acquisition committee on the unlabeled pool. Diamonds at 500 use a side-stream committee on all 1,000 pool images.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_disagreement_masked.pdf}
+\caption{masked mean pairwise hard-label disagreement on the unlabeled pool, for vote-entropy scores only.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_epsilon_traces_masked.pdf}
+\caption{masked epsilon sensitivity traces. REALPIC at 0.10 is the thick line.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_accuracy_primary_dense.pdf}
+\caption{dense official-test accuracy for the primary comparison, including margin. REALPIC is the thick line. Bands are pointwise 95\% intervals across representation means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_accuracy_matched_dense.pdf}
+\caption{dense official-test accuracy with the y-axis matched to the other architecture for each dataset.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_accuracy_relative_dense.pdf}
+\caption{dense accuracy minus REALPIC, in percentage points. The horizontal line is zero. Bands use paired representation-level differences.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_reference_agreement_dense.pdf}
+\caption{dense agreement with the quadratic head fit on all 1,000 pool labels, measured on the official test set.}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\textwidth]{fig_squared_error_dense.pdf}
-\caption{Dense-head squared-score error, with the reference band on $\varepsilon=0.10$.}
+\caption{dense squared-score error of the ridge minimizer on the labels that rule acquired.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_diversity_dense.pdf}
+\caption{dense predictive diversity at the recorded checkpoints. Circles use the acquisition committee on the unlabeled pool. Diamonds at 500 use a side-stream committee on all 1,000 pool images.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_disagreement_dense.pdf}
+\caption{dense mean pairwise hard-label disagreement on the unlabeled pool, for vote-entropy scores only.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_epsilon_traces_dense.pdf}
+\caption{dense epsilon sensitivity traces. REALPIC at 0.10 is the thick line.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_runtime_total.pdf}
+\caption{Median trajectory time with the interquartile range. The parenthetical count is the committee size.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_runtime_per_query.pdf}
+\caption{Seconds per recorded step as the labeled pool grows. The band is the interval across dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_log_volume_normalized.pdf}
+\caption{Change in log volume from 40 labels, divided by the head dimension. The band is the interval across the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_interaction.pdf}
+\caption{Launched two-by-two of sampling law and score. Points are absolute 40-to-500 accuracy areas.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_conventional_masked.pdf}
+\caption{masked conventional rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_conventional_dense.pdf}
+\caption{dense conventional rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_committee_masked.pdf}
+\caption{masked committee rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_committee_dense.pdf}
+\caption{dense committee rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_epsilon_masked.pdf}
+\caption{masked epsilon rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_epsilon_dense.pdf}
+\caption{dense epsilon rules. The denominator is REALPIC. The target is still defined by the paired random curve. Boxes are jointly attained seeds. Points are the nine dataset means.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_aulc_difference_masked.pdf}
+\caption{masked prespecified 40-to-500 accuracy area, competitor minus REALPIC.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_aulc_ratio_masked.pdf}
+\caption{masked ratio of 40-to-500 accuracy areas, competitor over REALPIC.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_aulc_difference_dense.pdf}
+\caption{dense prespecified 40-to-500 accuracy area, competitor minus REALPIC.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_aulc_ratio_dense.pdf}
+\caption{dense ratio of 40-to-500 accuracy areas, competitor over REALPIC.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_forest_primary.pdf}
+\caption{Confirmatory primary family. Positive means REALPIC has the larger 40–500 area.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_forest_new_methods.pdf}
+\caption{Confirmatory new-method family. Positive means REALPIC has the larger 40–500 area.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_forest_secondary.pdf}
+\caption{Prespecified secondary family. Positive means REALPIC has the larger 40–500 area.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_sensitivity_seven.pdf}
+\caption{Prespecified sensitivity, dropping Imagenette and Imagewoof.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_forest_epsilon_versus_random.pdf}
+\caption{Each launched radius minus random, Holm-adjusted within the head.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_windows_versus_random.pdf}
+\caption{REALPIC minus random on the prespecified windows. Not in the confirmatory family.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_windows_versus_bootstrap.pdf}
+\caption{REALPIC minus ordinary bootstrap on the prespecified windows. Not in the confirmatory family.}
 \end{figure}

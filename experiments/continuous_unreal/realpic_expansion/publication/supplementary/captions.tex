@@ -1,122 +1,151 @@
-% Supplementary captions. Each file exists as PDF and PNG.
-% Exploratory displays are named as such and are not in a Holm family.
+% Captions for the supplementary figures. PDF and PNG are both written by the script.
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_ribbons_masked_baselines.pdf}
-\caption{Masked-head accuracy with a pointwise representation-level interval on $\varepsilon=0.10$ and on each baseline. The intervals are not simultaneous over labels.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_100_masked.pdf}
+\caption{Exploratory accuracy difference at 100 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_ribbons_masked_committee.pdf}
-\caption{Masked-head accuracy with a pointwise interval on $\varepsilon=0.10$ and on the committee rules and the other radii.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_100_masked.pdf}
+\caption{Exploratory absolute accuracy at 100 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_ribbons_dense_baselines.pdf}
-\caption{Dense-head accuracy with a pointwise interval on $\varepsilon=0.10$ and on each baseline.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_100_dense.pdf}
+\caption{Exploratory accuracy difference at 100 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_ribbons_dense_committee.pdf}
-\caption{Dense-head accuracy with a pointwise interval on $\varepsilon=0.10$ and on the committee rules and the other radii.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_100_dense.pdf}
+\caption{Exploratory absolute accuracy at 100 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_relative_epsilon_masked.pdf}
-\caption{Masked-head accuracy of the other radii minus $\varepsilon=0.10$, with pointwise paired intervals.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_200_masked.pdf}
+\caption{Exploratory accuracy difference at 200 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_accuracy_relative_epsilon_dense.pdf}
-\caption{Dense-head accuracy of the other radii minus $\varepsilon=0.10$.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_200_masked.pdf}
+\caption{Exploratory absolute accuracy at 200 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_window_40_200_masked.pdf}
-\caption{Exploratory early-window heatmap, labels 40 to 200, competitor minus $\varepsilon=0.10$. The prespecified early contrasts against random and ordinary bootstrap are in the manuscript window figure.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_200_dense.pdf}
+\caption{Exploratory accuracy difference at 200 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_window_40_200_dense.pdf}
-\caption{Exploratory dense-head heatmap for the 40-to-200 window.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_200_dense.pdf}
+\caption{Exploratory absolute accuracy at 200 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_window_200_500_masked.pdf}
-\caption{Exploratory late-window heatmap, labels 200 to 500, competitor minus $\varepsilon=0.10$.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_500_masked.pdf}
+\caption{Exploratory accuracy difference at 500 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_window_200_500_dense.pdf}
-\caption{Exploratory dense-head heatmap for the 200-to-500 window.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_500_masked.pdf}
+\caption{Exploratory absolute accuracy at 500 labels, masked head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_label_efficiency_versus_realpic_masked.pdf}
-\caption{Exploratory masked-head hitting-time ratio, attained seeds only, with $\varepsilon=0.10$ in the denominator. The milestone is still defined by the paired random curve. Nonattainment stays in the manuscript figure.}
+\includegraphics[width=\textwidth]{fig_endpoint_difference_500_dense.pdf}
+\caption{Exploratory accuracy difference at 500 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_label_efficiency_versus_realpic_dense.pdf}
-\caption{Exploratory dense-head hitting-time ratio against $\varepsilon=0.10$.}
+\includegraphics[width=\textwidth]{fig_endpoint_absolute_500_dense.pdf}
+\caption{Exploratory absolute accuracy at 500 labels, dense head.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_runtime_component_means.pdf}
-\caption{Mean trajectory time split into fitting, committee construction, scoring, and evaluation. The segments add to the mean total. The manuscript bars are medians and need not match these means.}
+\includegraphics[width=\textwidth]{fig_accuracy_comprehensive_masked.pdf}
+\caption{masked accuracy for every launched rule. Y-axis scales differ across datasets.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_runtime_components.pdf}
-\caption{Mean seconds per step for four rules, split by component. Solid lines are the masked head and dashed lines are the dense head. Committee sizes are in the panel titles as masked/dense.}
+\includegraphics[width=\textwidth]{fig_accuracy_relative_comprehensive_masked.pdf}
+\caption{masked accuracy of every launched rule minus REALPIC, in percentage points. The orange line is zero.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_conventional_masked.pdf}
+\caption{masked representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_committee_masked.pdf}
+\caption{masked representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_epsilon_masked.pdf}
+\caption{masked representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_accuracy_comprehensive_dense.pdf}
+\caption{dense accuracy for every launched rule. Y-axis scales differ across datasets.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_accuracy_relative_comprehensive_dense.pdf}
+\caption{dense accuracy of every launched rule minus REALPIC, in percentage points. The orange line is zero.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_conventional_dense.pdf}
+\caption{dense representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_committee_dense.pdf}
+\caption{dense representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_efficiency_representations_epsilon_dense.pdf}
+\caption{dense representation-level label-efficiency ratios against REALPIC. Points are included only when both curves reached the random-defined target.}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\textwidth]{fig_log_volume_by_epsilon.pdf}
-\caption{Log-volume change per dimension for the four radii. A quadratic rule records the volume at its own $\varepsilon$. Other rules record the volume at $\varepsilon=0.10$.}
+\caption{Dimension-normalized log-volume change for the four launched radii. Division by the head dimension is a display choice.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_disagreement_per_query.pdf}
-\caption{Mean pairwise hard-label disagreement on the unlabeled pool, for rules whose vote-entropy score records it. Gaussian-head BALD and Rashomon-BALD do not store this series. Their Hamming distance is in the diversity figure, at five checkpoints. The series ends at 499 labels because the final evaluation does not score a query.}
+\includegraphics[width=\textwidth]{fig_runtime_components_realpic.pdf}
+\caption{REALPIC seconds per recorded step, split into fit, committee, score, and evaluate.}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{fig_interaction_by_dataset.pdf}
-\caption{Exploratory per-dataset interaction. Solid is the masked head and dashed is the dense head. Blue is vote entropy and purple is BALD. The left point is the uniform law and the right point is the covariance-matched Gaussian.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_reference_agreement_relative.pdf}
-\caption{Agreement with the full-pool reference, competitor minus $\varepsilon=0.10$. Solid is masked and dashed is dense. Six competitors are drawn so the panels stay readable. The absolute series are in the manuscript.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_squared_error_relative.pdf}
-\caption{Squared-score error, competitor minus $\varepsilon=0.10$. Solid is masked and dashed is dense.}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=\textwidth]{fig_forest_squared_error.pdf}
-\caption{Stored squared-error area contrasts, $\varepsilon=0.10$ minus the named rule. These four rows are outside both Holm families. A positive value means $\varepsilon=0.10$ has the larger squared error.}
+\includegraphics[width=\textwidth]{fig_forest_epsilon_versus_realpic.pdf}
+\caption{Exploratory contrast of the other launched radii against REALPIC at epsilon 0.10.}
 \end{figure}

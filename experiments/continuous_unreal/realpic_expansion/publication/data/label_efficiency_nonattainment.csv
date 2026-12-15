@@ -1,113 +1,113 @@
-head,method,milestone,attainment,nonattainment,status
-masked,random,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,random,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,random,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,random,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,ordinary_bootstrap,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,ordinary_bootstrap,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,ordinary_bootstrap,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,ordinary_bootstrap,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,anchored_bootstrap,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,anchored_bootstrap,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,anchored_bootstrap,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,anchored_bootstrap,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,margin,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,margin,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,margin,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,margin,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,leverage,0.5,0.9727336860670194,0.027266313932980624,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,leverage,0.7,0.9258201058201058,0.07417989417989423,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,leverage,0.8,0.8775661375661374,0.12243386243386256,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,leverage,0.9,0.7512874779541446,0.24871252204585537,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.05,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.05,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.05,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.05,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.10,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.10,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.10,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.10,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.20,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.20,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.20,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.20,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.50,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.50,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.50,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,quadratic_eps0.50,0.9,0.9988888888888889,0.0011111111111110628,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_qbc,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_qbc,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_qbc,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_qbc,0.9,0.9988888888888889,0.0011111111111110628,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_head_bald,0.5,0.9338668430335098,0.06613315696649025,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_head_bald,0.7,0.8716622574955909,0.1283377425044091,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_head_bald,0.8,0.8021560846560847,0.19784391534391532,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,gaussian_head_bald,0.9,0.6745194003527337,0.3254805996472663,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,rashomon_bald,0.5,0.9353483245149911,0.06465167548500894,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,rashomon_bald,0.7,0.8680820105820106,0.13191798941798938,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,rashomon_bald,0.8,0.8010449735449736,0.19895502645502638,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,rashomon_bald,0.9,0.6610626102292769,0.3389373897707231,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,breal,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,breal,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,breal,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,breal,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,coreset,0.5,0.9944444444444444,0.005555555555555647,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,coreset,0.7,0.9777777777777779,0.022222222222222143,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,coreset,0.8,0.9465432098765432,0.05345679012345683,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-masked,coreset,0.9,0.8543209876543211,0.14567901234567893,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,random,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,random,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,random,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,random,0.9,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,ordinary_bootstrap,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,ordinary_bootstrap,0.7,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,ordinary_bootstrap,0.8,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,ordinary_bootstrap,0.9,0.9953086419753087,0.004691358024691339,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,anchored_bootstrap,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,anchored_bootstrap,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,anchored_bootstrap,0.8,0.9976543209876544,0.002345679012345614,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,anchored_bootstrap,0.9,0.9943209876543209,0.005679012345679135,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,margin,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,margin,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,margin,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,margin,0.9,0.9966666666666667,0.0033333333333332993,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,leverage,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,leverage,0.7,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,leverage,0.8,0.9919753086419753,0.00802469135802475,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,leverage,0.9,0.9596296296296296,0.04037037037037039,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.05,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.05,0.7,0.9988888888888889,0.0011111111111110628,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.05,0.8,0.9976543209876544,0.002345679012345614,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.05,0.9,0.9906172839506172,0.009382716049382789,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.10,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.10,0.7,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.10,0.8,0.9964197530864198,0.003580246913580165,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.10,0.9,0.9930864197530865,0.006913580246913464,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.20,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.20,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.20,0.8,0.9975308641975309,0.0024691358024691024,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.20,0.9,0.9908641975308642,0.009135802469135812,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.50,0.5,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.50,0.7,0.9975308641975309,0.0024691358024691024,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.50,0.8,0.9964197530864198,0.003580246913580165,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,quadratic_eps0.50,0.9,0.9953086419753087,0.004691358024691339,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_qbc,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_qbc,0.7,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_qbc,0.8,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_qbc,0.9,0.9919753086419753,0.00802469135802475,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_head_bald,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_head_bald,0.7,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_head_bald,0.8,0.9930864197530865,0.006913580246913464,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,gaussian_head_bald,0.9,0.9595061728395061,0.04049382716049388,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,rashomon_bald,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,rashomon_bald,0.7,0.9987654320987654,0.0012345679012345512,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,rashomon_bald,0.8,0.9930864197530865,0.006913580246913464,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,rashomon_bald,0.9,0.9606172839506173,0.039382716049382704,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,breal,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,breal,0.7,0.9977777777777779,0.0022222222222221255,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,breal,0.8,0.9977777777777779,0.0022222222222221255,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,breal,0.9,0.991111111111111,0.008888888888888946,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,coreset,0.5,1.0,0.0,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,coreset,0.7,0.9988888888888889,0.0011111111111110628,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,coreset,0.8,0.9933333333333335,0.0066666666666664876,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
-dense,coreset,0.9,0.9611111111111111,0.03888888888888886,prespecified description; 501 is the restricted-horizon sentinel and is not in this rate
+head,method,milestone,attainment,nonattainment
+masked,random,0.5,1.0,0.0
+masked,random,0.7,1.0,0.0
+masked,random,0.8,1.0,0.0
+masked,random,0.9,1.0,0.0
+masked,ordinary_bootstrap,0.5,1.0,0.0
+masked,ordinary_bootstrap,0.7,1.0,0.0
+masked,ordinary_bootstrap,0.8,1.0,0.0
+masked,ordinary_bootstrap,0.9,1.0,0.0
+masked,anchored_bootstrap,0.5,1.0,0.0
+masked,anchored_bootstrap,0.7,1.0,0.0
+masked,anchored_bootstrap,0.8,1.0,0.0
+masked,anchored_bootstrap,0.9,1.0,0.0
+masked,margin,0.5,1.0,0.0
+masked,margin,0.7,1.0,0.0
+masked,margin,0.8,1.0,0.0
+masked,margin,0.9,1.0,0.0
+masked,leverage,0.5,0.9727336860670194,0.027266313932980624
+masked,leverage,0.7,0.9258201058201058,0.07417989417989423
+masked,leverage,0.8,0.8775661375661374,0.12243386243386256
+masked,leverage,0.9,0.7512874779541446,0.24871252204585537
+masked,quadratic_eps0.05,0.5,1.0,0.0
+masked,quadratic_eps0.05,0.7,1.0,0.0
+masked,quadratic_eps0.05,0.8,1.0,0.0
+masked,quadratic_eps0.05,0.9,1.0,0.0
+masked,quadratic_eps0.10,0.5,1.0,0.0
+masked,quadratic_eps0.10,0.7,1.0,0.0
+masked,quadratic_eps0.10,0.8,1.0,0.0
+masked,quadratic_eps0.10,0.9,1.0,0.0
+masked,quadratic_eps0.20,0.5,1.0,0.0
+masked,quadratic_eps0.20,0.7,1.0,0.0
+masked,quadratic_eps0.20,0.8,1.0,0.0
+masked,quadratic_eps0.20,0.9,1.0,0.0
+masked,quadratic_eps0.50,0.5,1.0,0.0
+masked,quadratic_eps0.50,0.7,1.0,0.0
+masked,quadratic_eps0.50,0.8,1.0,0.0
+masked,quadratic_eps0.50,0.9,0.9988888888888889,0.0011111111111110628
+masked,gaussian_qbc,0.5,1.0,0.0
+masked,gaussian_qbc,0.7,1.0,0.0
+masked,gaussian_qbc,0.8,1.0,0.0
+masked,gaussian_qbc,0.9,0.9988888888888889,0.0011111111111110628
+masked,gaussian_head_bald,0.5,0.9338668430335098,0.06613315696649025
+masked,gaussian_head_bald,0.7,0.8716622574955909,0.1283377425044091
+masked,gaussian_head_bald,0.8,0.8021560846560847,0.19784391534391532
+masked,gaussian_head_bald,0.9,0.6745194003527337,0.3254805996472663
+masked,rashomon_bald,0.5,0.9353483245149911,0.06465167548500894
+masked,rashomon_bald,0.7,0.8680820105820106,0.13191798941798938
+masked,rashomon_bald,0.8,0.8010449735449736,0.19895502645502638
+masked,rashomon_bald,0.9,0.6610626102292769,0.3389373897707231
+masked,breal,0.5,1.0,0.0
+masked,breal,0.7,1.0,0.0
+masked,breal,0.8,1.0,0.0
+masked,breal,0.9,1.0,0.0
+masked,coreset,0.5,0.9944444444444444,0.005555555555555647
+masked,coreset,0.7,0.9777777777777779,0.022222222222222143
+masked,coreset,0.8,0.9465432098765432,0.05345679012345683
+masked,coreset,0.9,0.8543209876543211,0.14567901234567893
+dense,random,0.5,1.0,0.0
+dense,random,0.7,1.0,0.0
+dense,random,0.8,1.0,0.0
+dense,random,0.9,1.0,0.0
+dense,ordinary_bootstrap,0.5,1.0,0.0
+dense,ordinary_bootstrap,0.7,0.9987654320987654,0.0012345679012345512
+dense,ordinary_bootstrap,0.8,0.9987654320987654,0.0012345679012345512
+dense,ordinary_bootstrap,0.9,0.9953086419753087,0.004691358024691339
+dense,anchored_bootstrap,0.5,1.0,0.0
+dense,anchored_bootstrap,0.7,1.0,0.0
+dense,anchored_bootstrap,0.8,0.9976543209876544,0.002345679012345614
+dense,anchored_bootstrap,0.9,0.9943209876543209,0.005679012345679135
+dense,margin,0.5,1.0,0.0
+dense,margin,0.7,1.0,0.0
+dense,margin,0.8,1.0,0.0
+dense,margin,0.9,0.9966666666666667,0.0033333333333332993
+dense,leverage,0.5,1.0,0.0
+dense,leverage,0.7,0.9987654320987654,0.0012345679012345512
+dense,leverage,0.8,0.9919753086419753,0.00802469135802475
+dense,leverage,0.9,0.9596296296296296,0.04037037037037039
+dense,quadratic_eps0.05,0.5,1.0,0.0
+dense,quadratic_eps0.05,0.7,0.9988888888888889,0.0011111111111110628
+dense,quadratic_eps0.05,0.8,0.9976543209876544,0.002345679012345614
+dense,quadratic_eps0.05,0.9,0.9906172839506172,0.009382716049382789
+dense,quadratic_eps0.10,0.5,1.0,0.0
+dense,quadratic_eps0.10,0.7,0.9987654320987654,0.0012345679012345512
+dense,quadratic_eps0.10,0.8,0.9964197530864198,0.003580246913580165
+dense,quadratic_eps0.10,0.9,0.9930864197530865,0.006913580246913464
+dense,quadratic_eps0.20,0.5,1.0,0.0
+dense,quadratic_eps0.20,0.7,1.0,0.0
+dense,quadratic_eps0.20,0.8,0.9975308641975309,0.0024691358024691024
+dense,quadratic_eps0.20,0.9,0.9908641975308642,0.009135802469135812
+dense,quadratic_eps0.50,0.5,0.9987654320987654,0.0012345679012345512
+dense,quadratic_eps0.50,0.7,0.9975308641975309,0.0024691358024691024
+dense,quadratic_eps0.50,0.8,0.9964197530864198,0.003580246913580165
+dense,quadratic_eps0.50,0.9,0.9953086419753087,0.004691358024691339
+dense,gaussian_qbc,0.5,1.0,0.0
+dense,gaussian_qbc,0.7,1.0,0.0
+dense,gaussian_qbc,0.8,1.0,0.0
+dense,gaussian_qbc,0.9,0.9919753086419753,0.00802469135802475
+dense,gaussian_head_bald,0.5,1.0,0.0
+dense,gaussian_head_bald,0.7,0.9987654320987654,0.0012345679012345512
+dense,gaussian_head_bald,0.8,0.9930864197530865,0.006913580246913464
+dense,gaussian_head_bald,0.9,0.9595061728395061,0.04049382716049388
+dense,rashomon_bald,0.5,1.0,0.0
+dense,rashomon_bald,0.7,0.9987654320987654,0.0012345679012345512
+dense,rashomon_bald,0.8,0.9930864197530865,0.006913580246913464
+dense,rashomon_bald,0.9,0.9606172839506173,0.039382716049382704
+dense,breal,0.5,1.0,0.0
+dense,breal,0.7,0.9977777777777779,0.0022222222222221255
+dense,breal,0.8,0.9977777777777779,0.0022222222222221255
+dense,breal,0.9,0.991111111111111,0.008888888888888946
+dense,coreset,0.5,1.0,0.0
+dense,coreset,0.7,0.9988888888888889,0.0011111111111110628
+dense,coreset,0.8,0.9933333333333335,0.0066666666666664876
+dense,coreset,0.9,0.9611111111111111,0.03888888888888886
