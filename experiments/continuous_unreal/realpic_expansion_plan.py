@@ -54,15 +54,47 @@ ORIGINAL_METHODS = (
 )
 NEW_METHODS = (
     "gaussian_qbc",
-    "bald_gaussian",
+    "gaussian_head_bald",
+    "rashomon_bald",
     "breal",
     "coreset",
 )
+METHOD_LABELS = {
+    "random": "Random",
+    "ordinary_bootstrap": "Ordinary bootstrap",
+    "anchored_bootstrap": "Anchored bootstrap",
+    "margin": "Margin",
+    "leverage": "Leverage",
+    "quadratic_eps0.05": "Quadratic ε = 0.05",
+    "quadratic_eps0.10": "Quadratic ε = 0.10",
+    "quadratic_eps0.20": "Quadratic ε = 0.20",
+    "quadratic_eps0.50": "Quadratic ε = 0.50",
+    "gaussian_qbc": "Gaussian QBC",
+    "gaussian_head_bald": "Gaussian-head BALD",
+    "rashomon_bald": "Rashomon-BALD",
+    "breal": "Continuous BREAL",
+    "coreset": "Core-set",
+}
 PRIMARY_METHOD = "quadratic_eps0.10"
 PRIMARY_BASELINES = ("random", "ordinary_bootstrap")
-# Rashomon-BALD is defined and timed. It is not in the launched grid.
-# Adding it would repeat the uniform-committee cost under a different score.
-DIAGNOSTIC_METHODS = ("bald_rashomon",)
+SECONDARY_BASELINES = ("anchored_bootstrap", "margin", "leverage")
+# 501 is the code for a milestone that was not reached by label 500.
+# It is a restricted-horizon convention, not a count of labels that were acquired.
+HORIZON_SENTINEL = FINAL_LABELS + 1
+HORIZON_SENTINEL_MEANING = (
+    "501 means the accuracy milestone was not attained by label 500. "
+    "It is not an observed labeling requirement and it is not a 501st label."
+)
+DIVERSITY_LABELS = (40, 100, 200, 350, 500)
+RUNTIME_CONFIGURATION = {
+    "partition": "medium",
+    "cpus_per_task": 4,
+    "torch_threads": 4,
+    "memory_gb": 16,
+    "masked_committee": MASKED_COMMITTEE,
+    "dense_committee": DENSE_COMMITTEE,
+    "bootstrap_committee": BOOTSTRAP_COMMITTEE,
+}
 OUTPUT_ROOT = Path("results/study_vision_continuous/realpic_expansion")
 MODEL_ROOT = Path("models/realpic_expansion")
 LOCKED_RESULT_PARTS = frozenset(
@@ -115,7 +147,60 @@ def assert_expansion_path(path: str) -> None:
         raise RuntimeError(f"refusing to write outside realpic_expansion: {path}")
 
 
-def committee_size(head: str) -> int:
+def launched_methods() -> tuple[str, ...]:
+    """Fourteen rules. The order is the order a seed-job runs them."""
+    return ORIGINAL_METHODS + NEW_METHODS
+
+
+def new_method_contrasts() -> tuple[tuple[str, str], ...]:
+    """Ten tests: ε = 0.10 minus each added rule, on each head.
+
+    A positive difference means ε = 0.10 has the larger 40-to-500 accuracy
+    area. This sign matches the primary family. The family was fixed before
+    any expanded test accuracy, including the addition of Rashomon-BALD.
+    """
+    return tuple((head, method) for method in NEW_METHODS for head in HEADS)
+
+
+def expansion_training_task(task_id: int) -> tuple[str, int]:
+    """Replicates 4 through 9. The locked replicates 0 through 3 are not retrained."""
+    width = REPLICATES - LOCKED_REPLICATES
+    if not 0 <= int(task_id) < len(DATASETS) * width:
+        raise ValueError(f"expansion training task {task_id} is outside 0..{len(DATASETS) * width - 1}")
+    task_id = int(task_id)
+    return DATASETS[task_id // width], LOCKED_REPLICATES + task_id % width
+
+
+def expansion_trajectory_task(dataset_index: int, task_id: int) -> tuple[str, int, int]:
+    if not 0 <= int(dataset_index) < len(DATASETS):
+        raise ValueError(f"unknown dataset index {dataset_index}")
+    if not 0 <= int(task_id) < REPLICATES * AL_SEEDS:
+        raise ValueError(f"trajectory task {task_id} is outside 0..{REPLICATES * AL_SEEDS - 1}")
+    task_id = int(task_id)
+    return DATASETS[int(dataset_index)], task_id // AL_SEEDS, task_id % AL_SEEDS
+
+
+def expansion_model_dir(dataset: str, replicate: int) -> str:
+    return f"models/realpic_expansion/{dataset}/replicate{int(replicate)}"
+
+
+def expansion_bundle_path(dataset: str, replicate: int) -> str:
+    return (
+        "results/study_vision_continuous/realpic_expansion/bundles/"
+        f"{dataset}_replicate{int(replicate)}.pt"
+    )
+
+
+def expansion_trajectory_dir(dataset: str, replicate: int) -> str:
+    return f"results/study_vision_continuous/realpic_expansion/{dataset}/replicate{int(replicate)}"
+
+
+def committee_size(head: str, method: str | None = None) -> int:
+    """Members drawn for one query. Pointwise rules and core-set draw none."""
+    if method in {"ordinary_bootstrap", "anchored_bootstrap"}:
+        return BOOTSTRAP_COMMITTEE
+    if method in {"random", "margin", "leverage", "coreset"}:
+        return 0
     if head == "masked":
         return MASKED_COMMITTEE
     if head == "dense":

@@ -1,13 +1,13 @@
-"""Acquisition steps for the four added REALPIC rules.
+"""Acquisition steps for the added REALPIC rules.
 
 The quadratic head that evaluates a trajectory is unchanged. These functions
-only choose the next pool row. Gaussian QBC and conventional BALD draw the
+only choose the next pool row. Gaussian QBC and Gaussian-head BALD draw the
 covariance-matched Gaussian and are not projected back onto the ellipsoid.
-Continuous BREAL draws the Gibbs measure on the ellipsoid by an inverse
-chi-square CDF. Core-set uses Euclidean distance on the same prototype
-similarities. Rashomon-BALD is the uniform-ellipsoid adaptation of BALD. It
-is implemented so the two BALD scores can be compared, and the expansion
-plan decides which of them is launched.
+Gaussian-head BALD is a softmax of those quadratic scores. It is not a
+calibrated Bayesian neural-network posterior. Rashomon-BALD uses the same
+softmax and the uniform law on the ellipsoid. Continuous BREAL draws the
+Gibbs measure by an inverse chi-square CDF. Core-set uses Euclidean distance
+on the same prototype similarities.
 """
 
 from __future__ import annotations
@@ -90,6 +90,30 @@ def sample_weights(kind: str, fit, epsilon: float, count: int, rng: np.random.Ge
     raise ValueError(f"unknown head {kind} or law {law}")
 
 
+def quad_forms(kind: str, fit, weights: torch.Tensor, epsilon: float = PRIMARY_EPSILON) -> torch.Tensor:
+    """``δᵀ S δ`` for each committee member. The ellipsoid is the set where this is at most 2."""
+    if epsilon <= 0:
+        raise ValueError("epsilon must be positive")
+    if kind == "masked":
+        delta = weights - fit.weights
+        stretch = fit.stretch(epsilon)
+        return torch.einsum("md,df,mf->m", delta, stretch, delta)
+    if kind == "dense":
+        excess = fit.excess(weights)
+        return 2.0 * excess / (epsilon * fit.objective)
+    raise ValueError(f"unknown head {kind}")
+
+
+def outside_fraction(kind: str, fit, weights: torch.Tensor, epsilon: float = PRIMARY_EPSILON) -> float:
+    """Share of committee members with ``δᵀ S δ > 2``.
+
+    Gaussian draws are not rejected, so this fraction is part of the record.
+    Uniform and BREAL draws are constructed inside the ellipsoid.
+    """
+    forms = quad_forms(kind, fit, weights, epsilon)
+    return float((forms > 2.0).to(dtype=torch.float64).mean())
+
+
 def bald_acquisition_scores(
     kind: str,
     weights: torch.Tensor,
@@ -163,11 +187,11 @@ def time_acquisition(
         weights = sample_weights(kind, fit, PRIMARY_EPSILON, committee_size, rng, "gaussian")
         draw_seconds = time.perf_counter() - started
         scores, _disagreement = committee_scores(kind, weights, identity, unlabeled_features)
-    elif method == "bald_gaussian":
+    elif method == "gaussian_head_bald":
         weights = sample_weights(kind, fit, PRIMARY_EPSILON, committee_size, rng, "gaussian")
         draw_seconds = time.perf_counter() - started
         scores = bald_acquisition_scores(kind, weights, identity, unlabeled_features)
-    elif method == "bald_rashomon":
+    elif method == "rashomon_bald":
         weights = sample_weights(kind, fit, PRIMARY_EPSILON, committee_size, rng, "uniform")
         draw_seconds = time.perf_counter() - started
         scores = bald_acquisition_scores(kind, weights, identity, unlabeled_features)

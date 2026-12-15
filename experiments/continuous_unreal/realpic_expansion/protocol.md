@@ -2,7 +2,7 @@
 
 Locked on December 15, 2026 (Pacific Time), before any expanded test accuracy was computed. The sample size, the new acquisition rules, their hyperparameters, the confirmatory tests, and the output directories below are fixed. They are not revised after the expanded learning curves exist.
 
-The design is ten independently trained ProtoPNet representations on each of the nine existing datasets, ten active-learning seeds on each representation, both the masked and the dense quadratic head, and a label path from 40 to 500. All nine original acquisition rules are retained. Four rules are added: covariance-matched Gaussian query-by-committee, conventional BALD, continuous BREAL, and core-set. The confirmatory estimand is the normalized accuracy area from 40 to 500 labels, on the same four contrasts as the locked study. The published 40-to-200 analysis on the original four representations and five seeds stays the locked result.
+The design is ten independently trained ProtoPNet representations on each of the nine existing datasets, ten active-learning seeds on each representation, both the masked and the dense quadratic head, and a label path from 40 to 500. All nine original acquisition rules are retained. Five rules are added, for fourteen in total: covariance-matched Gaussian query-by-committee, Gaussian-head BALD, Rashomon-BALD, continuous BREAL, and core-set. Rashomon-BALD was added to the launched grid on December 15, 2026, before any expanded test accuracy existed, so that the grid contains both sampling laws and both scores. The confirmatory estimand is the normalized accuracy area from 40 to 500 labels, on the same four contrasts as the locked study. The published 40-to-200 analysis on the original four representations and five seeds stays the locked result.
 
 ## What stays where it is
 
@@ -20,7 +20,7 @@ New ProtoPNet weights for replicates 4 through 9 go to `models/realpic_expansion
 | Heads | Masked (`d = 160`) and dense (`d = 1,600`). |
 | Labels | 40 through 500. That is 460 queries. The pool remains 1,000 images, 100 per class. |
 | Original rules | random, ordinary bootstrap, anchored bootstrap, margin, ridge leverage, quadratic ε in {0.05, 0.10, 0.20, 0.50} |
-| Added rules | `gaussian_qbc`, `bald_gaussian`, `breal`, `coreset` |
+| Added rules | `gaussian_qbc`, `gaussian_head_bald`, `rashomon_bald`, `breal`, `coreset` |
 | Threads | 4, the same count as the locked jobs, so a tie at the scale of 1e-12 is not moved by a different BLAS width. |
 
 Seeds 5–9 and replicates 4–9 are already determined by `stream_seed` under the existing plan id. No new random source is introduced.
@@ -55,13 +55,13 @@ Committee sizes stay at 1,024 for the masked head and 8,192 for the dense head, 
 
 On the whitened ellipsoid coordinates `z = S^{1/2} δ`, the uniform law has mean zero and covariance `2/(d+2) I`. Gaussian QBC draws that Gaussian and does not reject draws that fall outside the ellipsoid. The covariance is the same identity already used for the predictive-score variance, `ε f* / (d+2) · xᵀ (G+λI)^{-1} x`. Hard-label vote entropy is the acquisition score, in nats, with the same tie break as the locked runner: `choose_maximum` calls the generator even when a single row is tied.
 
-### Conventional BALD, and the Rashomon adaptation
+### Gaussian-head BALD and Rashomon-BALD
 
-Conventional BALD is Houlsby's mutual information, `H[y|x] − E_w[H[y|x,w]]`. The conditional distribution is a softmax of the quadratic class scores at temperature 1. The expectation is the covariance-matched Gaussian above, the same draws as Gaussian QBC and a different score. Temperature is not searched.
+Gaussian-head BALD is Houlsby's mutual information, `H[y|x] − E_w[H[y|x,w]]`, applied to the quadratic head. The conditional distribution is a softmax of the quadratic class scores at temperature 1. The expectation is the covariance-matched Gaussian above, the same draws as Gaussian QBC and a different score. The name records what the distribution is: a Gaussian matched to the Rashomon set's mean and covariance, passed through a softmax. It is not a posterior from a Bayesian neural network, and the temperature is not a calibrated likelihood scale. Temperature is not searched.
 
-Rashomon-BALD uses the same softmax and the same mutual-information score, with the expectation taken under the uniform law on the ellipsoid. That is an adaptation. The Rashomon set is a constrained near-optimal set, not a posterior from a likelihood. The two scores are separate functions. Sharing a draw across them would not make one trajectory, because the labeled sets diverge at the first disagreement.
+Rashomon-BALD uses the same softmax and the same mutual-information score, with the expectation taken under the uniform law on the ellipsoid. The Rashomon set is a constrained near-optimal set. The two scores are separate launched methods. Sharing a draw across them would not make one trajectory, because the labeled sets diverge at the first disagreement. Together with Gaussian QBC and Quadratic-UNREAL, the four committee rules are the two-by-two of uniform Rashomon versus covariance-matched Gaussian sampling, and vote entropy versus BALD.
 
-Rashomon-BALD is implemented and was timed. It is not in the launched grid. A dense Rashomon-BALD trajectory costs about as much as conventional dense BALD, and adding it would put roughly 320 hours on top of the 1,505 hours below. The launched name `bald_gaussian` is only the conventional estimator. A later study can add the adaptation without retuning, because its definition is already fixed. It is not added after looking at accuracy.
+Every Gaussian draw records the fraction of committee members with `δᵀ S δ > 2`. Those members are outside the Rashomon ellipsoid. They are kept. The fraction is a recorded property of the Gaussian law, not a quantity used to reject draws or to retune the committee.
 
 ### Continuous BREAL
 
@@ -69,7 +69,7 @@ The continuous analogue of the REALITrees Gibbs weight is the density proportion
 
 The squared radius is drawn by the inverse chi-square CDF. If `α ‖z‖²` is chi-square with `d` degrees of freedom, the ball keeps the values at most `2α`. One uniform per member, scaled by that CDF and passed through `chi2.ppf`, is the truncated law. There is no rejection loop and no Markov chain. The direction is an independent standard Gaussian, normalized. Draws are voted with equal weight. They are already from the Gibbs measure, so a second Gibbs reweighting is not applied.
 
-The primary temperature puts the untruncated radial mode at `‖z‖² = 1`, halfway from the origin to the boundary value 2. That is `α = d − 1`, or `β = (d−1) / (ε f*)`. An `α` of order 1 does not move the distribution at these dimensions. The uniform law concentrates in a shell of width `O(1/d)` at `‖z‖² = 2`, and a slowly varying exponential is almost constant on that shell. Figure `images/fig_radius_laws.pdf` shows the four laws at `d = 160` and `d = 1,600`: uniform, the covariance-matched Gaussian, BREAL at the locked mode, and Gibbs with `α = 1` sitting on the uniform shell. The mode at 1 was chosen from that geometry. It is not a value to be replaced after seeing accuracy, and there is no β grid in the confirmatory run.
+The primary temperature puts the untruncated radial mode at `‖z‖² = 1`, halfway from the origin to the boundary value 2. That is `α = d − 1`, which depends on the head through `d` and on the current objective through `β = (d−1) / (ε f*)`. The mean squared radius of this nearly untruncated Gaussian is `d/(d−1)`, not 1. The unit tests check that mean at `d = 160` and `d = 1,600`, and a pre-launch check on a real CIFAR-10 fit confirms the quadratic form stays at most 2. An `α` of order 1 does not move the distribution at these dimensions. The uniform law concentrates in a shell of width `O(1/d)` at `‖z‖² = 2`, and a slowly varying exponential is almost constant on that shell. Figure `images/fig_radius_laws.pdf` shows the four laws at `d = 160` and `d = 1,600`: uniform, the covariance-matched Gaussian, BREAL at the locked mode, and Gibbs with `α = 1` sitting on the uniform shell. The mode at 1 was chosen from that geometry. It is not a value to be replaced after seeing accuracy, and there is no β grid in the confirmatory run.
 
 BREAL members lie inside the ellipsoid by construction. Gaussian members are not required to.
 
@@ -93,7 +93,7 @@ Label efficiency follows the REALITrees construction, with the milestone set ext
 
 `target(p) = accuracy(40) + p · (accuracy(500) − accuracy(40))`
 
-for `p` in {0.50, 0.70, 0.80, 0.90}. Absolute efficiency is the random hitting time minus the method's hitting time. Relative efficiency is `N_rel = n_method / n_random`. A curve that never reaches the target is scored at 501, one past the horizon, and its attainment indicator is 0. The censored count enters `N_rel` and is flagged. A seed is excluded from the efficiency summary only when the random trajectory does not rise, and the number of such seeds is reported. Nonattainment is the complement of the attainment rate. It is not a dropped method.
+for `p` in {0.50, 0.70, 0.80, 0.90}. Absolute efficiency is the random hitting time minus the method's hitting time. Relative efficiency is `N_rel = n_method / n_random`. A curve that never reaches the target by label 500 has attainment 0. The tables report that nonattainment rate explicitly, by dataset, head, method, and milestone. The code stores the sentinel 501 in the hitting-time column so that a miss sorts after every attained label. The value 501 is a restricted-horizon convention. It is not an observation that the method would have needed 501 labels, and it is not a 501st query. Relative efficiency uses the sentinel only in a column that is flagged `censored`, and the reported summary separates attained seeds from nonattained seeds. A seed is excluded from the efficiency summary only when the random trajectory does not rise, and the number of such seeds is reported. Nonattainment is not a dropped method.
 
 Squared-score error keeps the locked area summary. It stays outside the confirmatory family. The four tolerances stay in the grid. Their comparison with random is descriptive and does not replace ε = 0.10.
 
@@ -122,7 +122,7 @@ The confirmatory Holm family has four tests, all on the 40-to-500 accuracy area,
 3. Masked ε = 0.10 minus ordinary bootstrap.
 4. Dense ε = 0.10 minus ordinary bootstrap.
 
-The new-method family has eight tests and is not pooled with those four: Gaussian QBC, conventional BALD, BREAL, and core-set, each minus ε = 0.10, on each head, same 40-to-500 accuracy area. The original secondary baselines keep their own family of six: ε = 0.10 minus anchored bootstrap, minus margin, and minus leverage, on each head. The ε sweep versus random is Holm-adjusted within a head and does not replace 0.10. Squared-error areas are reported without a confirmatory claim.
+The new-method family has ten tests and is not pooled with those four. The contrast on each test is ε = 0.10 minus the added rule, on one head, for the 40-to-500 accuracy area. A positive estimate means ε = 0.10 has the larger area, the same sign as the primary family. The five added rules are Gaussian QBC, Gaussian-head BALD, Rashomon-BALD, continuous BREAL, and core-set. Rashomon-BALD entered this family before any expanded accuracy was computed. The original secondary baselines keep their own family of six: ε = 0.10 minus anchored bootstrap, minus margin, and minus leverage, on each head. The ε sweep versus random is Holm-adjusted within a head and does not replace 0.10. Squared-error areas are reported without a confirmatory claim.
 
 The seven-dataset sensitivity that drops Imagenette and Imagewoof remains the prespecified exclusion. It is reported beside the nine-dataset result and is not substituted for it when the nine-dataset result is the less convenient one.
 
@@ -146,8 +146,8 @@ The geometry and the acquisition step are in the tree now.
 
 - `src/utils/realpic_geometry.py` holds the Gaussian coordinates, the inverse-CDF radius, the log-volume, the softmax, BALD, the incremental k-center, and the signature entropy. Tests in `src/tests/test_realpic_geometry.py` check the uniform mean `2d/(d+2)`, the Gaussian covariance, the truncated chi-square against a rejection sample, the disk volume, and the incremental k-center. They do not read a test label.
 - `experiments/continuous_unreal/realpic_expansion_plan.py` holds the constants, including `REPLICATES = 10` and `AL_SEEDS = 10`, and the path guard.
-- `experiments/continuous_unreal/realpic_acquire.py` maps those draws through the existing whitener, scores conventional BALD and Rashomon-BALD, and times one query.
-- The runner that loops 460 queries is not in this change. It is the launch step. It calls the functions above, uses `acquisition_seed` for the original rules and a new stream tag `realpic-expansion-v1` only for the four added rules, and writes only under `realpic_expansion`. Each step records `fit_seconds`, `committee_seconds`, `score_seconds`, and `evaluate_seconds`. Diversity is recorded at the five checkpoints. Log-volume, agreement, accuracy, and squared error are recorded at every label.
+- `experiments/continuous_unreal/realpic_acquire.py` maps those draws through the existing whitener, scores Gaussian-head BALD and Rashomon-BALD, and records the fraction of Gaussian members outside the ellipsoid.
+- `experiments/continuous_unreal/run_realpic_expansion.py` loops the 460 queries. It uses `acquisition_seed` for the original nine rules and the stream tag `realpic-expansion-v1` for the five added rules. It writes only under `realpic_expansion`. Each step records `fit_seconds`, `committee_seconds`, `score_seconds`, `evaluate_seconds`, the outside-ellipsoid fraction, and the generator state. Diversity is recorded at the five checkpoints. Log-volume uses the method's own ε for a quadratic rule and ε = 0.10 otherwise. Agreement, accuracy, and squared error are recorded at every label.
 
 Launch order, when the prefix gate has passed:
 
@@ -162,27 +162,28 @@ The snapshot for this assessment was taken on December 15, 2026, around 12:40am 
 
 The step probe is job `6161659`, CIFAR-10 replicate 0, four threads, a fixed prefix of the pool rather than an acquisition path. The first 40 pool rows are nearly class-balanced (class 6 is absent; the other nine classes have two to seven images). The first masked factorization in the process took 2.5 seconds and is warmup. Later factorizations are 4 to 8 milliseconds. The cost is the draw and the score.
 
-Dense Quadratic-UNREAL at 40, 200, and 500 labels costs 2.10, 1.78, and 1.31 seconds on this probe, in line with the earlier probe (2.10, 1.87, 1.42). Dense Gaussian QBC is slightly cheaper (1.88, 1.64, 1.17) because the draw is one vectorized normal rather than a normalized direction and a radius. Dense BREAL matches the quadratic step (1.98, 1.72, 1.24). Dense conventional BALD is the expensive new rule (3.98, 3.42, 2.33), and the extra time is the softmax entropy, not a larger committee. Rashomon-BALD is essentially the same (3.89, 3.36, 2.28) and is the cost that staying out of the grid avoids. Masked committee steps are 0.11 to 0.56 seconds after warmup. Core-set from scratch grows from 0.04 seconds at 40 labels to 0.56 seconds at 500, which is why the runner keeps the incremental distance.
+Dense Quadratic-UNREAL at 40, 200, and 500 labels costs 2.10, 1.78, and 1.31 seconds on this probe, in line with the earlier probe (2.10, 1.87, 1.42). Dense Gaussian QBC is slightly cheaper (1.88, 1.64, 1.17) because the draw is one vectorized normal rather than a normalized direction and a radius. Dense BREAL matches the quadratic step (1.98, 1.72, 1.24). Dense Gaussian-head BALD costs 3.98, 3.42, and 2.33 seconds, and dense Rashomon-BALD costs 3.89, 3.36, and 2.28. The extra time is the softmax entropy. Both use the launched committee sizes, 1,024 masked and 8,192 dense, at 4 threads. Masked committee steps are 0.11 to 0.56 seconds after warmup. Core-set from scratch grows from 0.04 seconds at 40 labels to 0.56 seconds at 500, which is why the runner keeps the incremental distance. Every trajectory file records the committee size, the thread count, the partition, and the memory request beside its timings.
 
 Those absolute seconds are not the planning totals. The earlier quadratic probe ran slower than the historical quadratic mean, so each new rule is scaled by the ratio of its probe integral to the quadratic probe integral, and that ratio multiplies the historical quadratic total times the fresh-run shape factor. The shape factors, from the published 40/200/500 probe, are 2.55 for a fresh dense quadratic trajectory and 1.55 for a continuation from 200 to 500. Bootstrap's factors are 3.37 and 2.37, because the draw grows with the labeled set. Flat rules scale with the query count, 2.88 and 1.88.
 
-The launched grid is 900 seed-jobs. One hundred eighty of them are the locked pairs and can continue after label 200. The other 720, and every added rule, start at 40. Trajectory compute is 1,505 hours. Startup at the historical minute per process adds 18 hours. Allocation is 1,523 hours, about 6,090 core-hours at four cores.
+The launched grid is 900 seed-jobs and fourteen methods. Production trajectories are computed from label 40 through 500, including the pairs that already have a locked prefix, so that every query has a measured fit, committee, score, and evaluation time. A validated generator fast-forward would save about 25 minutes of wall clock and would leave the prefix without those per-query times. The prefix replay remains the reproducibility check. Trajectory compute is about 1,825 hours. Startup at the historical minute per process adds 18 hours. Allocation is about 1,843 hours, about 7,370 core-hours at four cores.
 
 | Component | Hours |
 | --- | ---: |
 | Dense quadratic, four radii | 569.6 |
-| Dense conventional BALD | 290.8 |
-| All masked committee rules | 201.6 |
+| Dense Gaussian-head BALD | 290.8 |
+| Dense Rashomon-BALD | 284.8 |
+| All masked committee rules | 237.2 |
 | Dense bootstrap, both rules | 148.9 |
 | Dense continuous BREAL | 147.9 |
 | Dense Gaussian QBC | 140.3 |
 | Core-set and pointwise rules | 5.8 |
-| Total trajectory compute | 1,505 |
+| Total trajectory compute | 1,825 |
 | Startup | 18 |
-| Allocation | 1,523 |
+| Allocation | 1,843 |
 | GPU, 54 new representations | 17.7 |
 
-At 180 concurrent seed-jobs the active-learning wall clock is about 8.5 hours. At 400 concurrent jobs it is about 3.8 hours. Four hundred jobs ask for 1,600 cores, which fit in the idle pool on this snapshot and should be rechecked on the day the jobs are submitted. The default cap is 180. The GPU wall clock of about five hours overlaps the active learning on replicates 0–3. The 540 jobs on the new representations start as the bundles appear, and that wait fits inside the 8.5 hours.
+At 180 concurrent seed-jobs the active-learning wall clock is about 10.2 hours. At 400 concurrent jobs it is about 4.6 hours. Four hundred jobs ask for 1,600 cores, which fit in the idle pool on this snapshot and should be rechecked on the day the jobs are submitted. The default cap is 180. The GPU wall clock of about five hours overlaps the active learning on replicates 0–3. The 540 jobs on the new representations start as the bundles appear, and that wait fits inside the 8.5 hours.
 
 A fresh job is about 105 minutes of compute. The array requests four hours, which covers the historical tail (the slowest locked seed-job was 1.28 times the mean). Dataset identity is not the cost driver. The earlier audit found 7.3 to 8.0 hours per dataset on the locked grid.
 
@@ -194,7 +195,7 @@ Spearman correlation of acquisition scores against the launched committee, on th
 | --- | ---: | ---: | ---: |
 | Quadratic-UNREAL | 0.966 | 0.965 | 0.975 |
 | Gaussian QBC | 0.965 | 0.945 | 0.952 |
-| Conventional BALD | 0.994 | 0.999 | 1.000 |
+| Gaussian-head BALD | 0.994 | 0.999 | 1.000 |
 | Rashomon-BALD | 0.992 | 0.999 | 1.000 |
 | BREAL | 0.944 | 0.925 | 0.944 |
 

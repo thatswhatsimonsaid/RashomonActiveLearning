@@ -51,7 +51,20 @@ def test_breal_radius_is_truncated_and_sits_at_the_prespecified_mode():
     assert abs(alpha - (dimension - 1)) < 1e-12
     draws = breal_squared_radius(dimension, 20_000, np.random.default_rng(2), alpha)
     assert draws.max() <= 2.0 + 1e-8
-    assert abs(draws.mean() - 1.0) < 0.05
+    # The radial mode is at 1. The mean of the nearly untruncated Gaussian is d/(d-1).
+    assert abs(draws.mean() - dimension / (dimension - 1.0)) < 0.02
+
+
+def test_breal_temperature_depends_on_dimension_and_stays_inside_the_ball():
+    previous = None
+    for dimension in (160, 1600):
+        alpha = breal_alpha(dimension)
+        assert alpha == dimension - 1
+        assert previous is None or alpha != previous
+        previous = alpha
+        draws = breal_squared_radius(dimension, 4_000, np.random.default_rng(dimension))
+        assert draws.max() <= 2.0 + 1e-8
+        assert abs(draws.mean() - dimension / (dimension - 1.0)) < 0.02
 
 
 def test_breal_inverse_cdf_matches_a_chi_square_truncated_by_rejection():
@@ -100,10 +113,21 @@ def test_incremental_kcenter_matches_the_full_minimum():
 
 
 def test_seed_count_stays_at_ten_representations_and_ten_seeds():
+    from experiments.continuous_unreal.realpic_expansion_plan import (
+        HORIZON_SENTINEL,
+        NEW_METHODS,
+        launched_methods,
+        new_method_contrasts,
+    )
+
     decision = expansion_seed_decision()
     assert (REPLICATES, AL_SEEDS, FINAL_LABELS) == (10, 10, 500)
     assert decision["chosen_seeds"] == 10
     assert decision["rejected_seeds"] == 25
+    assert len(launched_methods()) == 14
+    assert "gaussian_head_bald" in NEW_METHODS and "rashomon_bald" in NEW_METHODS
+    assert len(new_method_contrasts()) == 10
+    assert HORIZON_SENTINEL == 501
     try:
         assert_expansion_path("/tmp/results/quadratic_replication/cifar10/seed.json")
     except RuntimeError:

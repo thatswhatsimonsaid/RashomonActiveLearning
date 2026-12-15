@@ -27,13 +27,13 @@ from experiments.continuous_unreal.realpic_expansion_plan import (
 from experiments.continuous_unreal.run_quadratic_replication import load_replicate
 from experiments.continuous_unreal.run_quadratic_trajectories import fit_head, unlabeled_positions
 
-METHODS = ("quadratic_unreal", "gaussian_qbc", "bald_gaussian", "bald_rashomon", "breal", "coreset")
+METHODS = ("quadratic_unreal", "gaussian_qbc", "gaussian_head_bald", "rashomon_bald", "breal", "coreset")
 BUDGETS = (40, 200, 500)
 SPEARMAN_SIZES = {
     "masked": (256, 512, 1024),
     "dense": (1024, 4096, 8192),
 }
-SPEARMAN_METHODS = ("gaussian_qbc", "bald_gaussian", "bald_rashomon", "breal", "quadratic_unreal")
+SPEARMAN_METHODS = ("gaussian_qbc", "gaussian_head_bald", "rashomon_bald", "breal", "quadratic_unreal")
 
 
 def _fit_at(kind, pool_features, pool_labels, identity, budget: int):
@@ -167,7 +167,7 @@ def run_resume_check(root: Path) -> list[dict]:
     _bundle, identity, pool_features, pool_labels, _test_features, _test_labels = load_replicate(root, "cifar10", 0)
     rows = []
     for kind, steps, resume_at in (("masked", 4, 2), ("dense", 2, 1)):
-        for method in ("gaussian_qbc", "bald_gaussian", "breal", "coreset"):
+        for method in ("gaussian_qbc", "gaussian_head_bald", "rashomon_bald", "breal", "coreset"):
             fresh_rng = np.random.default_rng(17)
             fresh = _advance(kind, method, pool_features, pool_labels, identity, list(range(40)), fresh_rng, steps)
             prefix_rng = np.random.default_rng(17)

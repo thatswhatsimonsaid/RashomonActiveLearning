@@ -278,9 +278,9 @@ Active-learning seeds per representation & 10, seeds 0--9 \\
 Heads & masked and dense \\
 Label path & 40 to 500 \\
 Original acquisition rules & all nine \\
-Added rules & Gaussian QBC, conventional BALD, continuous BREAL, core-set \\
+Added rules & Gaussian QBC, Gaussian-head BALD, Rashomon-BALD, BREAL, core-set \\
 Primary tolerance & $\varepsilon = 0.10$ \\
-BREAL radial mode & $\|z\|^2 = 1$ \\
+BREAL radial mode & $\|z\|^2 = 1$, so $\alpha = d - 1$ \\
 BALD temperature & 1, softmax of quadratic scores \\
 Committee sizes & 1{,}024 masked, 8{,}192 dense \\
 Confirmatory window & accuracy AULC, 40--500 \\
@@ -330,8 +330,9 @@ def extension_step(times: dict[int, float]) -> float:
 # slower than the historical mean. Core-set is the incremental update.
 WORKLOAD_HOURS = (
     ("Dense quadratic, four radii", 569.6, "#D55E00"),
-    ("Dense conventional BALD", 290.8, "#882255"),
-    ("All masked committee rules", 201.6, "#CC79A7"),
+    ("Dense Gaussian-head BALD", 290.8, "#882255"),
+    ("Dense Rashomon-BALD", 284.8, "#AA4499"),
+    ("All masked committee rules", 237.2, "#CC79A7"),
     ("Dense bootstrap, both rules", 148.9, "#0072B2"),
     ("Dense continuous BREAL", 147.9, "#009E73"),
     ("Dense Gaussian QBC", 140.3, "#56B4E9"),
@@ -367,10 +368,10 @@ def figure_workload() -> None:
     lines.extend(
         [
             r"\midrule",
-            r"Total trajectory compute & 1{,}505 \\",
+            r"Total trajectory compute & 1{,}825 \\",
             r"Process startup, 900 seed-jobs & 18 \\",
-            r"Allocation hours & 1{,}523 \\",
-            r"Core-hours at 4 cores & 6{,}090 \\",
+            r"Allocation hours & 1{,}843 \\",
+            r"Core-hours at 4 cores & 7{,}370 \\",
             r"GPU-hours, 54 new representations & 17.7 \\",
             r"\bottomrule",
             r"\end{tabular}",

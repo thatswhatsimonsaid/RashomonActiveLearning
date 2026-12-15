@@ -8,9 +8,9 @@ Active-learning seeds per representation & 10, seeds 0--9 \\
 Heads & masked and dense \\
 Label path & 40 to 500 \\
 Original acquisition rules & all nine \\
-Added rules & Gaussian QBC, conventional BALD, continuous BREAL, core-set \\
+Added rules & Gaussian QBC, Gaussian-head BALD, Rashomon-BALD, BREAL, core-set \\
 Primary tolerance & $\varepsilon = 0.10$ \\
-BREAL radial mode & $\|z\|^2 = 1$ \\
+BREAL radial mode & $\|z\|^2 = 1$, so $\alpha = d - 1$ \\
 BALD temperature & 1, softmax of quadratic scores \\
 Committee sizes & 1{,}024 masked, 8{,}192 dense \\
 Confirmatory window & accuracy AULC, 40--500 \\
