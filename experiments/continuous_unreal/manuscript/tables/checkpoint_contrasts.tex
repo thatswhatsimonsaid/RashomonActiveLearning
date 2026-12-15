@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Exploratory checkpoint contrast. Change in the accuracy-area gap, highest-validation checkpoint minus the last-only rule, in percentage points. Only representations whose prototype similarities changed were rerun. Each entry is the mean of two seeds.}
+\label{tab:checkpoint}
+\begin{tabular}{llrrr}
+\toprule
+Representation & Head & Versus random & Versus bootstrap & Versus margin \\
+\midrule
+KMNIST replicate 0 & Masked & $-1.80$ & $-0.11$ & $+0.08$ \\
+KMNIST replicate 0 & Dense & $-0.31$ & $+0.09$ & $+0.15$ \\
+Imagewoof replicate 0 & Masked & $-0.26$ & $+0.10$ & $+1.18$ \\
+Imagewoof replicate 0 & Dense & $-0.48$ & $-0.33$ & $+0.90$ \\
+Imagewoof replicate 1 & Masked & $+1.33$ & $+0.73$ & $-0.14$ \\
+Imagewoof replicate 1 & Dense & $+1.41$ & $-0.09$ & $+1.24$ \\
+\bottomrule
+\end{tabular}
+\end{table}

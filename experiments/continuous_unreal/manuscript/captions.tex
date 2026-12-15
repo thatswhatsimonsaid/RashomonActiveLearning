@@ -1,0 +1,184 @@
+% Figure environments for the manuscript package.
+% Paths are relative to experiments/continuous_unreal/manuscript/.
+% Requires graphicx and booktabs in the parent document.
+
+\section{Main figures}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/main/fig_accuracy_masked.pdf}
+\caption{Locked replication, masked head. Official-test accuracy against the number of labels. Each curve averages five seeds within a representation and then four representations. The band is a pointwise Student-$t$ interval on the four representation means and is not simultaneous over labels. Quadratic $\varepsilon = 0.10$ is the primary method.}
+\label{fig:accuracy-masked}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/main/fig_accuracy_dense.pdf}
+\caption{Locked replication, dense head. Same construction as Figure~\ref{fig:accuracy-masked}. The dense accuracy level is higher on most datasets, and the gap between methods is smaller.}
+\label{fig:accuracy-dense}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/main/fig_aulc_heatmap.pdf}
+\caption{Locked replication. Mean accuracy area from 40 to 200 labels. The color scale is sequential and encodes the level, not a difference. Numerical levels are in Table~\ref{tab:aulc}.}
+\label{fig:aulc-heatmap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/main/fig_aulc_gap.pdf}
+\caption{Descriptive gap. Difference of the four-representation mean accuracy areas, $\varepsilon = 0.10$ minus the column, in percentage points. Green is a higher area for $\varepsilon = 0.10$ and red is a lower area. Both panels share one diverging scale centered at zero. These cells are differences of means. The confirmatory paired estimates and intervals are in Table~\ref{tab:primary}.}
+\label{fig:aulc-gap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/main/fig_epsilon_masked.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/main/fig_epsilon_dense.pdf}
+\caption{Epsilon sweep against random. Left, masked. Right, dense. The primary radius is $0.10$. All four masked radii beat random after a within-head Holm adjustment. The sweep does not replace the primary radius.}
+\label{fig:epsilon}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/main/fig_label_efficiency_masked.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/main/fig_label_efficiency_dense.pdf}
+\caption{Labels required to reach the half-rise target defined by random. Left, masked. Right, dense. The locked masked comparison saves labels. The dense comparison does not establish a saving.}
+\label{fig:label-efficiency}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/main/fig_label_savings.pdf}
+\caption{Labels saved relative to random at the half-rise target. Positive means the method reaches the target at a smaller label count.}
+\label{fig:label-savings}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/main/fig_disagreement_masked.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/main/fig_disagreement_dense.pdf}
+\caption{Predictive disagreement of the finite committee on the unlabeled pool. Left, masked. Right, dense. The dense committee is tighter. The saved value is the finite-pair disagreement.}
+\label{fig:disagreement}
+\end{figure}
+
+\section{Supplementary figures}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/supplement/fig_mse_masked.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/supplement/fig_mse_dense.pdf}
+\caption{Squared score error. Left, masked. Right, dense. This comparison was specified and is outside both Holm families. Against random, $\varepsilon = 0.10$ has the higher squared-error area, which is the opposite of the accuracy comparison.}
+\label{fig:mse}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/supplement/fig_example_images.pdf}
+\caption{Official-test inputs at the 56-pixel training resolution. Learned prototype patches were not saved, so this figure is not a prototype visualization.}
+\label{fig:examples}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/supplement/diagnostic_fig_hamming_median.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/supplement/diagnostic_fig_clusters_versus_delta.pdf}
+\caption{Predictive-equivalence diagnostics, no new trajectories. Left, median Hamming distance inside replayed committees. Right, cluster count against the cut $\delta$. Hamming distance zero on this pool is necessary for global predictive equivalence and is not sufficient.}
+\label{fig:diagnostics}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/diagnostic_fig_entropy_change.pdf}
+\caption{Change in vote entropy after equal cluster weighting. Exploratory. A change in entropy is not by itself a change in the acquired image.}
+\label{fig:entropy-change}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/clustered_fig_learning_curves.pdf}
+\caption{Clustered-UNREAL pilot, masked head only. Exploratory. Imagewoof stays on the standard path. The KMNIST increment at $\delta = 0.05$ is smaller than the seed spread.}
+\label{fig:clustered-curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/supplement/clustered_fig_aulc_difference.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/supplement/clustered_fig_clusters_and_total_variation.pdf}
+\caption{Clustered pilot. Left, accuracy-area difference from the standard method. Right, cluster count and total variation of the cluster weights. Green on a relative scale would denote improvement. The pilot does not support expanding the method.}
+\label{fig:clustered-gap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/supplement/clustered_fig_first_divergence.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/supplement/clustered_fig_runtime.pdf}
+\caption{Clustered pilot. Left, first label at which the acquired row leaves the standard path. Right, runtime. Clustering is a substantial fraction of the trajectory time.}
+\label{fig:clustered-runtime}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/schedule_fig_validation_curves.pdf}
+\caption{ProtoPNet validation accuracy during the 40-epoch schedule. KMNIST flattens early, CIFAR-10 is still near its maximum at the end, and Imagewoof peaks mid-run. These curves do not indicate a 210-epoch or 310-epoch run under the same checkpoint rule.}
+\label{fig:validation}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/schedule_fig_learning_curves_masked.pdf}
+\caption{Exploratory 40-epoch active learning, masked head. Solid curves are the 40-epoch representation. Dashed curves are the locked 4-epoch control. Colors match the locked export: black random, blue ordinary bootstrap, orange margin, vermillion $\varepsilon = 0.10$.}
+\label{fig:schedule-masked}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/schedule_fig_learning_curves_dense.pdf}
+\caption{Exploratory 40-epoch active learning, dense head. Same colors and line styles as Figure~\ref{fig:schedule-masked}. Dense gaps stay near zero.}
+\label{fig:schedule-dense}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/schedule_fig_aulc_schedule_contrast.pdf}
+\caption{Exploratory. Change in the accuracy-area gap from 4 epochs to 40 epochs, in percentage points. The scale is diverging and centered at zero. Green means the advantage of $\varepsilon = 0.10$ grew. Red means it shrank. The masked KMNIST advantage over random shrank on every seed and stayed positive.}
+\label{fig:schedule-contrast}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/supplement/schedule_fig_predictive_diversity.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/supplement/schedule_fig_representation_quality.pdf}
+\caption{Forty-epoch diagnostics. Left, predictive diversity of the committee. Right, ProtoPNet validation and official-test accuracy. Official-test accuracy was scored after the checkpoint was selected.}
+\label{fig:schedule-diagnostics}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/checkpoint_fig_learning_curves_masked.pdf}
+\caption{Exploratory checkpoint selection, masked head. Solid curves use the highest-validation embedded checkpoint. Dashed curves use the last-only rule. Only the three representations whose prototype similarities changed are shown.}
+\label{fig:checkpoint-masked}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/checkpoint_fig_learning_curves_dense.pdf}
+\caption{Exploratory checkpoint selection, dense head. Same construction as Figure~\ref{fig:checkpoint-masked}.}
+\label{fig:checkpoint-dense}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/supplement/checkpoint_fig_advantage_change.pdf}
+\caption{Exploratory. Change in the accuracy-area gap when the highest-validation checkpoint replaces the last-only rule. The scale is diverging and centered at zero. Green means the advantage grew. The two Imagewoof replicates move in opposite directions.}
+\label{fig:checkpoint-gap}
+\end{figure}

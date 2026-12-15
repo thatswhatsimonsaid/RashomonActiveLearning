@@ -1,0 +1,7 @@
+dataset,replicate,inherited_checkpoint,selected_checkpoint,filename_validation_inherited,filename_validation_selected,recomputed_validation_inherited,official_test_inherited,representation_max_abs_difference,prototype_similarities_change,representation_group_count,reran_active_learning,recomputed_validation_selected,official_test_selected
+kmnist,0,12_last_only_0.9800.pth,21_project_0.9840.pth,0.98,0.984,0.98,0.9421,0.9859930872917175,True,3,True,0.984,0.9512
+imagewoof,0,11_last_only_0.5340.pth,21_project_0.5760.pth,0.534,0.576,0.534,0.552048867396284,0.9998685121536255,True,3,True,0.576,0.5629931280223975
+imagewoof,1,11_last_only_0.5460.pth,21_project_0.5800.pth,0.546,0.58,0.546,0.5502672435734284,0.9988214373588562,True,3,True,0.58,0.5698651056248409
+kmnist,1,37_last_only_1.0000.pth,37_last_only_1.0000.pth,1.0,1.0,1.0,0.9593,0.0,False,3,False,1.0,0.9593
+cifar10,0,36_last_only_0.8920.pth,36_last_only_0.8920.pth,0.892,0.892,0.892,0.854,0.0,False,3,False,0.892,0.854
+cifar10,1,37_last_only_0.8640.pth,37_last_only_0.8640.pth,0.864,0.864,0.864,0.8584,0.0,False,3,False,0.864,0.8584

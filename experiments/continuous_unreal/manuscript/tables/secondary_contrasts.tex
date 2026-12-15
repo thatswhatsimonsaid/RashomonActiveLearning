@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Secondary family. Accuracy area of $\varepsilon = 0.10$ minus the named baseline, in percentage points. Holm adjustment is over these six tests and does not replace Table~\ref{tab:primary}. A negative estimate means the baseline has the higher accuracy area.}
+\label{tab:secondary}
+\begin{tabular}{llrr}
+\toprule
+Head & Baseline & Estimate & Holm $p$ \\
+\midrule
+Masked & Anchored bootstrap & $+0.24\ [+0.15,\ +0.34]$ & 0.00064 \\
+Dense & Anchored bootstrap & $+0.04\ [-0.09,\ +0.16]$ & 0.54 \\
+Masked & Margin & $-0.26\ [-0.59,\ +0.07]$ & 0.20 \\
+Dense & Margin & $-0.14\ [-0.25,\ -0.04]$ & 0.048 \\
+Masked & Ridge leverage & $+1.66\ [+0.92,\ +2.39]$ & 0.0013 \\
+Dense & Ridge leverage & $+0.59\ [+0.38,\ +0.79]$ & 0.00032 \\
+\bottomrule
+\end{tabular}
+\end{table}

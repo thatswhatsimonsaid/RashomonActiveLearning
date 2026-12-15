@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Mean accuracy area from 40 to 200 labels. Each entry averages five seeds inside a representation and then averages four representations. These are the levels behind Figure~\ref{fig:aulc-heatmap}. Paired confirmatory estimates are in Table~\ref{tab:primary}, not the differences of these rounded means.}
+\label{tab:aulc}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Masked} & \multicolumn{2}{c}{Dense} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Dataset & Random & $\varepsilon = 0.10$ & Bootstrap & Random & $\varepsilon = 0.10$ \\
+\midrule
+CIFAR-10 & 0.684 & 0.693 & 0.691 & 0.724 & 0.726 \\
+STL-10 & 0.483 & 0.495 & 0.493 & 0.510 & 0.510 \\
+SVHN & 0.825 & 0.834 & 0.830 & 0.839 & 0.840 \\
+Fashion-MNIST & 0.839 & 0.857 & 0.854 & 0.862 & 0.868 \\
+Imagenette & 0.679 & 0.694 & 0.689 & 0.695 & 0.697 \\
+MNIST & 0.965 & 0.975 & 0.975 & 0.978 & 0.978 \\
+KMNIST & 0.797 & 0.849 & 0.849 & 0.869 & 0.872 \\
+USPS & 0.913 & 0.919 & 0.919 & 0.923 & 0.925 \\
+Imagewoof & 0.403 & 0.404 & 0.403 & 0.373 & 0.377 \\
+\bottomrule
+\end{tabular}
+\end{table}
