@@ -1,0 +1,105 @@
+{
+  "source": "accuracy_minus_realpic.csv",
+  "sign": "VREAL \u03b5 = 0.10 minus baseline",
+  "stored_sign": "baseline minus REALPIC",
+  "methods": [
+    "random",
+    "ordinary_bootstrap"
+  ],
+  "reference": "quadratic_eps0.10",
+  "labels": [
+    40,
+    500
+  ],
+  "unit": "percentage points",
+  "interval": "Student-t across representation means; pointwise, not simultaneous over labels",
+  "match_fraction": 0.45,
+  "separate_y_axes": [
+    "mnist",
+    "kmnist",
+    "usps"
+  ],
+  "y_limits": {
+    "cifar10:masked": [
+      -2,
+      3
+    ],
+    "cifar10:dense": [
+      -2,
+      3
+    ],
+    "stl10:masked": [
+      -2,
+      5
+    ],
+    "stl10:dense": [
+      -2,
+      5
+    ],
+    "svhn:masked": [
+      -2,
+      2
+    ],
+    "svhn:dense": [
+      -2,
+      2
+    ],
+    "fashion_mnist:masked": [
+      -1,
+      4
+    ],
+    "fashion_mnist:dense": [
+      -1,
+      4
+    ],
+    "imagenette:masked": [
+      -2,
+      3
+    ],
+    "imagenette:dense": [
+      -2,
+      3
+    ],
+    "mnist:masked": [
+      -1,
+      3
+    ],
+    "mnist:dense": [
+      -1,
+      1
+    ],
+    "kmnist:masked": [
+      -2,
+      8
+    ],
+    "kmnist:dense": [
+      -2,
+      2
+    ],
+    "usps:masked": [
+      -1,
+      4
+    ],
+    "usps:dense": [
+      -2,
+      2
+    ],
+    "imagewoof:masked": [
+      -2,
+      3
+    ],
+    "imagewoof:dense": [
+      -2,
+      3
+    ]
+  },
+  "input_sha256": {
+    "accuracy_minus_realpic.csv": "172ad3c2f5363fdfd215ad9449a071b10c74e108ccbcc0ad66be2ae81f8e6d1d"
+  },
+  "files": [
+    "fig_relative_accuracy_masked.pdf",
+    "fig_relative_accuracy_masked.png",
+    "fig_relative_accuracy_dense.pdf",
+    "fig_relative_accuracy_dense.png"
+  ]
+}
