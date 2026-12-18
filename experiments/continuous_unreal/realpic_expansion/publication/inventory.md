@@ -373,3 +373,19 @@ The manuscript total adds these four recorded fields. Stacked medians are not th
 Exploratory contrast of the other launched radii against REALPIC at epsilon 0.10.
 
 The prespecified epsilon family compares each radius with random. This figure does not replace that family.
+
+## presentation/primary/fig_accuracy_masked
+
+Masked official-test accuracy for VREAL at ε = 0.10, random, and ordinary bootstrap. The orange line is solid, random is dashed, and ordinary bootstrap is dash-dot.
+
+Bands are the stored pointwise 95% intervals across the ten representation means. Seeds were averaged inside each representation before that interval was stored. The intervals are not simultaneous over labels. Each dataset has its own y-axis. That axis is the same as the dense slide except for MNIST and KMNIST, where a shared axis would flatten one head.
+
+## presentation/primary/fig_accuracy_dense
+
+Dense official-test accuracy for the same three rules, with the same line styles and the same pointwise intervals.
+
+## presentation/primary/fig_aulc_baselines
+
+Side-by-side dataset means of the normalized 40–500 accuracy area, VREAL at ε = 0.10 minus random and minus ordinary bootstrap, in percentage points. The two heads share one color scale centered at zero. Green means VREAL has the larger area. Red means the baseline has the larger area.
+
+A cell is the paired dataset mean already stored as the opposite difference. The equal-weight mean of the nine cells is the locked primary point estimate. The slide does not recompute that test or its Holm adjustment.
