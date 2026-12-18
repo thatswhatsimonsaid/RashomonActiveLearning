@@ -1,6 +1,6 @@
 # REALPIC figures
 
-Every PDF and PNG in this folder is written by `experiments/continuous_unreal/build_realpic_figures.py`. Nothing in the image files is edited by hand. The 25,200 trajectories, the locked initial study, and the prespecified contrast tables are not modified. The script reads those tables, recomputes each stored mean, both ends of the 95% interval, and the raw p-value from the trajectory cache, and stops if any of them differs by more than 1e-8. Holm values are read from the stored family and are not recomputed. On this build the largest absolute gap was 9.3e-12. `experiments/continuous_unreal/test_realpic_figure_lock.py` hashes the prespecified tables and checks the four confirmatory primary rows, including their Holm values.
+Every PDF and PNG under `manuscript/`, `presentation/figures/`, and `supplementary/` is written by `experiments/continuous_unreal/build_realpic_figures.py`. The three slides in `presentation/primary/` are written by `experiments/continuous_unreal/plot_primary_presentation.py` from the committed curve and area tables. Nothing in the image files is edited by hand. The 25,200 trajectories, the locked initial study, and the prespecified contrast tables are not modified. The script reads those tables, recomputes each stored mean, both ends of the 95% interval, and the raw p-value from the trajectory cache, and stops if any of them differs by more than 1e-8. Holm values are read from the stored family and are not recomputed. On this build the largest absolute gap was 9.3e-12. `experiments/continuous_unreal/test_realpic_figure_lock.py` hashes the prespecified tables and checks the four confirmatory primary rows, including their Holm values.
 
 Twenty-four of 1,800 seed-by-head pairs had a random curve that did not rise. Those pairs are excluded from the hitting-time summaries, as in the prespecified efficiency table.
 
@@ -19,6 +19,14 @@ PYTHONPATH=. python experiments/continuous_unreal/build_realpic_figures.py \
 ```
 
 The first command writes `results/study_vision_continuous/realpic_expansion/publication_cache/figure_cache.npz` under `--root`. `plot_realpic_publication.py` calls the same drawing entry point.
+
+The masked accuracy slide, the dense accuracy slide, and the side-by-side primary heatmap do not need that cache. They read `publication/data/accuracy_absolute.csv` and `publication/data/aulc_difference_by_dataset.csv`.
+
+```bash
+PYTHONPATH=. python experiments/continuous_unreal/plot_primary_presentation.py
+```
+
+Those three slides show only VREAL at ε = 0.10, random, and ordinary bootstrap. The heatmap displays VREAL minus the baseline, in percentage points of normalized 40–500 area, with green when VREAL is larger. It does not change the stored contrasts.
 
 ## How to read the figures
 

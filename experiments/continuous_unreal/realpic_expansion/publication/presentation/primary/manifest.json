@@ -1,0 +1,111 @@
+{
+  "source": "locked 40\u2013500 expansion display tables",
+  "methods": [
+    "quadratic_eps0.10",
+    "random",
+    "ordinary_bootstrap"
+  ],
+  "method_label": "VREAL \u03b5 = 0.10",
+  "method_id": "quadratic_eps0.10",
+  "interval": "Student-t across representation means; pointwise, not simultaneous over labels",
+  "heatmap_sign": "VREAL \u03b5 = 0.10 minus baseline",
+  "heatmap_unit": "percentage points of normalized 40\u2013500 accuracy area",
+  "match_fraction": 0.45,
+  "separate_y_axes": [
+    "mnist",
+    "kmnist"
+  ],
+  "y_limits": {
+    "cifar10:masked": [
+      59,
+      78
+    ],
+    "cifar10:dense": [
+      59,
+      78
+    ],
+    "stl10:masked": [
+      40,
+      62
+    ],
+    "stl10:dense": [
+      40,
+      62
+    ],
+    "svhn:masked": [
+      76,
+      87
+    ],
+    "svhn:dense": [
+      76,
+      87
+    ],
+    "fashion_mnist:masked": [
+      78,
+      90
+    ],
+    "fashion_mnist:dense": [
+      78,
+      90
+    ],
+    "imagenette:masked": [
+      58,
+      76
+    ],
+    "imagenette:dense": [
+      58,
+      76
+    ],
+    "mnist:masked": [
+      94,
+      99
+    ],
+    "mnist:dense": [
+      96,
+      99
+    ],
+    "kmnist:masked": [
+      71,
+      89
+    ],
+    "kmnist:dense": [
+      82,
+      90
+    ],
+    "usps:masked": [
+      86,
+      95
+    ],
+    "usps:dense": [
+      86,
+      95
+    ],
+    "imagewoof:masked": [
+      26,
+      49
+    ],
+    "imagewoof:dense": [
+      26,
+      49
+    ]
+  },
+  "equal_weight_gap": {
+    "masked:random": 2.220446049250313e-16,
+    "masked:ordinary_bootstrap": 0.0,
+    "dense:random": 2.7755575615628914e-17,
+    "dense:ordinary_bootstrap": 1.3877787807814457e-17
+  },
+  "input_sha256": {
+    "accuracy_absolute.csv": "5a882779ba49191a4e7aedd0aa0fc6ec0bbc32510bc72a835ee89025a5f21453",
+    "aulc_difference_by_dataset.csv": "ec49ee2d39abfbc8177a109ceb86a2ff97eda994bc0e880420f8b23fa1628ebe",
+    "expansion_contrasts.csv": "d5b85aceafb341fa85f4e7138bf5bb261c1cf392c171ee7fd84958b3bd4f74a9"
+  },
+  "files": [
+    "fig_accuracy_masked.pdf",
+    "fig_accuracy_masked.png",
+    "fig_accuracy_dense.pdf",
+    "fig_accuracy_dense.png",
+    "fig_aulc_baselines.pdf",
+    "fig_aulc_baselines.png"
+  ]
+}
